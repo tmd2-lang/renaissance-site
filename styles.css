@@ -1,0 +1,2482 @@
+/* =========================================================
+   Renaissance Capital Management: built from our Keel Capital layout
+   Sizes are fluid: measured at 375 / 800 / 1024 / 1180 / 1440 / 1920
+   and fitted to straight lines (a px base + a vw slope), so one
+   rule works at every width without breakpoints.
+   ========================================================= */
+
+/* ---------- Tokens: Renaissance navy (from the logo), blues for glass, brass as the one accent ---------- */
+:root {
+  --charcoal: #181818;
+  --inkwell: #002849;
+  --brass: #b08d57;
+  --cerulean: #114167;
+  --cobalt: #235e80;
+  --gray: #f3f3f3;
+  --white: #ffffff;
+
+  --sans: "Hanken Grotesk", Arial, sans-serif;
+  --serif: "Besley", Georgia, serif;
+
+  /* page margin: 16px at 375 → 24px at 1440 */
+  --margin: calc(13.4px + 0.72vw);
+  /* 12-column grid gap, ~10px at every width */
+  --gap: 10px;
+
+  /* type scale: 55.85px at 375 → 91.69px at 1440 → 107.85px at 1920 */
+  --h1: calc(43.22px + 3.366vw);
+  /* 45.69px at 1440 */
+  --h3: calc(21.6px + 1.673vw);
+  /* body: 16.1px at 375 → 18.15px at 1440 */
+  --body: calc(15.38px + 0.1923vw);
+  --small: 16px;
+
+  /* frosted glass used by the nav card */
+  --glass: rgba(17, 65, 103, 0.6);
+  --glass-folded: rgba(168, 168, 168, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--body);
+  line-height: 1.4;
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Lenis smooth scroll needs these */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* logo sits 18px in at 375, 22px at 1440 */
+  padding: 19px calc(16.6px + 0.37vw) 0;
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+/* ---------- Logo: 158×49 at 1440, scales with the screen ---------- */
+.nav__logo {
+  display: block;
+  /* white over the hero film; black over white sections (.nav.is-dark, set by script.js) */
+  color: var(--white);
+  transition: color 0.3s ease-out;
+}
+
+.nav.is-dark .nav__logo {
+  color: #000;
+}
+
+.logo {
+  display: block;
+  /* 244×49 at 1440: the side-by-side Renaissance lockup */
+  width: max(170px, calc(129px + 8vw));
+  height: auto;
+  overflow: visible;
+}
+
+.logo__word {
+  font-family: var(--sans);
+  font-size: 21.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.logo__sub {
+  font-family: var(--sans);
+  font-size: 7.2px;
+  font-weight: 400;
+}
+
+/* ---------- Glass card (top right) ---------- */
+.card {
+  position: relative;
+  width: calc(127px + 5.36vw);
+  height: 224px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16.7px 19px 16px;
+  color: var(--white);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(70px);
+  backdrop-filter: blur(70px);
+  border: 1px solid var(--glass-border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition:
+    height 0.3s ease-out,
+    background-color 0.3s ease-out;
+}
+
+/* Folded: only the top row shows (past the hero) */
+.card[data-state="folded"] {
+  height: 49px;
+  background: var(--glass-folded);
+}
+
+/* Over a white section, pale grey glass would vanish, so the card keeps its blue glass */
+.nav.is-dark .card[data-state="folded"] {
+  background: var(--glass);
+}
+
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 14px;
+  font-size: var(--small);
+  line-height: 1;
+}
+
+/* the two labels sit on top of each other and cross-fade */
+.card__labels {
+  display: grid;
+  justify-items: end;
+}
+
+.card__label {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease-out;
+}
+
+.card__label--menu {
+  opacity: 0;
+}
+
+.card[data-state="folded"] .card__label--expand {
+  opacity: 0;
+}
+
+.card[data-state="folded"] .card__label--menu {
+  opacity: 1;
+}
+
+/* ---------- The "+" icon: two thin lines; turns into × by rotating 45° ---------- */
+.plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 0.3s ease-out;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6.5px;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.plus--x {
+  transform: rotate(45deg);
+}
+
+.card__top:hover .plus {
+  transform: rotate(90deg);
+}
+
+/* ---------- Card links: hovering one dims the others ---------- */
+.card__links {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s ease-out;
+}
+
+.card[data-state="folded"] .card__links {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card__link {
+  padding: 3.55px 0;
+  font-size: var(--small);
+  line-height: 22.4px;
+  transition: opacity 0.3s ease-out;
+}
+
+.card__links:has(.card__link:hover) .card__link:not(:hover) {
+  opacity: 0.5;
+}
+
+/* ---------- Tablet and phone: the card is a small "+ Menu" pill ---------- */
+@media (max-width: 991px) {
+  .card,
+  .card[data-state="folded"] {
+    width: calc(100px + 8.75vw);
+    height: calc(41.4px + 1.65vw);
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .card__links {
+    display: none;
+  }
+
+  .card__label--expand {
+    opacity: 0;
+  }
+
+  .card__label--menu {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   MENU (opened from the card)
+   ========================================================= */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+}
+
+.menu.is-open {
+  visibility: visible;
+}
+
+/* blurred, blue-tinted page behind the panel */
+.menu__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 94, 128, 0.4);
+  -webkit-backdrop-filter: blur(70px);
+  backdrop-filter: blur(70px);
+  opacity: 0;
+}
+
+/* ---------- Big hover number, bottom left ---------- */
+.menu__numbers {
+  position: absolute;
+  left: var(--margin);
+  bottom: 19px;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: calc(102.8px + 9.58vw);
+  line-height: 0.71;
+  pointer-events: none;
+}
+
+.menu__number {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+.menu__number.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- White panel: right half of the screen ---------- */
+.menu__panel {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  bottom: 19px;
+  width: calc(50% - 19px);
+  display: flex;
+  flex-direction: column;
+  color: var(--inkwell);
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* Close sits exactly where the card's "Click to Expand" row was */
+.menu__close {
+  position: absolute;
+  top: 17px;
+  right: 19px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: var(--small);
+  line-height: 1;
+}
+
+.menu__close:hover .plus--x {
+  transform: rotate(225deg);
+}
+
+/* ---------- Big links ---------- */
+.menu__items {
+  padding: 19px 26px 0;
+}
+
+.menu__items:has(.menu__item:hover) .menu__item:not(:hover) {
+  opacity: 0.5;
+}
+
+.menu__item {
+  display: inline-block;
+  font-size: var(--h3);
+  line-height: 1.09;
+  transition: opacity 0.3s ease-out;
+}
+
+/* ---------- Bottom: small links, divider, two tiles ---------- */
+.menu__bottom {
+  margin-top: auto;
+}
+
+.menu__legal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  padding: 0 19px 12px;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.menu__legal-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.menu__small {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.5;
+  transition: opacity 0.3s ease-out;
+}
+
+.menu__small:hover {
+  opacity: 1;
+}
+
+.menu__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  padding: 19px 19px 20px;
+}
+
+.menu__tile {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 96px;
+  padding: 16px;
+  font-size: var(--small);
+  background: var(--gray);
+  border-radius: 3px;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+}
+
+.menu__tile:hover {
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+/* Phone: the panel fills the whole screen, links smaller, tiles stacked */
+@media (max-width: 767px) {
+  .menu__panel {
+    inset: 0;
+    width: auto;
+  }
+
+  .menu__numbers {
+    display: none;
+  }
+
+  .menu__close {
+    top: 32px;
+    right: 26px;
+  }
+
+  .menu__items {
+    padding: 56px 34px 0;
+  }
+
+  .menu__item {
+    font-size: 30px;
+  }
+
+  .menu__legal {
+    padding: 0 34px 12px;
+  }
+
+  .menu__small {
+    font-size: 15px;
+  }
+
+  .menu__tiles {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .menu__tile {
+    height: 72px;
+  }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  color: var(--white);
+}
+
+/* ---------- Film layer: covers the hero; inner box is sticky ---------- */
+.hero__film-track {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__film {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  /* the film's pale studio backdrop, shown until WebGL draws */
+  background: radial-gradient(120% 90% at 35% 30%, #dfe5ea 0%, #b5c5d1 55%, #93acbf 100%);
+}
+
+.hero__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Thin down arrow, bottom right (desktop only) ---------- */
+.hero__arrow {
+  position: absolute;
+  right: 42px;
+  bottom: 43px;
+  width: 16px;
+  height: 42px;
+}
+
+.hero__arrow::before {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 0;
+  width: 1px;
+  height: 41px;
+  background: var(--white);
+}
+
+.hero__arrow::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: 1px;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid var(--white);
+  border-bottom: 1px solid var(--white);
+  transform: rotate(45deg);
+}
+
+/* ---------- First screen: headline at the bottom left ---------- */
+.hero__screen {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--margin) 42px;
+}
+
+.hero__title {
+  /* 9 of 12 columns, so "pursuit of excellence" fits on one line */
+  width: calc((100% - 11 * var(--gap)) / 12 * 9 + 8 * var(--gap));
+  margin: 0;
+  font-size: var(--h1);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Below the fold: paragraph in columns 8–11 ---------- */
+.hero__more {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  /* 114px above / 108px below at 1440; both grow slowly with the screen */
+  padding: calc(72px + 2.9vw) var(--margin) calc(72px + 2.5vw);
+}
+
+.hero__body {
+  grid-column: 8 / span 4;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 991px) {
+  .hero__arrow {
+    display: none;
+  }
+}
+
+/* Phone: everything fits in one screen; title wraps to 3 lines */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__screen {
+    height: auto;
+    min-height: calc(100svh - 245px);
+    padding-bottom: 0;
+  }
+
+  /* full width on phones, so the longer Renaissance line wraps to 3 lines, not 4 */
+  .hero__title {
+    width: 100%;
+  }
+
+  /* the forced break is desktop-only; on phones the title wraps on its own */
+  .hero__break {
+    display: none;
+  }
+
+  .hero__more {
+    display: block;
+    padding: 119px var(--margin) 36px;
+  }
+}
+
+/* =========================================================
+   SECTION LABEL: "● Who We Are" (every section opens with one)
+   ========================================================= */
+.label {
+  display: flex;
+  align-self: flex-start;
+  width: fit-content;
+  align-items: center;
+  /* 19px at 1440, 18.5px at 800 */
+  gap: calc(17.7px + 0.096vw);
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+.label__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cerulean);
+}
+
+/* =========================================================
+   WHO WE ARE
+   ========================================================= */
+.who {
+  position: relative;
+  background: var(--white);
+  /* 52px top / 28px bottom at 1440, both grow slowly with the screen */
+  padding: calc(39.23px + 0.865vw) var(--margin) calc(25.38px + 0.192vw);
+}
+
+/* At least one screen tall; the two blocks sit in the middle with a big gap between them */
+.who__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 204px at 1440, 182px at 1024 */
+  gap: calc(126.75px + 5.385vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Top: label, then the big sentence ---------- */
+.who__top {
+  display: flex;
+  flex-direction: column;
+  /* 52px at 1440, 42px at 375 */
+  gap: calc(39.23px + 0.865vw);
+}
+
+.who__text {
+  margin: 0;
+  /* 45.7px at 1440, 36.5px at 375 (a gentler slope than the hero title) */
+  font-size: calc(33.23px + 0.8645vw);
+  line-height: 1;
+  /* Hark trims the empty space under the last line (their box ends near the baseline) */
+  margin-bottom: -0.155em;
+  /* evens out the line breaks so the last line is never one lonely word */
+  text-wrap: pretty;
+}
+
+/* phones: our statement is longer than Hark's, so it runs a size smaller (30px) to stay one screen with its paragraph */
+@media (max-width: 767px) {
+  .who__text {
+    font-size: 30px;
+    line-height: 1.05;
+  }
+}
+
+/* ---------- Bottom: columns 8–12 of the 12-column grid ---------- */
+.who__bottom {
+  display: flex;
+  flex-direction: column;
+  /* 30px at 1440 */
+  gap: calc(27.38px + 0.192vw);
+  /* 5 of 12 columns wide, pushed to the right edge */
+  width: calc((100% - 11 * var(--gap)) / 12 * 5 + 4 * var(--gap));
+  margin-left: auto;
+}
+
+.who__buttons {
+  display: flex;
+  gap: var(--gap);
+}
+
+.who__small {
+  width: 80%;
+  margin: 0 0 -9px;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+/* ---------- Big grey button: label bottom left, arrow bottom right ---------- */
+.big-button {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  /* 96px tall at 1440, 86px at 1024 */
+  height: calc(61.38px + 2.404vw);
+  padding: 16px;
+  border-radius: 3px;
+  color: var(--inkwell);
+  font-size: var(--small);
+  font-weight: 500;
+  line-height: 0.8;
+  text-decoration: none;
+  background: var(--gray);
+  transition: color 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+/* the arrow is drawn pointing up-right; turning it 45° makes it point right */
+.big-button__arrow {
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+}
+
+/* each button fills with its own color on hover */
+.big-button--story:hover {
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+.big-button--solutions:hover {
+  color: var(--white);
+  background: var(--charcoal);
+}
+
+/* ---------- Tablet and phone: one column, paragraph above stacked buttons ---------- */
+@media (max-width: 991px) {
+  .who {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .who__inner {
+    gap: 48px;
+  }
+
+  .who__bottom {
+    width: 100%;
+    gap: 48px;
+  }
+
+  .who__small {
+    order: -1;
+    width: 100%;
+  }
+
+  .who__buttons {
+    flex-direction: column;
+  }
+
+  .big-button {
+    flex: none;
+    height: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 35px at 600, 34px at 375 */
+  .who__inner {
+    gap: calc(32.45px + 0.483vw);
+  }
+
+  .who__small {
+    width: 70%;
+  }
+}
+
+@media (max-width: 479px) {
+  .who__small {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   CORE STATS LABEL: thin white strip under Who We Are
+   ========================================================= */
+.stats-label {
+  position: relative;
+  background: var(--white);
+  /* 28px under the label at 1440, 26px at 375 */
+  padding: 0 var(--margin) calc(25.38px + 0.192vw);
+}
+
+/* =========================================================
+   CORE STATS
+   ========================================================= */
+.stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 900px;
+  overflow: hidden;
+  color: var(--white);
+  /* the picture's average color, shown while it loads */
+  background: #5e86ae;
+}
+
+/* ---------- Background picture: fills the section, cropped from the middle ---------- */
+.stats__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Row of four cards (desktop) ---------- */
+.stats__row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  /* 19px at 1440 */
+  padding: 0 calc(17.7px + 0.096vw);
+}
+
+/* ---------- Frosted-glass card: number on top, line + label at the bottom ---------- */
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* 328×363 at 1440, 233×258 at 1024: always the same shape */
+  width: 22.8vw;
+  aspect-ratio: 328 / 363;
+  /* 28px sides / 60px bottom at 1440, both shrink slowly */
+  padding: 16px calc(25.38px + 0.192vw) calc(42px + 1.25vw);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  /* the glass: whatever is behind the card is blurred */
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+.stat__number {
+  margin: 0;
+  font-family: var(--serif);
+  /* 54.8px at 1440, 44.5px at 375 */
+  font-size: calc(40.92px + 0.9615vw);
+  line-height: 1.1;
+  /* trim the box to the letters (cap height to baseline), like Hark's text boxes */
+  text-box: trim-both cap alphabetic;
+}
+
+.stat__bottom {
+  display: flex;
+  flex-direction: column;
+  /* 16.7px at 1440 */
+  gap: calc(14.98px + 0.12vw);
+}
+
+.stat__line {
+  height: 1px;
+  background: var(--white);
+  opacity: 0.5;
+}
+
+.stat__label {
+  margin: 0;
+  line-height: 1.4;
+  text-box: trim-both cap alphabetic;
+}
+
+/* ---------- Tablet and phone: the row becomes a sideways swipe strip ---------- */
+@media (max-width: 991px) {
+  .stats__row {
+    /* 18px at 800, 18px at 375 */
+    gap: calc(17.7px + 0.096vw);
+    padding: 0;
+    overflow-x: auto;
+    /* stop the page from bouncing sideways when the strip reaches its end */
+    overscroll-behavior-x: contain;
+  }
+
+  .stat {
+    flex: none;
+    width: 320px;
+    height: 354px;
+    aspect-ratio: auto;
+  }
+}
+
+/* On touch screens (phones, tablets) the strip gets 20px at each end, so the first card
+   doesn't touch the screen edge; with a mouse (a narrow desktop window) it starts at the edge, like Hark */
+@media (max-width: 1024px) and (pointer: coarse) {
+  .stats__row {
+    padding-inline: 20px;
+  }
+}
+
+/* =========================================================
+   OUR PEOPLE
+   ========================================================= */
+.team {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* 137px between the intro and the list at 1440, 120px at 1024 */
+  gap: calc(79.08px + 4.038vw);
+  /* 52px top / 204px bottom at 1440 (the same steps as Who We Are) */
+  padding: calc(39.23px + 0.865vw) var(--margin) calc(126.75px + 5.385vw);
+  background: var(--gray);
+}
+
+/* ---------- Intro: label, title (half the width), paragraph (a third) ---------- */
+.team__intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(39.23px + 0.865vw);
+}
+
+.team__intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(39.23px + 0.865vw);
+}
+
+.team__title {
+  width: 50%;
+  margin: 0 0 -0.155em;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.team__body {
+  width: 33.33%;
+  /* trims the space under the last line, like Hark's text boxes */
+  margin: 0 0 -9px;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+/* ---------- The list ---------- */
+.people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  /* 22px above and below at 1440 */
+  padding: calc(19.38px + 0.192vw) 0;
+  border: 0;
+  color: var(--charcoal);
+  font: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+  /* every row is faded until it's the active one */
+  opacity: 0.2;
+  transition: opacity 0.3s ease-out;
+}
+
+.person__name {
+  /* 29.4px at 1440, 27.4px at 1024 */
+  font-size: calc(22.46px + 0.4808vw);
+  line-height: 0.85;
+}
+
+/* title on the right, with a small "+" that appears when the row is active */
+.person__role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--cerulean);
+}
+
+.person__plus {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.person__role .person__plus {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.person__title {
+  color: #232323;
+  line-height: 0.85;
+  opacity: 0.5;
+  transition: color 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.person__line {
+  display: block;
+  height: 1px;
+  background: var(--cobalt);
+  opacity: 0.6;
+}
+
+/* Active row: full strength, blue title, "+" shows */
+.person.is-active .person__row {
+  opacity: 1;
+}
+
+.person.is-active .person__plus {
+  opacity: 1;
+}
+
+.person.is-active .person__title {
+  color: var(--cerulean);
+  opacity: 1;
+}
+
+/* the photo card is for phones only */
+.person__card {
+  display: none;
+}
+
+/* =========================================================
+   TEAM POP-UP: the centered photo (peek) and the bio (open)
+   ========================================================= */
+.team-pop {
+  position: fixed;
+  inset: 0;
+  /* under the nav, so the logo and menu stay on top like Hark's */
+  z-index: 40;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.team-pop[data-mode="peek"],
+.team-pop[data-mode="open"] {
+  display: flex;
+}
+
+.team-pop[data-mode="open"] {
+  pointer-events: auto;
+}
+
+/* the page behind turns solid grey when the bio opens */
+.team-pop__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gray);
+  opacity: 0;
+}
+
+.team-pop__box {
+  position: relative;
+  display: flex;
+  /* 495px tall on a 900px-tall screen */
+  height: 55vh;
+}
+
+/* photo: portrait shape, sized by the screen height */
+.team-pop__photo {
+  position: relative;
+  aspect-ratio: 385 / 495;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--gray);
+}
+
+.team-pop__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* white bio panel: starts 0 wide, grows to the right of the photo (script.js) */
+.team-pop__panel {
+  position: relative;
+  width: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.team-pop__inner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(39.23px + 0.865vw);
+  /* fixed width so the text doesn't re-wrap while the panel grows */
+  width: calc(65vw - 55vh * 385 / 495);
+  height: 100%;
+  padding: calc(39.23px + 0.865vw);
+  overflow-y: auto;
+  opacity: 0;
+}
+
+.team-pop__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* name and title trimmed to their letters, so the 14px gap is between the words themselves (like Hark) */
+.team-pop__name {
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+
+.team-pop__title {
+  margin: 0;
+  font-size: var(--small);
+  opacity: 0.5;
+  text-box: trim-both cap alphabetic;
+}
+
+.team-pop__bio p {
+  margin: 0 0 16px;
+  /* keeps the bio clear of the close button */
+  padding-right: 20px;
+  font-size: var(--small);
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+.team-pop__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  padding: calc(17.7px + 0.096vw);
+  border: 0;
+  color: var(--charcoal);
+  background: none;
+  cursor: pointer;
+}
+
+.team-pop__close svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 991px) {
+  .team {
+    gap: 48px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .team__title,
+  .team__body {
+    width: 100%;
+  }
+
+  /* the list becomes a 2-column grid of photo cards */
+  .people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .person__row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0 18px;
+    opacity: 1;
+  }
+
+  .person__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 166 / 249;
+    margin-bottom: 10px;
+  }
+
+  .person__photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+
+  /* small glass "+" in the photo's bottom right corner */
+  .person__icon {
+    position: absolute;
+    right: 9px;
+    bottom: 10px;
+    display: flex;
+    padding: 8px;
+    border: 1px solid #919598;
+    border-radius: 3px;
+    color: var(--white);
+    background: var(--glass-folded);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .person__icon .person__plus {
+    width: 14px;
+    height: 14px;
+  }
+
+  .person__name {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .person__role {
+    margin-top: 4px;
+  }
+
+  .person__role .person__plus,
+  .person__line {
+    display: none;
+  }
+
+  .person__title,
+  .person.is-active .person__title {
+    color: var(--charcoal);
+    font-size: 14px;
+    line-height: 1.1;
+    opacity: 0.5;
+  }
+
+  /* pop-up: a full-screen white card above everything, small photo top right, close bar at the bottom */
+  .team-pop {
+    z-index: 60;
+    padding: 18px;
+  }
+
+  .team-pop__bg {
+    background: rgba(185, 185, 185, 0.25);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .team-pop__box {
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--white);
+  }
+
+  .team-pop__photo {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+    width: 75px;
+    height: 96px;
+  }
+
+  .team-pop__panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .team-pop__inner {
+    flex: 1;
+    width: 100%;
+    gap: 94px;
+    padding: 18px 18px 32px;
+  }
+
+  .team-pop__header {
+    padding-right: 90px;
+  }
+
+  .team-pop__name {
+    font-size: 20px;
+  }
+
+  .team-pop__bio p {
+    font-size: 14px;
+    opacity: 0.5;
+  }
+
+  .team-pop__close {
+    position: static;
+    justify-content: center;
+    width: 100%;
+    background: var(--gray);
+  }
+
+  .team-pop__close svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .team {
+    gap: calc(32.45px + 0.483vw);
+  }
+}
+
+/* =========================================================
+   WHO WE PARTNER WITH (was Hark's Our Solutions)
+   ========================================================= */
+/* the label's dot on dark sections */
+.label__dot--alt {
+  background: var(--cobalt);
+}
+
+/* grey wrapper: visible around the dark panel while it is scaled down */
+.grow {
+  background: var(--gray);
+}
+
+.solutions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* 52px top / 36px bottom at 1440 */
+  padding: calc(39.23px + 0.865vw) var(--margin) calc(30.77px + 0.3846vw);
+  color: var(--white);
+  background: var(--charcoal);
+  /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
+  transform-origin: 50% 0;
+}
+
+.solutions__intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(39.23px + 0.865vw);
+  /* a fixed 48px at every desktop width */
+  margin-bottom: 48px;
+}
+
+.solutions__title {
+  width: 50%;
+  margin: 0 0 -0.155em;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- The stack: three cards, each sticky a little lower than the last ---------- */
+/* Sticky cards only stick inside their parent's CONTENT (padding doesn't count), so an empty
+   spacer at the end gives the finished deck room to hold still before it scrolls away together. */
+.partner-stack {
+  display: flex;
+  flex-direction: column;
+  /* scroll distance between one card docking and the next arriving */
+  gap: 28vh;
+}
+
+/* the spacer: with the gap before it, the full deck holds for about a third of a screen */
+.partner-stack::after {
+  content: "";
+  height: 6vh;
+}
+
+.partner-card {
+  position: sticky;
+  /* 120px from the top, clear of the nav; each next card docks 28px lower (set per card below) */
+  top: 120px;
+  /* the card shrinks toward its top edge, so the edge stays put and peeks out above the next card */
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.partner-card:nth-child(2) {
+  top: 148px;
+}
+
+.partner-card:nth-child(3) {
+  top: 176px;
+}
+
+/* ---------- One card: name top left, copy top right, button bottom left ---------- */
+.partner-card__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--gap);
+  /* tall enough to feel like a panel, short enough that the deck fits a laptop screen */
+  height: min(520px, calc(100vh - 240px));
+  min-height: 400px;
+  /* 40px at 1440 */
+  padding: calc(30.77px + 0.641vw);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--white);
+  /* Renaissance navy, a little lighter at the top left, like light on glass */
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(35, 94, 128, 0.55), transparent 60%),
+    var(--inkwell);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.partner-card__head {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+}
+
+/* "01 / 03" in the serif, brass: the old giant numbers, now a quiet corner detail */
+.partner-card__number {
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--brass);
+}
+
+.partner-card__number span {
+  opacity: 0.5;
+}
+
+.partner-card__name {
+  margin: 0;
+  /* same size as the section title: 45.7px at 1440 */
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.partner-card__body {
+  grid-column: 7 / span 5;
+  grid-row: 1 / span 2;
+  /* lines its first row up with the name, not the small number */
+  padding-top: 48px;
+}
+
+/* who it's for: larger and white */
+.partner-card__lead {
+  margin: 0 0 20px;
+  font-size: calc(17.23px + 0.3846vw);
+  line-height: 1.35;
+}
+
+/* what we bring: smaller and quieter */
+.partner-card__more {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* ---------- The card's own button (outlined; brass on hover, the page's one accent) ---------- */
+.big-button--card {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  align-self: end;
+  border: 1px solid rgba(212, 212, 212, 0.5);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    color 0.3s ease-out,
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out;
+}
+
+.big-button--card:hover {
+  border-color: var(--brass);
+  color: #000;
+  background: var(--brass);
+}
+
+/* ---------- Veil: a black layer the script fades in as the card gets covered ---------- */
+.partner-card__veil {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Tablet and phone: plain cards in a column, no stacking ---------- */
+@media (max-width: 991px) {
+  .solutions {
+    padding-top: 100px;
+    padding-bottom: 48px;
+  }
+
+  .solutions__intro {
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .solutions__title {
+    width: 100%;
+  }
+
+  .partner-stack {
+    gap: 12px;
+  }
+
+  .partner-stack::after {
+    display: none;
+  }
+
+  .partner-card,
+  .partner-card:nth-child(2),
+  .partner-card:nth-child(3) {
+    position: relative;
+    top: auto;
+  }
+
+  .partner-card__inner {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 28px 24px 24px;
+  }
+
+  .partner-card__body {
+    padding-top: 28px;
+  }
+
+  /* full width: in the column layout "align-self: end" would push it to the right edge */
+  .big-button--card {
+    flex: none;
+    align-self: stretch;
+    margin-top: 40px;
+    height: 88px;
+  }
+}
+
+/* =========================================================
+   WHAT WE LOOK FOR: four criteria cards (each opens the shared pop-up)
+   ========================================================= */
+.deals {
+  /* 120.6px at 1440, 107px at 1024 */
+  padding: 0 var(--margin) calc(73.5px + 3.27vw);
+  background: var(--gray);
+}
+
+/* ---------- Intro: label in columns 1–4, small heading in columns 6–10 ---------- */
+.deals__intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  /* 89.8px at 1440, 80.2px at 1024 */
+  padding: calc(56.6px + 2.308vw) 0;
+}
+
+.deals__intro .label {
+  grid-column: 1 / span 4;
+}
+
+.deals__title {
+  grid-column: 6 / span 5;
+  margin: 0;
+  font-weight: 400;
+  /* 29.4px at 1440, 24.3px at 375 */
+  font-size: calc(22.46px + 0.4808vw);
+  line-height: 1.1;
+  /* Hark trims the space under the letters, so the arrows sit 7px higher */
+  margin-bottom: -0.248em;
+}
+
+/* ---------- Four cards in a row (two by two on phones) ---------- */
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the whole card is the button */
+.criterion__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  /* 28px at 1440 */
+  padding: calc(25.38px + 0.192vw);
+  border: 0;
+  border-radius: 5px;
+  color: var(--charcoal);
+  text-align: left;
+  font: inherit;
+  background: var(--white);
+  cursor: pointer;
+  transition:
+    color 0.3s ease-out,
+    background-color 0.3s ease-out;
+}
+
+/* top row: small label left, the + right */
+.criterion__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.criterion__label {
+  font-size: var(--small);
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+/* the + sits in a small grey square, like the team cards' glass + */
+.criterion__plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--gray);
+  transition:
+    color 0.3s ease-out,
+    background-color 0.3s ease-out;
+}
+
+.criterion__plus svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* the criterion itself: serif, sized so the longest word ("Succession") fits the card */
+.criterion__name {
+  font-family: var(--serif);
+  /* 37px at 1440, 29px at 375 */
+  font-size: calc(26.2px + 0.75vw);
+  line-height: 1.05;
+}
+
+/* hover (mouse only): the card turns navy, the + turns brass */
+@media (hover: hover) and (pointer: fine) {
+  .criterion__card:hover {
+    color: var(--white);
+    background: var(--inkwell);
+  }
+
+  .criterion__card:hover .criterion__plus {
+    color: var(--charcoal);
+    background: var(--brass);
+  }
+}
+
+/* the facts we don't have yet, in one line under the cards */
+.criteria__note {
+  /* 30px at 1440 */
+  margin: calc(27.38px + 0.192vw) 0 0;
+  font-size: var(--small);
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 991px) {
+  .deals__intro {
+    /* the grid gap widens to 48px, so the heading starts further right */
+    column-gap: 48px;
+    padding: 100px 0 48px;
+  }
+
+  .deals {
+    padding-bottom: 104px;
+  }
+
+  .criteria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* label above the heading */
+  .deals__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .deals {
+    padding-bottom: 42.5px;
+  }
+
+  .criterion__card {
+    aspect-ratio: 5 / 6;
+    padding: 16px;
+  }
+
+  .criterion__label {
+    font-size: 13px;
+  }
+
+  .criterion__plus {
+    width: 26px;
+    height: 26px;
+  }
+
+  .criterion__name {
+    /* fits "Founder-led" on one line in a 134px-wide card */
+    font-size: 21px;
+  }
+}
+
+/* =========================================================
+   QUESTIONS: sticky button left, a list of questions that open like drawers right
+   ========================================================= */
+.news {
+  position: relative;
+  /* 51.7px at 1440, 48px at 1024 */
+  padding: calc(39.23px + 0.865vw) var(--margin) 0;
+  background: var(--gray);
+}
+
+/* faint hairline along the top, so it separates from Recent Transactions (both grey) */
+.news::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.5px;
+  background: #000;
+  opacity: 0.3;
+}
+
+/* ---------- Two equal columns, 12px apart ---------- */
+.news__layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  /* 45.5px at 1440, 42.7px at 1024 */
+  padding-bottom: calc(35.85px + 0.673vw);
+}
+
+/* ---------- Left: label on top, then a tall wrapper holding the sticky button ---------- */
+.news__left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* 51.7px at 1440 */
+  gap: calc(39.23px + 0.865vw);
+}
+
+/* fills the rest of the column; the button sits at its bottom */
+.news__sticky {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* blue version of the big button, sticky 30px above the bottom of the screen */
+.big-button--blue {
+  flex: none;
+  /* 483px at 1440, 340px at 1024 */
+  width: calc(34.2vw - 9.7px);
+  border: 1px solid rgba(212, 212, 212, 0.5);
+  color: var(--white);
+  background: var(--cerulean);
+}
+
+.big-button--blue:hover {
+  background: var(--cobalt);
+}
+
+.news__sticky .big-button--blue {
+  position: sticky;
+  bottom: calc(27.38px + 0.192vw);
+}
+
+/* the phone button is hidden on desktop */
+.news__phone-button {
+  display: none;
+}
+
+/* ---------- Right: the list ---------- */
+.news__list {
+  flex: 1;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+
+.article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* the card: question on top, answer underneath; turns white when hovered or open */
+.article__card {
+  width: 100%;
+  /* 28px at 1440 */
+  padding: calc(25.38px + 0.192vw);
+  border-radius: 5px;
+  color: var(--charcoal);
+  transition: background-color 0.3s ease-out;
+}
+
+/* the heading only wraps the button, so screen readers still list the questions as headings */
+.article__heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* the question is one big button: tag and title on the left, + on the right */
+.article__toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+}
+
+.article__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* small grey tag; its text box is trimmed to the letters (10px) like Hark's */
+.article__tag {
+  padding: 6px 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 10px;
+  background: rgba(212, 212, 212, 0.5);
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+}
+
+/* title: the negative margins trim the space above and below the letters (15px box for one line) */
+.article__title {
+  display: block;
+  margin: -0.285em 0;
+  font-size: var(--body);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* the +: turns a quarter-and-a-bit (45deg) into an x when the answer is open */
+.article__icon {
+  display: flex;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-bottom: 2px;
+  transition: color 0.3s ease-out, transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.article__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The answer: a one-row grid that grows from 0fr to 1fr ---------- */
+/* (grid rows can animate to "fit the content", which plain height: auto can't) */
+.article__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.article__answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.article__summary {
+  width: 85%;
+  margin: 0;
+  padding-top: 22px;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.7;
+  /* long email addresses may break anywhere instead of running off the card */
+  overflow-wrap: anywhere;
+}
+
+.article__summary a {
+  color: inherit;
+}
+
+@media (max-width: 767px) {
+  .article__summary {
+    width: 100%;
+  }
+}
+
+/* small link under the answer, for anything the answer doesn't cover */
+.article__ask {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 10px;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.article__ask:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Open: white card, blue tag, + becomes x, answer slides down ---------- */
+.article.is-open .article__card {
+  background: var(--white);
+}
+
+.article.is-open .article__tag {
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+.article.is-open .article__icon {
+  color: var(--cobalt);
+  transform: rotate(45deg);
+}
+
+.article.is-open .article__answer {
+  grid-template-rows: 1fr;
+}
+
+/* the lines under it and above it fade, so the card stands on its own */
+.article.is-open .article__line,
+.article:has(+ .article.is-open) .article__line {
+  opacity: 0;
+}
+
+/* grey divider, 95% of the width (17px in from each side at 1440) */
+.article__line {
+  width: 95%;
+  height: 1px;
+  background: #919598;
+  transition: opacity 0.3s ease-out;
+}
+
+/* ---------- Hover: the article lifts out as a white card ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .article:hover .article__card {
+    background: var(--white);
+  }
+
+  .article:hover .article__tag {
+    color: var(--white);
+    background: var(--cobalt);
+  }
+
+  .article:hover .article__icon {
+    color: var(--cobalt);
+  }
+
+  /* the lines under it and above it (the previous article's line) fade */
+  .article:hover .article__line,
+  .article:has(+ .article:hover) .article__line {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tablet and phone: one column of white cards, button at the end ---------- */
+@media (max-width: 991px) {
+  .news {
+    padding-top: 40px;
+  }
+
+  .news__layout {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  /* only the label is left of the left column */
+  .news__sticky {
+    display: none;
+  }
+
+  .news__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+  }
+
+  .article__card {
+    background: var(--white);
+  }
+
+  .article__tag {
+    color: var(--white);
+    background: var(--cobalt);
+  }
+
+  .article__line {
+    display: none;
+  }
+
+  .news__phone-button {
+    display: flex;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .news__layout {
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+/* =========================================================
+   PARTNER CTA: photo section that grows in, blue glass panel
+   ========================================================= */
+/* 110vh tall: the panel sits centered in the last screen, below a 10vh lead-in */
+.cta {
+  position: relative;
+  display: flex;
+  height: 110vh;
+  overflow: hidden;
+  padding: 0 var(--margin);
+  /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
+  transform-origin: 50% 0;
+}
+
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--gray);
+}
+
+/* the last 100vh of the section; the panel is centered inside it */
+.cta__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  margin-top: auto;
+}
+
+/* ---------- Glass panel: 12-column grid, 60vh tall ---------- */
+.cta__panel {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  width: 100%;
+  height: 60vh;
+  /* 26px at 1440 */
+  padding: calc(23.38px + 0.192vw);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  color: var(--white);
+  background: rgba(35, 94, 128, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.cta__title {
+  grid-column: 1 / span 8;
+  align-self: start;
+  margin: 0 0 -0.155em;
+  font-size: var(--h3);
+  font-weight: 400;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+/* paragraph + button, pushed to the bottom of columns 9–12 */
+.cta__right {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* 23.8px at 1440 */
+  gap: calc(20.46px + 0.2308vw);
+}
+
+.cta__copy {
+  margin: 0;
+  font-size: var(--body);
+  line-height: 1.4;
+}
+
+/* big grey button, 120px tall; fills navy on hover */
+.big-button--cta {
+  flex: none;
+  height: 120px;
+}
+
+.big-button--cta:hover {
+  color: var(--white);
+  background: var(--inkwell);
+}
+
+/* this arrow stays pointing up-right */
+.big-button__arrow--up {
+  transform: none;
+}
+
+/* ---------- Tablet and phone: shorter panel, everything stacked ---------- */
+@media (max-width: 991px) {
+  .cta {
+    height: 848px;
+  }
+
+  .cta__inner {
+    height: 100%;
+  }
+
+  .cta__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 448px;
+    padding: 20px;
+  }
+
+  .cta__right {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  /* our trimmed title is shorter than Hark's box, so the paragraph needs this to land where theirs does */
+  .cta__copy {
+    margin-top: 27px;
+  }
+}
+
+/* =========================================================
+   FOOTER: one screen tall, slides over the floating menu card
+   ========================================================= */
+/* Hark's spacing unit: 15px at 1440, 13.9px at 375 (its "rem" grows a little with the screen) */
+.footer {
+  --unit: calc(13.536px + 0.1024vw);
+  --pewter: #919598;
+  --accent: var(--brass);
+  position: relative;
+  /* above the fixed nav (50), below the menu panel (60), so it covers the "Menu" card as it scrolls up */
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(1.5 * var(--unit));
+  height: 100dvh;
+  padding: calc(1.875 * var(--unit)) var(--margin);
+  color: var(--white);
+  background: var(--charcoal);
+}
+
+/* single-line labels are trimmed to their letters, like Hark's (a 16px label is a 13px box) */
+.footer__back,
+.footer__title,
+.footer__link a {
+  font-size: var(--small);
+  line-height: 13px;
+}
+
+/* ---------- Top: "Back To Top" on the left half, two link columns on the right half ---------- */
+.footer__top {
+  display: flex;
+}
+
+.footer__left {
+  display: flex;
+  align-items: flex-start;
+  width: 50%;
+}
+
+.footer__back {
+  padding: 0;
+  border: 0;
+  color: var(--pewter);
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease-out;
+}
+
+.footer__back:hover {
+  color: var(--white);
+}
+
+.footer__right {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  width: 50%;
+}
+
+/* each column: title, then the links 43px below (37px at 375) */
+.footer__column {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(34.9px + 0.563vw);
+}
+
+.footer__column--links {
+  grid-column: 7 / span 4;
+}
+
+.footer__title {
+  margin: 0;
+  color: var(--pewter);
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.125 * var(--unit));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* link on the left, its arrow at the right end of the column */
+.footer__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.footer__link a {
+  color: var(--pewter);
+  text-decoration: none;
+  transition: color 0.3s ease-out;
+}
+
+/* small aqua arrow, hidden until its link is hovered */
+.footer__icon {
+  display: flex;
+  width: calc(0.75 * var(--unit));
+  height: calc(0.75 * var(--unit));
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.footer__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* outside links get ↗ (the → turned up 45°) */
+.footer__icon--out {
+  transform: rotate(-45deg);
+}
+
+.footer__link a:hover,
+.footer__credit a:hover {
+  color: var(--white);
+}
+
+.footer__link a:hover + .footer__icon,
+.footer__credit a:hover + .footer__icon {
+  opacity: 1;
+}
+
+/* ---------- Bottom: logo + small print, legal box, credit ---------- */
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(1.875 * var(--unit));
+}
+
+.footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.footer__logo-wrap {
+  display: flex;
+  width: 50%;
+}
+
+/* a fixed 224px (Hark sizes its logo in real rem, not its growing unit) */
+.footer__logo {
+  width: 224px;
+  height: auto;
+  color: var(--white);
+}
+
+.footer__info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.75 * var(--unit));
+  width: 50%;
+}
+
+/* 14px, white at half strength; the margins trim the space above and below the lines */
+.footer__small {
+  margin: -4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.5;
+}
+
+/* ---------- Legal box ---------- */
+.footer__legal {
+  padding: 0 calc(1.875 * var(--unit));
+  border-radius: 5px;
+  background: #232323;
+}
+
+.footer__disclaimer {
+  margin: 0;
+  padding: calc(1.625 * var(--unit)) 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.5;
+  /* trims the empty space above and below the two lines, like Hark's */
+  text-box: trim-both cap alphabetic;
+}
+
+.footer__hairline {
+  display: block;
+  height: 0.5px;
+  background: var(--white);
+  opacity: 0.5;
+}
+
+/* three links on the 12-column grid: columns 1–6, 7–8, 9–10 */
+.footer__legal-links {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: calc(1.625 * var(--unit)) 0;
+}
+
+.footer__legal-link {
+  grid-column: span 2;
+  justify-self: start;
+  color: var(--white);
+  font-size: 14px;
+  line-height: 12px;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease-out;
+}
+
+.footer__legal-link--access {
+  grid-column: 1 / span 6;
+}
+
+.footer__legal-link:hover {
+  opacity: 1;
+}
+
+/* ---------- Credit line (where Hark credits its design studio) ---------- */
+.footer__credit {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--unit));
+}
+
+.footer__credit a {
+  color: var(--pewter);
+  font-size: 14px;
+  line-height: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease-out;
+}
+
+/* ---------- Tablet: top row stacks, link columns side by side, white links ---------- */
+@media (max-width: 991px) {
+  .footer__top {
+    flex-direction: column;
+    /* 37px at 800, 35px at 375 */
+    gap: calc(33.2px + 0.47vw);
+  }
+
+  .footer__left,
+  .footer__right {
+    width: 100%;
+  }
+
+  .footer__right {
+    display: flex;
+  }
+
+  .footer__column,
+  .footer__column--links {
+    width: 50%;
+  }
+
+  .footer__link a {
+    color: var(--white);
+  }
+
+  .footer__legal {
+    padding: 0 calc(1.25 * var(--unit));
+  }
+
+  .footer__disclaimer {
+    padding: 20px 0;
+  }
+
+  .footer__legal-links {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+  }
+}
+
+/* ---------- Phone: height follows the content, big gap between top and bottom ---------- */
+@media (max-width: 767px) {
+  .footer {
+    height: auto;
+    gap: 103px;
+  }
+
+  .footer__copy {
+    row-gap: 30px;
+  }
+
+  .footer__logo-wrap {
+    width: auto;
+  }
+
+  .footer__logo {
+    width: 180px;
+  }
+
+  .footer__info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .footer__logo-wrap {
+    width: 100%;
+  }
+
+  .footer__small {
+    font-size: 12px;
+  }
+
+  .footer__legal-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(1.125 * var(--unit));
+  }
+}
+
+/* =========================================================
+   TBD: facts we don't have yet (criteria, LinkedIn) are marked in brass,
+   so they're easy to spot and fill in. Never replace them with guesses.
+   ========================================================= */
+.tbd {
+  color: var(--brass);
+}
