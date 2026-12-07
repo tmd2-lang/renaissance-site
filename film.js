@@ -1,16 +1,16 @@
 /* =========================================================
    Renaissance Capital Management: the hero "film"
-   A ~12s looping 3D render of the Renaissance mark, seen through a few slow
-   camera shots with hard cuts, rendered live in Three.js:
-   - the mark's real outlines (logo-paths.js), extruded into glass:
-     the R in see-through blue glass, the swoosh and bars in clear glass
+   A ~12s looping 3D render of our own mark, live in Three.js,
+   seen through a few slow camera shots with hard cuts:
+   - the R and the swoosh + bars, extruded from the real logo (assets/mark.svg)
+   - the R in ivory crystal (as in the reverse logo); the swoosh in polished silver
+   - a night-harbor sky behind (navy, with pale sodium light bands, from mood board 01)
    - a soft studio environment map for the reflections
    - a shot list: each shot = camera start/end + look-at start/end
    ========================================================= */
 
 import * as THREE from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
-import { NAVY_PATHS, SILVER_PATHS, MARK_BOX } from "./logo-paths.js?v=1";
 
 const canvas = document.querySelector(".hero__canvas");
 
@@ -65,7 +65,7 @@ function makeStudio() {
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(makeStudio(), 0.02).texture;
 
-/* ---------- Backdrop: pale blue-grey sky, lighter toward the top left ---------- */
+/* ---------- Backdrop: a night-harbor sky, navy, lighter toward the top left ---------- */
 function makeBackdrop() {
   const size = 512;
   const c = document.createElement("canvas");
@@ -74,48 +74,41 @@ function makeBackdrop() {
   const g = c.getContext("2d");
 
   const vertical = g.createLinearGradient(0, 0, 0, size);
-  vertical.addColorStop(0, "#d6dee5");
-  vertical.addColorStop(0.55, "#b4c4d0");
-  vertical.addColorStop(1, "#97afc1");
+  vertical.addColorStop(0, "#3d5a6e");
+  vertical.addColorStop(0.55, "#1b3a52");
+  vertical.addColorStop(1, "#0a2436");
   g.fillStyle = vertical;
   g.fillRect(0, 0, size, size);
 
   const glow = g.createRadialGradient(size * 0.32, size * 0.3, 0, size * 0.32, size * 0.3, size * 0.7);
-  glow.addColorStop(0, "rgba(240, 244, 247, 0.85)");
-  glow.addColorStop(1, "rgba(240, 244, 247, 0)");
+  glow.addColorStop(0, "rgba(160, 182, 196, 0.6)");
+  glow.addColorStop(1, "rgba(160, 182, 196, 0)");
   g.fillStyle = glow;
   g.fillRect(0, 0, size, size);
 
   // soft diagonal light bands: glass only looks like glass when you can see
-  // something behind it bend, so give the refraction something to work on
+  // something behind it bend, so give the refraction something to work on.
+  // Pale sodium (#d1cea9), like the street light in the archival night photos.
   g.filter = "blur(18px)";
   const bands = [
-    { x: 0.18, width: 0.05, alpha: 0.55 },
-    { x: 0.5, width: 0.09, alpha: 0.4 },
-    { x: 0.78, width: 0.04, alpha: 0.5 },
+    { x: 0.18, width: 0.05, alpha: 0.5 },
+    { x: 0.5, width: 0.09, alpha: 0.3 },
+    { x: 0.78, width: 0.04, alpha: 0.45 },
   ];
   for (const band of bands) {
     g.save();
     g.translate(size * band.x, size / 2);
     g.rotate(-0.35);
-    g.fillStyle = `rgba(255, 255, 255, ${band.alpha})`;
+    g.fillStyle = `rgba(209, 206, 169, ${band.alpha})`;
     g.fillRect(-size * band.width / 2, -size, size * band.width, size * 2);
     g.restore();
   }
-  // darker blue bands: refraction shows best where light meets dark
+  // a darker band: refraction shows best where light meets dark
   g.save();
   g.translate(size * 0.64, size / 2);
   g.rotate(-0.35);
-  g.fillStyle = "rgba(55, 88, 128, 0.5)";
+  g.fillStyle = "rgba(5, 18, 28, 0.55)";
   g.fillRect(-size * 0.06, -size, size * 0.12, size * 2);
-  g.restore();
-
-  // a second, thinner dark band that crosses behind the blue bar, so you can see it through the tinted glass
-  g.save();
-  g.translate(size * 0.43, size / 2);
-  g.rotate(-0.35);
-  g.fillStyle = "rgba(40, 70, 110, 0.55)";
-  g.fillRect(-size * 0.025, -size, size * 0.05, size * 2);
   g.restore();
   g.filter = "none";
 
@@ -142,95 +135,99 @@ const key = new THREE.DirectionalLight(0xffffff, 1.6);
 key.position.set(-20, 30, 25);
 scene.add(key);
 
-/* ---------- The two pieces of the mark (units: the mark is 24 tall) ---------- */
-// SVGLoader reads SVG path outlines and turns them into flat Three.js shapes
-function shapesFrom(paths) {
-  const markup = `<svg xmlns="http://www.w3.org/2000/svg">${paths.map((d) => `<path d="${d}" />`).join("")}</svg>`;
-  return new SVGLoader().parse(markup).paths.flatMap((path) => SVGLoader.createShapes(path));
-}
+/* ---------- The mark: the R and the swoosh + bars, from assets/mark.svg ----------
+   The SVG is 605 × 444 units; the film works in a world where the mark is 24 tall,
+   so every piece is extruded in SVG units, then scaled down by SCALE and flipped
+   (SVG's y runs down, Three.js's runs up). */
+const SVG_W = 605;
+const SVG_H = 444;
+const SVG_X = 395;
+const SVG_Y = 18;
+const SCALE = 24 / SVG_H;
 
-const navyShapes = shapesFrom(NAVY_PATHS);
-const silverShapes = shapesFrom(SILVER_PATHS);
-
-// SVG units → scene units: the mark's 428-unit height becomes 24
-const SCALE = 24 / MARK_BOX.height;
-
-/* Rounded glass edges. The outlines are drawn in SVG units, so the bevel sizes are too
-   (÷ SCALE turns scene units into SVG units). The swoosh and bars are thin, so their
-   bevel is much smaller, or the thin tips would fold over. */
-const navyExtrude = {
-  depth: 4 / SCALE,
+/* Liquid glass has no flat faces: a bevel rounds the front into a soft pillow.
+   The bevel's inward offset keeps each outline the same size as the logo.
+   The swoosh has thin tips, so its bevel is much smaller or the tips would fold over. */
+const rExtrude = {
+  depth: 90,
   bevelEnabled: true,
-  bevelThickness: 1.2 / SCALE,
-  bevelSize: 0.3 / SCALE,
-  bevelOffset: -0.28 / SCALE,
+  bevelThickness: 22,
+  bevelSize: 9,
+  bevelOffset: -8.5,
   bevelSegments: 12,
-  curveSegments: 16,
+  curveSegments: 6,
 };
 
-const silverExtrude = {
-  depth: 3 / SCALE,
+const swooshExtrude = {
+  depth: 60,
   bevelEnabled: true,
-  bevelThickness: 0.6 / SCALE,
-  bevelSize: 0.22 / SCALE,
-  bevelOffset: -0.2 / SCALE,
-  bevelSegments: 10,
-  curveSegments: 16,
+  bevelThickness: 8,
+  bevelSize: 2.5,
+  bevelOffset: -2.2,
+  bevelSegments: 8,
+  curveSegments: 6,
 };
 
 function makeGeometry(shapes, settings) {
   const geometry = new THREE.ExtrudeGeometry(shapes, settings);
-  // center the mark on the origin and its depth on z = 0
-  geometry.translate(-(MARK_BOX.x + MARK_BOX.width / 2), -(MARK_BOX.y + MARK_BOX.height / 2), -settings.depth / 2);
-  // shrink to scene units; SVG's y points down, so flip y (and z too: two flips keep the faces facing out)
+  // center the mark on the origin (and its depth on z = 0), then flip and scale to world units
+  geometry.translate(-(SVG_X + SVG_W / 2), -(SVG_Y + SVG_H / 2), -settings.depth / 2);
+  // flipping y and z together is a half turn, not a mirror, so the faces keep pointing outward
   geometry.scale(SCALE, -SCALE, -SCALE);
   return geometry;
 }
 
-/* Clear liquid glass: both pieces use the same see-through material.
-   - transmission: light passes straight through; the backdrop bends behind it
-   - ior + thickness: how strongly it bends (1.5 = window glass, 1.7 = heavy crystal; thick = more lens-like)
-   - attenuation: only the thickest parts pick up a faint cool tint, like real glass
-   - dispersion: faint rainbow fringes at the edges, like a prism
-   - iridescence: a very thin, angle-dependent sheen (more would turn it milky) */
+/* Crystal for the R.
+   - transmission: how much light passes through (the backdrop bends behind it)
+   - roughness: frosts it, so the light inside spreads into a soft glow
+   - ior + thickness: how strongly it bends (1.5 = window glass, 1.7 = heavy crystal)
+   - clearcoat: a polished skin on top, for crisp edge highlights
+   - dispersion: faint rainbow fringes at the edges, like a prism */
 const glass = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff,
-  transmission: 1,
-  roughness: 0,
-  // keep this small: the bend is "thickness × ior", and too much makes the glass
-  // sample from off screen, which turns it a flat milky grey
+  // ivory crystal, like the R in the reverse (navy background) logo: part see-through, part milky,
+  // so it glows against the night sky instead of vanishing into it
+  color: 0xf5f2e8,
+  transmission: 0.85,
+  roughness: 0.1,
+  // keep this small: too much makes the glass sample from off screen, which turns it a flat grey
   thickness: 3,
-  ior: 1.6,
-  attenuationColor: new THREE.Color(0xdbe9f6),
+  ior: 1.55,
+  attenuationColor: new THREE.Color(0xf5f2e8),
   attenuationDistance: 40,
-  dispersion: 5,
-  iridescence: 0.15,
-  iridescenceIOR: 1.3,
+  dispersion: 3,
   specularIntensity: 1,
-  envMapIntensity: 1.6,
+  envMapIntensity: 2.8,
+  clearcoat: 1,
+  clearcoatRoughness: 0,
 });
 
-/* The R: the same clear glass, tinted blue. In transmissive glass, "color" tints
-   the light that passes through, so it stays see-through (like blue bottle glass)
-   instead of turning into painted plastic. */
-const blueGlass = glass.clone();
-// keep the tint light: a deep color, or stacking it with attenuation, makes it opaque again
-blueGlass.color = new THREE.Color(0x6aa2ff);
-blueGlass.attenuationColor = new THREE.Color(0x8fbcff);
-blueGlass.attenuationDistance = 20;
-// also let the real sky behind show through directly (plain see-through blending),
-// so the bands behind the bar stay visible through the blue
-blueGlass.transparent = true;
-blueGlass.opacity = 0.7;
+/* Polished silver for the swoosh and bars, like the logo's grey */
+const silver = new THREE.MeshPhysicalMaterial({
+  color: 0xc9cbcd,
+  metalness: 1,
+  roughness: 0.18,
+  envMapIntensity: 1.4,
+  clearcoat: 0.6,
+});
 
 const mark = new THREE.Group();
-mark.add(new THREE.Mesh(makeGeometry(navyShapes, navyExtrude), blueGlass));
-mark.add(new THREE.Mesh(makeGeometry(silverShapes, silverExtrude), glass));
 scene.add(mark);
 
-/* ---------- Camera + shot list ----------
+// load the two paths (#r and #swoosh) and extrude each with its own settings
+new SVGLoader().load(new URL("assets/mark.svg", document.baseURI).href, (data) => {
+  for (const path of data.paths) {
+    const isR = path.userData.node.id === "r";
+    const shapes = SVGLoader.createShapes(path);
+    const geometry = makeGeometry(shapes, isR ? rExtrude : swooshExtrude);
+    mark.add(new THREE.Mesh(geometry, isR ? glass : silver));
+  }
+});
+
+/* ---------- Shot list ----------
    Each shot: how long it lasts, where the camera starts/ends (from/to),
-   what it looks at (lookFrom/lookTo), and its lens (fov). Between shots: a hard cut. */
+   what it looks at (lookFrom/lookTo), and its lens (fov). Between shots: a hard cut.
+   Landmarks in world units: the R's bowl ≈ (0, 6), the stem's top ≈ (-13, 11),
+   the swoosh ≈ (-3, -3), the bars ≈ (-6, -8). */
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
 camera.add(backdrop);
 scene.add(camera);
@@ -243,13 +240,13 @@ function fitBackdrop() {
 
 const shots = [
   {
-    // 1. close-up from below: the glass swoosh in front, the blue R behind it
+    // 1. close-up from below (the original film's moves, unchanged)
     duration: 3.6,
     fov: 32,
-    from: [8, -7, 17],
-    to: [5, -6, 16],
-    lookFrom: [-3, -2, 0],
-    lookTo: [-4, -1.5, 0],
+    from: [9, 1, 21],
+    to: [6, 2.5, 20],
+    lookFrom: [-2, 9, 0],
+    lookTo: [-3, 9.5, 0],
   },
   {
     // 2. pull back: the whole mark floats in the middle, turning slightly
@@ -261,7 +258,7 @@ const shots = [
     lookTo: [0, 0, 0],
   },
   {
-    // 3. low close-up of the R's top edge against the sky
+    // 3. low close-up against the sky
     duration: 2.3,
     fov: 34,
     from: [-2, 2, 16],
@@ -270,7 +267,7 @@ const shots = [
     lookTo: [-8, 12, 1],
   },
   {
-    // 4. looking down on the R's top corner
+    // 4. looking down from above
     duration: 2.3,
     fov: 34,
     from: [4, 26, 16],
@@ -338,16 +335,8 @@ window.addEventListener("resize", resize);
 resize();
 
 /* ---------- Loop: only runs while the hero is on screen and the tab is visible ---------- */
-// ?t=5 freezes the film at 5 seconds (used to check each shot).
-// "Reduce motion" turned on in the visitor's settings: freeze at 5.6s, the shot with the whole R centered.
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const frozen = new URLSearchParams(location.search).get("t") ?? (reduceMotion ? "5.6" : null);
-// a frozen film doesn't need drawing 60 times a second: draw it for half a second (the glass
-// needs a few frames to build its see-through look), then again only after a resize
-let framesToDraw = 30;
-window.addEventListener("resize", () => {
-  framesToDraw = 30;
-});
+// ?t=5 freezes the film at 5 seconds (used to check each shot)
+const frozen = new URLSearchParams(location.search).get("t");
 let visible = true;
 let elapsed = 0;
 let last = performance.now();
@@ -359,8 +348,7 @@ new IntersectionObserver((entries) => {
 function frame(now) {
   const delta = Math.min((now - last) / 1000, 0.1);
   last = now;
-  if (visible && !document.hidden && (frozen === null || framesToDraw > 0)) {
-    framesToDraw -= 1;
+  if (visible && !document.hidden) {
     elapsed += delta;
     placeCamera(frozen !== null ? Number(frozen) : elapsed);
     renderer.render(scene, camera);

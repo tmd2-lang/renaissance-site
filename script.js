@@ -53,10 +53,12 @@ if (!reduceMotion) {
     // most count up from 0; "Exit Deadlines" counts down from 10, like a clock running out
     const from = number.dataset.from !== undefined ? Number(number.dataset.from) : 0;
     const counter = { value: from };
+    // optional text after the number, e.g. data-suffix="+" for "5+"
+    const suffix = number.dataset.suffix || "";
 
     gsap.set(line, { scaleX: 0 });
     if (hasCount) {
-      number.textContent = from;
+      number.textContent = from + suffix;
     }
 
     const tl = gsap.timeline({
@@ -77,7 +79,7 @@ if (!reduceMotion) {
         duration: from > to ? 1.4 : 1,
         ease: from > to ? "none" : "power2.out",
         onUpdate: () => {
-          number.textContent = Math.round(counter.value);
+          number.textContent = Math.round(counter.value) + suffix;
         },
       });
     }
@@ -224,9 +226,6 @@ people.forEach((person) => {
 });
 
 // What We Look For: each card opens its explanation in the same pop-up
-document.querySelectorAll(".criterion").forEach((criterion) => {
-  criterion.querySelector(".criterion__card").addEventListener("click", () => openBio(criterion));
-});
 
 popClose.addEventListener("click", closeBio);
 popBg.addEventListener("click", closeBio);

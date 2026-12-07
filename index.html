@@ -34,8 +34,11 @@
        Hanken Grotesk ≈ Aeonik Pro (1.2% off), Besley ≈ Suisse Works (3.3% off) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Besley&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=59">
+  <!-- the two voices (from v8): General Sans for everything, Baskervville italic for the accent half of headlines and for numbers -->
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=81">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -63,6 +66,7 @@
   </svg>
 
   <!-- ============ NAV: logo (left) + glass menu card (right), fixed on top of everything ============ -->
+  <!-- NAV: one floating glass bar (logo, pages, Contact). Light glass over the first screen, solid navy after it (site.js) -->
   <nav class="nav" aria-label="Main">
     <a class="nav__logo" href="./" aria-label="Renaissance Capital Management home">
       <!-- The Renaissance logo, laid out side by side for the nav -->
@@ -74,37 +78,28 @@
       </svg>
     </a>
 
-    <!-- The card: open (with 3 links) over the hero, folded to its top row further down.
-         Clicking its top row opens the full menu panel. -->
-    <div class="card" data-state="open">
-      <button class="card__top" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="plus" aria-hidden="true"></span>
-        <span class="card__labels">
-          <span class="card__label card__label--expand">Click to Expand</span>
-          <span class="card__label card__label--menu">Menu</span>
-        </span>
-      </button>
-      <div class="card__links">
-        <a class="card__link" href="#approach">Who We Are</a>
-        <a class="card__link" href="#team">Our People</a>
-        <a class="card__link" href="#contact">Contact</a>
-      </div>
+    <!-- the pages, then the one filled button; on tablets and phones a Menu button opens the full menu instead -->
+    <div class="nav__links">
+      <a class="nav__link" href="./" aria-current="page">Home</a>
+      <a class="nav__link" href="about.html">About Us</a>
+      <a class="nav__link" href="approach.html">Our Approach</a>
+      <a class="nav__link" href="people.html">Our People</a>
+      <a class="nav__contact" href="contact.html">Contact</a>
     </div>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </nav>
 
   <!-- ============ MENU: blurred backdrop + white panel on the right half ============ -->
   <div class="menu" id="menu" aria-hidden="true" data-lenis-prevent>
     <div class="menu__backdrop"></div>
 
-    <!-- Big serif number of the link you hover, bottom left (01–06) -->
+    <!-- Big serif number of the link you hover, bottom left (01–05) -->
     <div class="menu__numbers" aria-hidden="true">
       <span class="menu__number">01</span>
       <span class="menu__number">02</span>
       <span class="menu__number">03</span>
       <span class="menu__number">04</span>
       <span class="menu__number">05</span>
-      <span class="menu__number">06</span>
-      <span class="menu__number">07</span>
     </div>
 
     <div class="menu__panel">
@@ -117,10 +112,8 @@
         <li><a class="menu__item" href="./">Home</a></li>
         <li><a class="menu__item" href="about.html">About Us</a></li>
         <li><a class="menu__item" href="approach.html">Our Approach</a></li>
-        <li><a class="menu__item" href="#team">Our People</a></li>
-        <li><a class="menu__item" href="#partners">Who We Partner With</a></li>
-        <li><a class="menu__item" href="#criteria">What We Look For</a></li>
-        <li><a class="menu__item" href="#contact">Contact Us</a></li>
+        <li><a class="menu__item" href="people.html">Our People</a></li>
+        <li><a class="menu__item" href="contact.html">Contact Us</a></li>
       </ul>
 
       <div class="menu__bottom">
@@ -131,11 +124,11 @@
             <a class="menu__small" href="#">Accessibility Statement</a>
           </div>
           <div class="menu__legal-col">
-            <a class="menu__small" href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a>
+            <a class="menu__small" href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a>
           </div>
         </div>
         <div class="menu__tiles">
-          <a class="menu__tile" href="mailto:info@renaissancecapitalmanagement.com">Email Us <span class="arrow-ne" aria-hidden="true">↗</span></a>
+          <a class="menu__tile" href="mailto:contact@renaissancecapitalmanagement.com">Email Us <span class="arrow-ne" aria-hidden="true">↗</span></a>
           <a class="menu__tile" href="#">LinkedIn <span class="tbd">(tbd)</span> <span class="arrow-ne" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -155,10 +148,10 @@
       </div>
 
       <div class="hero__screen">
-        <h1 class="hero__title">Partners in the<br class="hero__break"> Pursuit of Excellence</h1>
+        <h1 class="hero__title">Partners in the<br class="hero__break"> Pursuit <span class="tone">of Excellence</span></h1>
       </div>
       <div class="hero__more">
-        <p class="hero__body">We partner with founders of exceptional businesses and for the long term, with patient capital, hands-on partners and no exit date.</p>
+        <p class="hero__body">We partner with founders of exceptional businesses for the long term, with patient capital, hands-on partners and no exit date.</p>
       </div>
     </section>
 
@@ -171,7 +164,7 @@
       <div class="who__inner">
         <div class="who__top">
           <p class="label"><span class="label__dot" aria-hidden="true"></span>Who We Are</p>
-          <p class="who__text">Renaissance is a New York holding company built to own, not to sell. We partner with founders of exceptional businesses and stay for the long term.</p>
+          <p class="who__text">Renaissance is a New York-based holding company that partners with founders and small-business owners, providing strategic, long-term capital and operational guidance to unlock enduring value in their next phase of growth.</p>
         </div>
 
         <!-- Bottom row: columns 8–12 hold the buttons, then the paragraph (on phones the paragraph goes first) -->
@@ -183,14 +176,14 @@
                 <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
               </svg>
             </a>
-            <a class="big-button big-button--solutions" href="#criteria">
-              <span>What We Look For</span>
+            <a class="big-button big-button--solutions" href="approach.html">
+              <span>Our Approach</span>
               <svg class="big-button__arrow" viewBox="0 0 11 10" fill="none" aria-hidden="true">
                 <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
               </svg>
             </a>
           </div>
-          <p class="who__small">Our partners bring investment, financing, legal and growth experience to every relationship. With no fund timeline and no exit date, every decision is made for the business, not for a fund&rsquo;s clock.</p>
+          <p class="who__small">Our partners bring in-house investment, legal, consulting, marketing, growth, commercial real estate and capital markets expertise to every relationship. With no fund timeline and no exit date, every decision is made for the business, not for a fund&rsquo;s clock.</p>
         </div>
       </div>
     </section>
@@ -204,27 +197,27 @@
 
     <!-- ============ CORE STATS: a still from our 3D film, with four frosted-glass cards on top ============ -->
     <section class="stats" aria-label="Core stats">
-      <!-- A still frame from our 3D film (film.js ?still=...), toned steel blue -->
-      <img class="stats__bg" src="assets/stats-bg.webp?v=2" srcset="assets/stats-bg-1280.webp?v=2 1280w, assets/stats-bg.webp?v=2 2560w" sizes="100vw" alt="" loading="lazy">
+      <!-- A still frame from our 3D film (film.js ?still=...): the navy R- -->
+      <img class="stats__bg" src="assets/stats-bg.webp?v=3" srcset="assets/stats-bg-1280.webp?v=3 1280w, assets/stats-bg.webp?v=3 2560w" sizes="100vw" alt="" loading="lazy">
 
       <!-- Desktop: one row of four; tablet and phone: a strip you swipe sideways.
            The HTML holds the final numbers; script.js counts up to them (data-count), and the last one
            counts DOWN from 10 to 0 (data-from), like a fund clock running out. -->
       <div class="stats__row">
           <div class="stat">
-            <p class="stat__number"><span class="tbd">XX</span>+</p>
+            <p class="stat__number" data-count="7">7</p>
             <div class="stat__bottom">
               <span class="stat__line" aria-hidden="true"></span>
-              <p class="stat__label">Years of Combined Experience</p>
-              <p class="stat__text">Across investing, banking, credit, law and growth.</p>
+              <p class="stat__label">Partners</p>
+              <p class="stat__text">Every partnership gets direct access to the entire team.</p>
             </div>
           </div>
           <div class="stat">
-            <p class="stat__number" data-count="4">4</p>
+            <p class="stat__number" data-count="5" data-suffix="+">5+</p>
             <div class="stat__bottom">
               <span class="stat__line" aria-hidden="true"></span>
-              <p class="stat__label">Disciplines Under One Roof</p>
-              <p class="stat__text">Investment, financing, legal and growth at every table.</p>
+              <p class="stat__label">Areas of Expertise In-House</p>
+              <p class="stat__text">From investment and law to real estate and capital markets.</p>
             </div>
           </div>
           <div class="stat">
@@ -251,46 +244,46 @@
       <section class="edges edges--first" id="philosophy">
         <div class="edges__intro">
           <p class="label"><span class="label__dot" aria-hidden="true"></span>Our Philosophy</p>
-          <h2 class="edges__title">What we believe</h2>
+          <h2 class="edges__title">What <span class="tone">we believe</span></h2>
         </div>
 
         <!-- each point fades up as it arrives (script.js) -->
         <ul class="edges__list">
           <li class="edge">
             <p class="edge__number" aria-hidden="true">01</p>
-            <h3 class="edge__title">Founders First</h3>
-            <p class="edge__text">The business you built is the reason we&rsquo;re here. We start with your goals and shape the deal around them.</p>
+            <h3 class="edge__title">Founder Focus</h3>
+            <p class="edge__text">We put founders and business owners at the center of everything we do. By understanding your vision, goals, and challenges, we develop strategic capital solutions designed to support your ambitions and position your business for lasting success.</p>
           </li>
           <li class="edge">
             <p class="edge__number" aria-hidden="true">02</p>
-            <h3 class="edge__title">Patience</h3>
-            <p class="edge__text">No fund clock and no exit date. We hold for the long term and make the decision that&rsquo;s right for the business.</p>
+            <h3 class="edge__title">Streamlined Solutions</h3>
+            <p class="edge__text">Capital management shouldn&rsquo;t be complicated. We simplify the process through thoughtful structuring, efficient execution, and tailored financial solutions that align with your business objectives.</p>
           </li>
           <li class="edge">
             <p class="edge__number" aria-hidden="true">03</p>
-            <h3 class="edge__title">Simplicity</h3>
-            <p class="edge__text">Clear terms, a straightforward process and partners who answer you directly.</p>
+            <h3 class="edge__title">Operational Expertise</h3>
+            <p class="edge__text">Beyond capital, we understand what it takes to build and operate successful businesses. Our hands-on approach and strategic perspective help identify opportunities, improve operational performance, and create sustainable value.</p>
           </li>
           <li class="edge">
             <p class="edge__number" aria-hidden="true">04</p>
-            <h3 class="edge__title">Involvement</h3>
-            <p class="edge__text">We bring investment, financing, legal and growth experience to the table, and work alongside management, not over it.</p>
+            <h3 class="edge__title">Long-Term Capital</h3>
+            <p class="edge__text">We believe meaningful growth requires more than short-term financing. We take a long-term perspective, providing strategic capital solutions designed to strengthen businesses, support continued expansion, and build enduring value.</p>
           </li>
         </ul>
       </section>
     </div>
 
-    <!-- ============ MEDIA BREAK: New York blue glass, four clips stitched into one seamless 18.6s loop ============
-         Plays muted, only while on screen (script.js). Phones get a smaller, taller crop; "reduce motion" keeps the still. -->
-    <section class="city" aria-label="New York">
+    <!-- ============ MEDIA BREAK: "The Long View", our own 27s brand film, silent and on loop ============
+         Plays muted, only while on screen (site.js). Phones get a smaller file in the film's own 4:3 shape,
+         so the captions are never cropped; "reduce motion" keeps the still. -->
+    <section class="city" aria-label="The Long View">
       <!-- the frame starts edge to edge, then pulls in to the page margins with rounded corners as it scrolls up (script.js) -->
       <div class="city__frame">
         <video class="city__video" muted loop playsinline preload="none"
-               poster="assets/media/nyc-poster.webp" aria-hidden="true">
-          <source src="assets/media/nyc-loop-phone.mp4" type="video/mp4" media="(max-width: 767px)">
-          <source src="assets/media/nyc-loop.mp4" type="video/mp4">
+               poster="assets/media/long-view-poster.webp" aria-label="The Long View: a short film about Renaissance">
+          <source src="assets/media/long-view-phone.mp4" type="video/mp4" media="(max-width: 767px)">
+          <source src="assets/media/long-view.mp4" type="video/mp4">
         </video>
-        <p class="label city__label"><span class="label__dot city__dot" aria-hidden="true"></span>Based in New York</p>
       </div>
     </section>
 
@@ -300,8 +293,8 @@
       <div class="team__intro">
         <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
         <div class="team__intro-text">
-          <h2 class="team__title">Investment, financing, legal and growth expertise under one roof</h2>
-          <p class="team__body">The people you meet are the people who decide. Between us we cover investment, financing, law and growth, and every partnership gets all of it.</p>
+          <h2 class="team__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of a business&rsquo;s life cycle</span></h2>
+          <p class="team__body">The people you meet are the people who decide. Between us we cover investment, law, growth and capital markets, and every partnership gets all of it.</p>
         </div>
       </div>
 
@@ -394,7 +387,7 @@
       <section class="solutions" id="partners" data-grow>
         <div class="solutions__intro">
           <p class="label"><span class="label__dot label__dot--alt" aria-hidden="true"></span>Who We Partner With</p>
-          <h2 class="solutions__title">Three kinds of partners, one standard</h2>
+          <h2 class="solutions__title">Three kinds of partners, <span class="tone">one standard</span></h2>
         </div>
 
         <!-- Three cards, one per kind of partner. On desktop each card is sticky a little lower than the one before,
@@ -407,8 +400,8 @@
                 <h3 class="partner-card__name">Founders &amp; Owners</h3>
               </div>
               <div class="partner-card__body">
-                <p class="partner-card__lead">For founders ready for their next chapter, whether that means growth, succession or stepping back.</p>
-                <p class="partner-card__more">We buy to own for the long term, keep what makes the business work and bring capital, structure and support where they help.</p>
+                <p class="partner-card__lead">For founders seeking aligned partners to execute their next phase of growth.</p>
+                <p class="partner-card__more">We seek to empower founders with the requisite resources and expertise to turn ideas into tangible solutions.</p>
               </div>
               <a class="big-button big-button--card" href="#contact">
                 <span>Start a Conversation</span>
@@ -427,10 +420,10 @@
                 <h3 class="partner-card__name">Sourcing Partners</h3>
               </div>
               <div class="partner-card__body">
-                <p class="partner-card__lead">For brokers, bankers, lawyers and advisors who bring us businesses worth owning.</p>
-                <p class="partner-card__more">A direct line to the partners who decide, clear and honest answers, and a buyer who treats your clients with care.</p>
+                <p class="partner-card__lead">For brokers, bankers, lawyers and advisors who connect us with exceptional founders and businesses.</p>
+                <p class="partner-card__more">A direct line to the team who decides, with clear and honest answers, and a partner who treats your clients with care.</p>
               </div>
-              <a class="big-button big-button--card" href="mailto:info@renaissancecapitalmanagement.com?subject=Business%20introduction">
+              <a class="big-button big-button--card" href="mailto:contact@renaissancecapitalmanagement.com?subject=Business%20introduction">
                 <span>Send Us a Business</span>
                 <svg class="big-button__arrow" viewBox="0 0 11 10" fill="none" aria-hidden="true">
                 <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
@@ -447,10 +440,10 @@
                 <h3 class="partner-card__name">Investors</h3>
               </div>
               <div class="partner-card__body">
-                <p class="partner-card__lead">For investors who want to own great private businesses alongside a committed team.</p>
-                <p class="partner-card__more">Long-term capital, aligned incentives and no fund timeline forcing a sale.</p>
+                <p class="partner-card__lead">For investors who are aligned with long-term capital deployment alongside a committed team.</p>
+                <p class="partner-card__more">Radical transparency, disciplined investment and a commitment to unwavering integrity.</p>
               </div>
-              <a class="big-button big-button--card" href="mailto:info@renaissancecapitalmanagement.com?subject=Investor%20inquiry">
+              <a class="big-button big-button--card" href="mailto:contact@renaissancecapitalmanagement.com?subject=Investor%20inquiry">
                 <span>Investor Inquiries</span>
                 <svg class="big-button__arrow" viewBox="0 0 11 10" fill="none" aria-hidden="true">
                 <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
@@ -464,81 +457,12 @@
       </section>
     </div>
 
-    <!-- This wrapper keeps the logo dark over What We Look For and Questions -->
+    <!-- This wrapper keeps the logo dark over Questions -->
     <div data-nav="dark">
 
-    <!-- ============ WHAT WE LOOK FOR: four criteria cards, each opens a pop-up that explains it ============ -->
-      <section class="deals" id="criteria">
-        <div class="deals__intro">
-          <p class="label"><span class="label__dot" aria-hidden="true"></span>What We Look For</p>
-          <h2 class="deals__title">Founder-led businesses with a reason to last</h2>
-        </div>
-
-        <!-- Four cards; clicking one opens its explanation in the same pop-up as the team bios -->
-        <ul class="criteria">
-        <li class="criterion" data-photo="assets/deals/deal-1.webp?v=2">
-          <button class="criterion__card" type="button" aria-haspopup="dialog">
-            <span class="criterion__top">
-              <span class="criterion__label">Ownership</span>
-              <span class="criterion__plus"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg></span>
-            </span>
-            <span class="criterion__name">Founder&#8209;led</span>
-          </button>
-          <!-- the explanation, shown in the shared pop-up (see script.js) -->
-          <div class="criterion__detail" hidden>
-            <p>We partner with businesses that were built, and are still run, by their founders or founding families.</p>
-            <p>Founders know their customers, their people and what makes the business work, and that&rsquo;s what we want to build on.</p>
-          </div>
-        </li>
-        <li class="criterion" data-photo="assets/deals/deal-2.webp?v=2">
-          <button class="criterion__card" type="button" aria-haspopup="dialog">
-            <span class="criterion__top">
-              <span class="criterion__label">Situation</span>
-              <span class="criterion__plus"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg></span>
-            </span>
-            <span class="criterion__name">Succession</span>
-          </button>
-          <!-- the explanation, shown in the shared pop-up (see script.js) -->
-          <div class="criterion__detail" hidden>
-            <p>For owners thinking about what&rsquo;s next: retirement, a gradual handover or a partner to help the business grow.</p>
-            <p>We work through the timing and the structure with you, so the business is ready for its next chapter.</p>
-          </div>
-        </li>
-        <li class="criterion" data-photo="assets/deals/deal-3.webp?v=2">
-          <button class="criterion__card" type="button" aria-haspopup="dialog">
-            <span class="criterion__top">
-              <span class="criterion__label">Financial Profile</span>
-              <span class="criterion__plus"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg></span>
-            </span>
-            <span class="criterion__name">Proven profits</span>
-          </button>
-          <!-- the explanation, shown in the shared pop-up (see script.js) -->
-          <div class="criterion__detail" hidden>
-            <p>We look for profitable businesses with a track record, not turnarounds or early-stage ideas.</p>
-            <p>Revenue and EBITDA range: <span class="tbd">tbd</span>.</p>
-          </div>
-        </li>
-        <li class="criterion" data-photo="assets/deals/deal-4.webp?v=2">
-          <button class="criterion__card" type="button" aria-haspopup="dialog">
-            <span class="criterion__top">
-              <span class="criterion__label">Hold Period</span>
-              <span class="criterion__plus"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg></span>
-            </span>
-            <span class="criterion__name">Long&#8209;term hold</span>
-          </button>
-          <!-- the explanation, shown in the shared pop-up (see script.js) -->
-          <div class="criterion__detail" hidden>
-            <p>We&rsquo;re a holding company, not a fund. We buy to own, with no planned exit and no fund clock running.</p>
-            <p>That patience lets us make the decision that&rsquo;s best for the business, every time.</p>
-          </div>
-        </li>
-        </ul>
-
-        <p class="criteria__note">Size range, industries and region: <span class="tbd">tbd</span>.</p>
-      </section>
-
       <!-- ============ QUESTIONS FOUNDERS ASK: a sticky button on the left, the questions on the right ============ -->
-      <section class="news" id="questions">
+      <!-- HIDDEN FOR NOW (kept for later): remove the word "hidden" below to bring the FAQ back -->
+      <section class="news" id="questions" hidden>
         <div class="news__layout">
           <div class="news__left">
             <p class="label"><span class="label__dot" aria-hidden="true"></span>Questions Founders Ask</p>
@@ -610,7 +534,7 @@
                 <button class="article__toggle" type="button" aria-expanded="false" aria-controls="answer-3">
                   <span class="article__top">
                     <span class="article__tag">Fit</span>
-                    <span class="article__title">What kinds of businesses do you buy?</span>
+                    <span class="article__title">What kinds of businesses do you partner with?</span>
                   </span>
                   <span class="article__icon" aria-hidden="true">
                     <svg viewBox="0 0 14 14" fill="none">
@@ -622,7 +546,7 @@
               <!-- the answer: closed at 0 height, slides open when the question is clicked -->
               <div class="article__answer" id="answer-3">
                 <div class="article__answer-inner">
-                  <p class="article__summary">Founder-led businesses with a reason to last. Our size range and target industries: <span class="tbd">tbd</span>.</p>
+                  <p class="article__summary">Founder-led businesses with a proven model and room to grow, where our capital and expertise can help the founder execute their next phase. Not sure if you fit? Ask us.</p>
                   <a class="article__ask" href="#contact">Ask us directly <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </div>
@@ -672,7 +596,7 @@
               <!-- the answer: closed at 0 height, slides open when the question is clicked -->
               <div class="article__answer" id="answer-5">
                 <div class="article__answer-inner">
-                  <p class="article__summary">Send a short summary to <a href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a> and one of our partners will get back to you.</p>
+                  <p class="article__summary">Send a short summary to <a href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a> and one of our partners will get back to you.</p>
                   <a class="article__ask" href="#contact">Ask us directly <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </div>
@@ -697,7 +621,7 @@
               <!-- the answer: closed at 0 height, slides open when the question is clicked -->
               <div class="article__answer" id="answer-6">
                 <div class="article__answer-inner">
-                  <p class="article__summary">Investment, financing, legal and growth experience from our partners, applied to the decisions that matter most for your business.</p>
+                  <p class="article__summary">Investment, legal, growth and capital markets experience from our partners, applied to the decisions that matter most for your business.</p>
                   <a class="article__ask" href="#contact">Ask us directly <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </div>
@@ -717,24 +641,13 @@
       </section>
     </div>
 
-    <!-- ============ CONTACT: a picture that grows in, with a blue glass panel and one big button ============ -->
+    <!-- ============ CONTACT: one glass card over the navy R-, in a rounded navy panel (v8's closing panel) ============ -->
     <div class="grow">
-      <section class="cta" id="contact" data-grow>
-        <img class="cta__bg" src="assets/cta-bg.webp?v=2" srcset="assets/cta-bg-960.webp?v=2 960w, assets/cta-bg.webp?v=2 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
-        <!-- the panel is centered in the section's last screen -->
-        <div class="cta__inner">
-          <div class="cta__panel">
-            <h2 class="cta__title">Let&rsquo;s talk about what&rsquo;s next</h2>
-            <div class="cta__right">
-              <p class="cta__copy">Whether you&rsquo;re a founder thinking about your next chapter, an advisor with a client in mind or an investor, we&rsquo;d like to hear from you.</p>
-              <a class="big-button big-button--cta" href="mailto:info@renaissancecapitalmanagement.com">
-                <span>Get in Touch</span>
-                <svg class="big-button__arrow big-button__arrow--up" viewBox="0 0 11 10" fill="none" aria-hidden="true">
-                  <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
+      <section class="cta" id="contact">
+        <img class="cta__bg" src="assets/cta-bg.webp?v=3" srcset="assets/cta-bg-960.webp?v=3 960w, assets/cta-bg.webp?v=3 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
+        <div class="cta__card">
+          <p class="cta__line">If you&rsquo;ve built something worth keeping, <span class="cta__tone">we&rsquo;d be glad to talk.</span></p>
+          <a class="cta__button" href="contact.html">Start a conversation</a>
         </div>
       </section>
     </div>
@@ -785,19 +698,11 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="#team">Our People</a>
+              <a href="people.html">Our People</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="#partners">Who We Partner With</a>
-              <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
-            </li>
-            <li class="footer__link">
-              <a href="#criteria">What We Look For</a>
-              <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
-            </li>
-            <li class="footer__link">
-              <a href="#contact">Contact Us</a>
+              <a href="contact.html">Contact Us</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
           </ul>
@@ -810,7 +715,7 @@
               <span class="footer__icon footer__icon--out"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="mailto:info@renaissancecapitalmanagement.com">Email</a>
+              <a href="mailto:contact@renaissancecapitalmanagement.com">Email</a>
               <span class="footer__icon footer__icon--out"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
           </ul>
@@ -827,9 +732,8 @@
           </svg>
         </div>
         <div class="footer__info">
-          <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a></p>
+          <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a></p>
           <p class="footer__small">&copy; 2026 Renaissance Capital Management.</p>
-          <p class="footer__small footer__credit">Footage: Video Fullness, Kurt Von, Monserrat Quirarte and William Adams on Pexels.</p>
         </div>
       </div>
 
@@ -850,8 +754,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="site.js?v=1"></script>
-  <script src="script.js?v=21"></script>
-  <script type="module" src="film.js?v=14"></script>
+  <script src="site.js?v=5"></script>
+  <script src="script.js?v=23"></script>
+  <script type="module" src="film.js?v=15"></script>
 </body>
 </html>

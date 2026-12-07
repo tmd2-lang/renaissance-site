@@ -34,8 +34,11 @@
        Hanken Grotesk ≈ Aeonik Pro (1.2% off), Besley ≈ Suisse Works (3.3% off) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Besley&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=59">
+  <!-- the two voices (from v8): General Sans for everything, Baskervville italic for the accent half of headlines and for numbers -->
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=81">
 
 </head>
 <body>
@@ -54,6 +57,7 @@
   </svg>
 
   <!-- ============ NAV: logo (left) + glass menu card (right), fixed on top of everything ============ -->
+  <!-- NAV: one floating glass bar (logo, pages, Contact). Light glass over the first screen, solid navy after it (site.js) -->
   <nav class="nav" aria-label="Main">
     <a class="nav__logo" href="./" aria-label="Renaissance Capital Management home">
       <!-- The Renaissance logo, laid out side by side for the nav -->
@@ -65,37 +69,28 @@
       </svg>
     </a>
 
-    <!-- The card: open (with 3 links) over the hero, folded to its top row further down.
-         Clicking its top row opens the full menu panel. -->
-    <div class="card" data-state="open">
-      <button class="card__top" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="plus" aria-hidden="true"></span>
-        <span class="card__labels">
-          <span class="card__label card__label--expand">Click to Expand</span>
-          <span class="card__label card__label--menu">Menu</span>
-        </span>
-      </button>
-      <div class="card__links">
-        <a class="card__link" href="#overview">Overview</a>
-        <a class="card__link" href="./#team">Our People</a>
-        <a class="card__link" href="#contact">Contact</a>
-      </div>
+    <!-- the pages, then the one filled button; on tablets and phones a Menu button opens the full menu instead -->
+    <div class="nav__links">
+      <a class="nav__link" href="./">Home</a>
+      <a class="nav__link" href="about.html" aria-current="page">About Us</a>
+      <a class="nav__link" href="approach.html">Our Approach</a>
+      <a class="nav__link" href="people.html">Our People</a>
+      <a class="nav__contact" href="contact.html">Contact</a>
     </div>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </nav>
 
   <!-- ============ MENU: blurred backdrop + white panel on the right half ============ -->
   <div class="menu" id="menu" aria-hidden="true" data-lenis-prevent>
     <div class="menu__backdrop"></div>
 
-    <!-- Big serif number of the link you hover, bottom left (01–06) -->
+    <!-- Big serif number of the link you hover, bottom left (01–05) -->
     <div class="menu__numbers" aria-hidden="true">
       <span class="menu__number">01</span>
       <span class="menu__number">02</span>
       <span class="menu__number">03</span>
       <span class="menu__number">04</span>
       <span class="menu__number">05</span>
-      <span class="menu__number">06</span>
-      <span class="menu__number">07</span>
     </div>
 
     <div class="menu__panel">
@@ -108,10 +103,8 @@
         <li><a class="menu__item" href="./">Home</a></li>
         <li><a class="menu__item" href="about.html">About Us</a></li>
         <li><a class="menu__item" href="approach.html">Our Approach</a></li>
-        <li><a class="menu__item" href="./#team">Our People</a></li>
-        <li><a class="menu__item" href="./#partners">Who We Partner With</a></li>
-        <li><a class="menu__item" href="./#criteria">What We Look For</a></li>
-        <li><a class="menu__item" href="#contact">Contact Us</a></li>
+        <li><a class="menu__item" href="people.html">Our People</a></li>
+        <li><a class="menu__item" href="contact.html">Contact Us</a></li>
       </ul>
 
       <div class="menu__bottom">
@@ -122,11 +115,11 @@
             <a class="menu__small" href="#">Accessibility Statement</a>
           </div>
           <div class="menu__legal-col">
-            <a class="menu__small" href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a>
+            <a class="menu__small" href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a>
           </div>
         </div>
         <div class="menu__tiles">
-          <a class="menu__tile" href="mailto:info@renaissancecapitalmanagement.com">Email Us <span class="arrow-ne" aria-hidden="true">↗</span></a>
+          <a class="menu__tile" href="mailto:contact@renaissancecapitalmanagement.com">Email Us <span class="arrow-ne" aria-hidden="true">↗</span></a>
           <a class="menu__tile" href="#">LinkedIn <span class="tbd">(tbd)</span> <span class="arrow-ne" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -139,76 +132,57 @@
       <img class="page-hero__bg" src="assets/about/hudson-yards.webp" srcset="assets/about/hudson-yards-1200.webp 1200w, assets/about/hudson-yards.webp 2400w" sizes="100vw" alt="Hudson Yards, New York, at sunset">
       <div class="page-hero__inner">
         <p class="label page-hero__label"><span class="label__dot page-hero__dot" aria-hidden="true"></span>About Us</p>
-        <h1 class="page-hero__title">A long-term home for exceptional businesses</h1>
+        <h1 class="page-hero__title">A long-term home <span class="tone">for exceptional businesses</span></h1>
       </div>
     </section>
 
     <!-- data-nav="dark": the logo turns black over the white sections below -->
     <div data-nav="dark">
 
-    <!-- ============ OVERVIEW: one big sentence, one short paragraph, then the plain facts ============ -->
+    <!-- ============ OVERVIEW: one big sentence, one short paragraph ============ -->
     <section class="overview" id="overview">
       <p class="label"><span class="label__dot" aria-hidden="true"></span>Overview</p>
-      <p class="overview__lead">A collective of partners who share one standard: the pursuit of excellence.</p>
-      <p class="overview__body">We partner with founders of exemplary businesses and own them for the long term, with investment, financing, legal and growth expertise under one roof.</p>
-
-      <dl class="facts">
-        <div class="fact">
-          <dt class="fact__term">Founded</dt>
-          <dd class="fact__value"><span class="tbd">tbd</span></dd>
-        </div>
-        <div class="fact">
-          <dt class="fact__term">Based in</dt>
-          <dd class="fact__value">New York</dd>
-        </div>
-        <div class="fact">
-          <dt class="fact__term">Structure</dt>
-          <dd class="fact__value">Holding company</dd>
-        </div>
-        <div class="fact">
-          <dt class="fact__term">Focus</dt>
-          <dd class="fact__value"><span class="tbd">tbd</span></dd>
-        </div>
-      </dl>
+      <p class="overview__lead">A collective of partners who share one standard: <span class="tone">the pursuit of excellence.</span></p>
+      <p class="overview__body">We partner with founders of exemplary businesses and own them for the long term, with investment, legal, growth and capital markets expertise under one roof.</p>
     </section>
 
     <!-- ============ OUR PHILOSOPHY: four rows, each a number, a photo, a title and one line (Grain's pattern) ============ -->
     <section class="beliefs" id="philosophy">
       <div class="beliefs__intro">
         <p class="label"><span class="label__dot" aria-hidden="true"></span>Our Philosophy</p>
-        <h2 class="beliefs__title">What we believe</h2>
+        <h2 class="beliefs__title">What <span class="tone">we believe</span></h2>
       </div>
       <ul class="beliefs__list">
         <li class="belief">
           <p class="belief__number" aria-hidden="true">01</p>
           <div class="belief__photo"><img class="belief__img" src="assets/about/boardroom-long.webp" alt="An empty conference room with a long table" loading="lazy"></div>
           <div class="belief__text">
-            <h3 class="belief__title">Founders First</h3>
-            <p class="belief__line">We start with your goals and shape the deal around them.</p>
+            <h3 class="belief__title">Founder Focus</h3>
+            <p class="belief__line">We put founders and business owners at the center of everything we do. By understanding your vision, goals, and challenges, we develop strategic capital solutions designed to support your ambitions and position your business for lasting success.</p>
           </div>
         </li>
         <li class="belief">
           <p class="belief__number" aria-hidden="true">02</p>
-          <div class="belief__photo"><img class="belief__img" src="assets/about/towers.webp" alt="Glass towers seen from below" loading="lazy"></div>
+          <div class="belief__photo"><img class="belief__img" src="assets/about/glass-curve.webp" alt="A smooth curved glass facade against a blue sky" loading="lazy"></div>
           <div class="belief__text">
-            <h3 class="belief__title">Patience</h3>
-            <p class="belief__line">No fund clock and no exit date. We hold for the long term.</p>
+            <h3 class="belief__title">Streamlined Solutions</h3>
+            <p class="belief__line">Capital management shouldn&rsquo;t be complicated. We simplify the process through thoughtful structuring, efficient execution, and tailored financial solutions that align with your business objectives.</p>
           </div>
         </li>
         <li class="belief">
           <p class="belief__number" aria-hidden="true">03</p>
-          <div class="belief__photo"><img class="belief__img" src="assets/about/glass-curve.webp" alt="A smooth curved glass facade against a blue sky" loading="lazy"></div>
+          <div class="belief__photo"><img class="belief__img" src="assets/about/boardroom-glass.webp" alt="A boardroom with floor-to-ceiling windows" loading="lazy"></div>
           <div class="belief__text">
-            <h3 class="belief__title">Simplicity</h3>
-            <p class="belief__line">Clear terms, a straightforward process, direct answers.</p>
+            <h3 class="belief__title">Operational Expertise</h3>
+            <p class="belief__line">Beyond capital, we understand what it takes to build and operate successful businesses. Our hands-on approach and strategic perspective help identify opportunities, improve operational performance, and create sustainable value.</p>
           </div>
         </li>
         <li class="belief">
           <p class="belief__number" aria-hidden="true">04</p>
-          <div class="belief__photo"><img class="belief__img" src="assets/about/boardroom-glass.webp" alt="A boardroom with floor-to-ceiling windows" loading="lazy"></div>
+          <div class="belief__photo"><img class="belief__img" src="assets/about/towers.webp" alt="Glass towers seen from below" loading="lazy"></div>
           <div class="belief__text">
-            <h3 class="belief__title">Involvement</h3>
-            <p class="belief__line">We work alongside management, not over it.</p>
+            <h3 class="belief__title">Long-Term Capital</h3>
+            <p class="belief__line">We believe meaningful growth requires more than short-term financing. We take a long-term perspective, providing strategic capital solutions designed to strengthen businesses, support continued expansion, and build enduring value.</p>
           </div>
         </li>
       </ul>
@@ -230,42 +204,44 @@
     <!-- ============ PHOTO BREAK: Manhattan in gold light, with one line over it ============ -->
     <section class="photo-break">
       <img class="photo-break__img" src="assets/about/manhattan-gold.webp" srcset="assets/about/manhattan-gold-1200.webp 1200w, assets/about/manhattan-gold.webp 2400w" sizes="100vw" alt="Manhattan towers in gold evening light">
-      <p class="photo-break__text">Rooted in New York.<br>Built for the long term.</p>
+      <p class="photo-break__text">Rooted in New York.<br><span class="tone">Built for the long term.</span></p>
     </section>
 
-    <!-- ============ WHAT WE PROTECT: three photo cards, the title and one line over each picture ============ -->
-    <section class="protect" id="protect" data-nav="dark">
+    <!-- ============ WHAT WE BRING: three photo cards, the title and one line over each picture ============ -->
+    <section class="protect" id="bring" data-nav="dark">
       <div class="protect__intro">
-        <p class="label"><span class="label__dot" aria-hidden="true"></span>What We Protect</p>
-        <h2 class="protect__title">What a founder built should outlast the deal</h2>
+        <p class="label"><span class="label__dot" aria-hidden="true"></span>What We Bring</p>
+        <h2 class="protect__title">A full suite of experts <span class="tone">for every phase of growth</span></h2>
+        <p class="protect__body">Renaissance gives every partnership a full suite of experts committed to creating enduring value. Specializing in different but complementary fields, our members provide in-house investment, legal, consulting, marketing, growth, commercial real estate and capital markets expertise. That depth and breadth is what lets us build tailored solutions for every phase of growth.</p>
       </div>
       <ul class="protect__list">
         <li class="guard">
           <img class="guard__img" src="assets/about/atrium.webp" alt="A warm wood-and-stone atrium with people on several levels" loading="lazy">
           <div class="guard__text">
-            <h3 class="guard__title">Your people</h3>
-            <p class="guard__line">The team that built it is why it works.</p>
+            <h3 class="guard__title">Investment &amp; Capital Markets</h3>
+            <p class="guard__line">Capital and structuring for each stage of the business.</p>
           </div>
         </li>
         <li class="guard">
           <img class="guard__img" src="assets/about/hudson-towers.webp" alt="Hudson Yards towers against a grey sky" loading="lazy">
           <div class="guard__text">
-            <h3 class="guard__title">Your customers</h3>
-            <p class="guard__line">The service and standards they count on.</p>
+            <h3 class="guard__title">Legal &amp; Real Estate</h3>
+            <p class="guard__line">In-house counsel and commercial real estate expertise.</p>
           </div>
         </li>
         <li class="guard">
           <img class="guard__img" src="assets/about/stone-sconces.webp" alt="A travertine wall lit by two brass sconces" loading="lazy">
           <div class="guard__text">
-            <h3 class="guard__title">Your name</h3>
-            <p class="guard__line">What your company stands for, long after the deal.</p>
+            <h3 class="guard__title">Consulting, Marketing &amp; Growth</h3>
+            <p class="guard__line">Hands-on help to sharpen operations and reach new customers.</p>
           </div>
         </li>
       </ul>
     </section>
 
     <!-- ============ OUR NAME: a photo beside the title; the story is to come from Justin ============ -->
-    <section class="name" id="name" data-nav="dark">
+    <!-- HIDDEN FOR NOW (kept for later): remove the word "hidden" below to bring Our Name back -->
+    <section class="name" id="name" data-nav="dark" hidden>
       <div class="name__photo"><img class="name__img" src="assets/about/glass-grid.webp" alt="A glass facade in a grid of reflections" loading="lazy"></div>
       <div class="name__body">
         <p class="label"><span class="label__dot" aria-hidden="true"></span>Our Name</p>
@@ -274,48 +250,113 @@
       </div>
     </section>
 
-    <!-- ============ OUR PEOPLE: a short teaser that sends you to the team on the homepage ============ -->
-    <section class="people-teaser" data-nav="dark">
-      <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
-      <div class="people-teaser__body">
-        <h2 class="people-teaser__title">Investment, financing, legal and growth expertise under one roof</h2>
-        <ul class="people-teaser__list">
-          <li><span>Justin Allen</span><span class="people-teaser__role">Founder &amp; Managing Partner</span></li>
-          <li><span>Max Edwards</span><span class="people-teaser__role">Member</span></li>
-          <li><span>Tillman Dozier IV</span><span class="people-teaser__role">Member</span></li>
-          <li><span>Lonaoui Amare</span><span class="people-teaser__role">Member</span></li>
-          <li><span>Jack Tortora</span><span class="people-teaser__role">Member</span></li>
-        </ul>
-        <a class="big-button big-button--story people-teaser__button" href="./#team">
-          <span>Meet the Team</span>
-          <svg class="big-button__arrow" viewBox="0 0 11 10" fill="none" aria-hidden="true"><path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" /></svg>
-        </a>
+    <!-- ============ OUR PEOPLE: the partners on a curved wall you drag around (after Cleo's features carousel).
+         The script repeats the seven cards once so the ring is full; the middle card opens the bio pop-up. ============ -->
+    <section class="crew" id="team" data-nav="dark">
+      <div class="crew__intro">
+        <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
+        <h2 class="crew__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of a business&rsquo;s life cycle</span></h2>
       </div>
+
+      <div class="crew__stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our partners. Drag, or use the arrow keys; press Enter to read a bio.">
+        <div class="crew__glow" aria-hidden="true"></div>
+        <ul class="crew__ring">
+          <li class="crew__card" data-name="Justin Allen" data-title="Founder &amp; Managing Partner" data-photo="assets/team/allen.webp">
+            <img class="crew__img" src="assets/team/allen.webp" alt="Justin Allen" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Justin Allen is the Founder and Managing Partner of Renaissance, a holding company that partners with founders of exceptional businesses for long term value creation. He leads the firm's investment activity and serves on its Executive Committee.</p>
+          <p>Mr. Allen brings institutional investment experience, having served as an investment professional at Grain Management and SK Capital Partners where he focused on control buyout opportunities. Mr. Allen began his career at Bank of America, where he structured financings and advised clients on their prospective capital raises and acquisition execution. He received a B.A. in Economics from the College of William &amp; Mary.</p>
+            </div>
+          </li>
+          <li class="crew__card" data-name="Max Edwards" data-title="Member" data-photo="assets/team/edwards.webp">
+            <img class="crew__img" src="assets/team/edwards.webp" alt="Max Edwards" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Max is a member of Renaissance Capital Management and has experience representing lenders and sponsors in financing transactions with respect to broadly syndicated loans, direct lending transactions and commercial lending transactions. He started his career at Milbank LLP where he mainly represented financing sources in sponsor-backed leveraged buyouts, subsequent amendments, out-of court restructurings, dividend recapitalizations and exit financings. Max currently works at Kirkland &amp; Ellis LLP where he represents financing sources, sponsors and their portfolio companies in a variety of debt transactions. Max graduated from Georgetown University in 2021. He graduated from Columbia Law School in 2024 where he was a member of the Columbia Law Review.</p>
+            </div>
+          </li>
+          <li class="crew__card" data-name="Tillman Dozier IV" data-title="Member" data-photo="assets/team/dozier.webp">
+            <img class="crew__img" src="assets/team/dozier.webp" alt="Tillman Dozier IV" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Tillman Dozier IV is a member of Renaissance Capital Management, where he focuses on business development, marketing strategy, and commercial growth initiatives.</p>
+          <p>Mr. Dozier brings an entrepreneurial background spanning customer acquisition, marketing strategy, and emerging technologies. As a founder and operator, he has developed growth strategies, built commercial partnerships, and leveraged technology-driven solutions to improve business operations and accelerate revenue growth. His work emphasizes identifying commercial opportunities and translating strategic initiatives into measurable business outcomes. He received a B.A. in Political Science from Williams College.</p>
+            </div>
+          </li>
+          <li class="crew__card" data-name="Lonaoui Amare" data-title="Member" data-photo="assets/team/amare.webp">
+            <img class="crew__img" src="assets/team/amare.webp" alt="Lonaoui Amare" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Lonaoui Amare is a Member of Renaissance Capital Management, where he focuses on transaction execution, legal due diligence and deal structuring for the firm’s investments and partner companies.</p>
+          <p>Mr. Amare brings transactional legal experience from the Mergers and Acquisitions practice of Gibson, Dunn &amp; Crutcher LLP in New York. There, he has worked on buy-side and sell-side transactions for strategic acquirers, private equity sponsors and their portfolio companies, including public company mergers, private company acquisitions, cross-border share purchases and joint ventures across the real estate, consumer products, healthcare, life sciences and aviation sectors. Drawing on that background, Mr. Amare helps Renaissance evaluate and execute acquisitions, identify legal and structural risks early in diligence, and guide founders through negotiation, signing, closing and the governance and contractual matters that follow. Mr. Amare received a J.D. from Columbia Law School and a B.A. from Columbia College, Columbia University.</p>
+            </div>
+          </li>
+          <li class="crew__card" data-name="Jack Tortora" data-title="Member" data-photo="assets/team/tortora.webp">
+            <img class="crew__img" src="assets/team/tortora.webp" alt="Jack Tortora" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Mr. Tortora is a member of Renaissance Capital Management, where he focuses on investment underwriting, portfolio monitoring, and risk management.</p>
+          <p>Mr. Tortora brings institutional credit and financial analysis experience as a credit risk manager at RBC Capital Markets and former S&amp;P credit ratings analyst. He has origination experience across direct lending, leveraged buyouts, M&amp;A, project finance, and derivatives. He received a B.S. in Finance and Accounting from the University of Miami.</p>
+            </div>
+          </li>
+          <!-- headshot and bio to come: navy card with initials -->
+          <li class="crew__card crew__card--soon" data-name="Carter Beatty" data-title="Member">
+            <span class="crew__initials" aria-hidden="true">CB</span>
+          </li>
+          <!-- headshot and bio to come: navy card with initials -->
+          <li class="crew__card crew__card--soon" data-name="Gage Herdman" data-title="Member">
+            <span class="crew__initials" aria-hidden="true">GH</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="crew__bar">
+        <button class="crew__arrow crew__arrow--prev" type="button" aria-label="Previous partner">
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7.43 1L1.27 7M1.27 7L7.43 13M1.27 7L13.6 7" stroke="currentColor" /></svg>
+        </button>
+        <button class="crew__caption" type="button">
+          <span class="crew__name">Justin Allen</span>
+          <span class="crew__role">Founder &amp; Managing Partner</span>
+          <span class="crew__more">Read bio <span aria-hidden="true">+</span></span>
+        </button>
+        <button class="crew__arrow crew__arrow--next" type="button" aria-label="Next partner">
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg>
+        </button>
+      </div>
+
+      <!-- the carousel is a sneak peek: the full team lives on its own page -->
+      <a class="crew__all" href="people.html">Meet the whole team <span aria-hidden="true">&rarr;</span></a>
     </section>
 
-    <!-- ============ CONTACT: a picture that grows in, with a blue glass panel and one big button ============ -->
+    <!-- ============ CONTACT: one glass card over the navy R-, in a rounded navy panel (v8's closing panel) ============ -->
     <div class="grow">
-      <section class="cta" id="contact" data-grow>
-        <img class="cta__bg" src="assets/cta-bg.webp?v=2" srcset="assets/cta-bg-960.webp?v=2 960w, assets/cta-bg.webp?v=2 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
-        <!-- the panel is centered in the section's last screen -->
-        <div class="cta__inner">
-          <div class="cta__panel">
-            <h2 class="cta__title">Let&rsquo;s talk about what&rsquo;s next</h2>
-            <div class="cta__right">
-              <p class="cta__copy">Whether you&rsquo;re a founder thinking about your next chapter, an advisor with a client in mind or an investor, we&rsquo;d like to hear from you.</p>
-              <a class="big-button big-button--cta" href="mailto:info@renaissancecapitalmanagement.com">
-                <span>Get in Touch</span>
-                <svg class="big-button__arrow big-button__arrow--up" viewBox="0 0 11 10" fill="none" aria-hidden="true">
-                  <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
+      <section class="cta" id="contact">
+        <img class="cta__bg" src="assets/cta-bg.webp?v=3" srcset="assets/cta-bg-960.webp?v=3 960w, assets/cta-bg.webp?v=3 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
+        <div class="cta__card">
+          <p class="cta__line">If you&rsquo;ve built something worth keeping, <span class="cta__tone">we&rsquo;d be glad to talk.</span></p>
+          <a class="cta__button" href="contact.html">Start a conversation</a>
         </div>
       </section>
     </div>
 
   </main>
+
+  <!-- ============ TEAM PHOTO + BIO POP-UP (one shared layer, filled from the row you pick) ============
+       peek: only the photo, centered, can't be clicked · open: grey page, white bio panel grows out of the photo -->
+  <div class="team-pop" data-mode="hidden" data-lenis-prevent>
+    <div class="team-pop__bg"></div>
+    <div class="team-pop__box" role="dialog" aria-modal="true" aria-labelledby="team-pop-name">
+      <div class="team-pop__photo"><img class="team-pop__img" src="assets/team/allen.webp" alt=""></div>
+      <div class="team-pop__panel">
+        <div class="team-pop__inner">
+          <div class="team-pop__header">
+            <p class="team-pop__name" id="team-pop-name"></p>
+            <p class="team-pop__title"></p>
+          </div>
+          <div class="team-pop__bio"></div>
+        </div>
+        <button class="team-pop__close" type="button" aria-label="Close bio">
+          <svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M9.75722 1.24261L1.26896 9.72892M1.27005 1.24473L9.75534 9.73002" stroke="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ============ FOOTER: one screen tall, slides over the floating menu (it sits on a higher layer) ============ -->
   <footer class="footer">
@@ -340,19 +381,11 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="./#team">Our People</a>
+              <a href="people.html">Our People</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="./#partners">Who We Partner With</a>
-              <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
-            </li>
-            <li class="footer__link">
-              <a href="./#criteria">What We Look For</a>
-              <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
-            </li>
-            <li class="footer__link">
-              <a href="#contact">Contact Us</a>
+              <a href="contact.html">Contact Us</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
           </ul>
@@ -365,7 +398,7 @@
               <span class="footer__icon footer__icon--out"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="mailto:info@renaissancecapitalmanagement.com">Email</a>
+              <a href="mailto:contact@renaissancecapitalmanagement.com">Email</a>
               <span class="footer__icon footer__icon--out"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
           </ul>
@@ -382,7 +415,7 @@
           </svg>
         </div>
         <div class="footer__info">
-          <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a></p>
+          <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a></p>
           <p class="footer__small">&copy; 2026 Renaissance Capital Management.</p>
           <p class="footer__small footer__credit">Photography: Malcolm Garret and Aashish Rai on Pexels; Zach Heiberg, Aakriti Raina, Johan Mouchet, Alef Morais, Benjamin Child, Zoshua Colah, Christian Ladewig and Vojtech Bruzek on Unsplash.</p>
         </div>
@@ -405,6 +438,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="site.js?v=1"></script>
+  <script src="site.js?v=5"></script>
+  <script src="crew.js?v=5"></script>
 </body>
 </html>

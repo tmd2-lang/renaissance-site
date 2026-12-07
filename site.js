@@ -1,6 +1,6 @@
 /* =========================================================
    Renaissance: behavior shared by every page
-   (smooth scroll, the nav card and logo, the menu, the footer, in-page links).
+   (smooth scroll, the glass nav, the menu, the footer, in-page links).
    Each page then loads its own script: script.js for the homepage, about.js for About.
    ========================================================= */
 
@@ -24,82 +24,23 @@ gsap.ticker.add((time) => {
 
 gsap.ticker.lagSmoothing(0);
 
-/* ---------- Card: open over the hero, folded once the hero's first screen is gone ---------- */
-let pastHero = false;
-const card = document.querySelector(".card");
-// the first screen: the homepage hero, or the top block of an inner page
+/* ---------- Nav: light glass over the first screen, solid navy once you're past it ---------- */
+const nav = document.querySelector(".nav");
+// the first screen: the homepage hero, or the photo block at the top of an inner page
 const hero = document.querySelector(".hero, .page-hero");
 
-ScrollTrigger.create({
-  trigger: hero,
-  start: "top top",
-  // fold when the bottom of the first screen (the headline) has scrolled past the top
-  end: () => "+=" + window.innerHeight,
-  onLeave: () => {
-    pastHero = true;
-    card.dataset.state = "folded";
-  },
-  onEnterBack: () => {
-    pastHero = false;
-    card.dataset.state = "open";
-  },
-});
-
-/* ---------- Card: hovering the folded card opens it again (desktop) ---------- */
-card.addEventListener("mouseenter", () => {
-  card.dataset.state = "open";
-});
-
-card.addEventListener("mouseleave", () => {
-  if (pastHero) {
-    card.dataset.state = "folded";
-  }
-});
-
-/* ---------- Nav color: the logo turns black while a white section is under it ---------- */
-const nav = document.querySelector(".nav");
-
-document.querySelectorAll('[data-nav="dark"]').forEach((section) => {
+if (hero) {
   ScrollTrigger.create({
-    trigger: section,
-    start: "top top",
-    end: "bottom top",
-    toggleClass: { targets: nav, className: "is-dark" },
+    trigger: hero,
+    // solid as soon as the bottom of the first screen reaches the bar (about 90px from the top)
+    start: "bottom 90px",
+    end: "max",
+    toggleClass: { targets: nav, className: "is-solid" },
   });
-});
-
-/* ---------- Logo: hides when you scroll down, comes back when you scroll up ---------- */
-const logo = document.querySelector(".nav__logo");
-const logoHide = gsap.timeline({ paused: true });
-
-gsap.matchMedia().add(
-  {
-    desktop: "(min-width: 992px)",
-    phone: "(max-width: 991px)",
-  },
-  (context) => {
-    logoHide.clear();
-    gsap.set(logo, { clearProps: "transform,opacity,pointerEvents" });
-
-    if (context.conditions.desktop) {
-      // slides up out of view (2.5× its own height)
-      logoHide.to(logo, { yPercent: -250, duration: 0.4, ease: "sine.inOut" });
-    } else {
-      // fades out, and can't be clicked while hidden
-      logoHide.to(logo, { opacity: 0, pointerEvents: "none", duration: 0.4, ease: "sine.inOut" });
-    }
-
-    logoHide.progress(0).pause();
-  }
-);
-
-lenis.on("scroll", ({ direction }) => {
-  if (direction === 1) {
-    logoHide.play();
-  } else if (direction === -1) {
-    logoHide.reverse();
-  }
-});
+} else {
+  // pages that start on white (Our People, Contact) have no photo to see through, so the bar is solid from the start
+  nav.classList.add("is-solid");
+}
 
 /* ---------- Pieces used on more than one page (each does nothing where its elements are missing) ---------- */
 
@@ -126,7 +67,6 @@ document.querySelectorAll(reduceMotion ? "none" : "[data-grow]").forEach((panel)
 /* ---------- Media break: the frame curves in as it scrolls up (the Spread photo-break move) ---------- */
 // The frame starts edge to edge and pulls in to the page margins with rounded corners while its top travels
 // from 80% to 20% down the screen. CSS does the maths from one number, --k (0 → 1).
-// The video inside drifts down and zooms out the whole time the section is on screen, so it feels deeper than the page.
 const cityFrame = document.querySelector(".city__frame");
 
 if (cityFrame && !reduceMotion) {
@@ -135,23 +75,29 @@ if (cityFrame && !reduceMotion) {
     ease: "none",
     scrollTrigger: { trigger: cityFrame, start: "top 80%", end: "top 20%", scrub: true },
   });
+  // (no zoom/drift on the video itself: the film has its own captions, which a zoom would crop)
+}
 
-  gsap.fromTo(cityFrame.querySelector(".city__video"), { scale: 1.25, yPercent: -12 }, {
-    scale: 1.02,
-    yPercent: 4,
+/* ---------- Contact panel: same curve-in as the media break ---------- */
+// Starts edge to edge, pulls in to the margins with rounded corners while its top rises from 80% to 20%.
+const ctaPanel = document.querySelector(".cta");
+
+if (ctaPanel && !reduceMotion) {
+  gsap.fromTo(ctaPanel, { "--k": 0 }, {
+    "--k": 1,
     ease: "none",
-    scrollTrigger: { trigger: cityFrame, start: "top bottom", end: "bottom top", scrub: true },
+    scrollTrigger: { trigger: ctaPanel, start: "top 80%", end: "top 20%", scrub: true },
   });
 }
 
-/* ---------- Media break: the New York loop plays only while it's on screen ---------- */
+/* ---------- Media break: the film plays only while it's on screen ---------- */
 // Not with "reduce motion" on: then the still poster frame stays.
 const cityVideo = document.querySelector(".city__video");
 
 if (cityVideo) {
   // phones show the poster cropped from the tall phone version, matching the phone video
   if (window.matchMedia("(max-width: 767px)").matches) {
-    cityVideo.poster = "assets/media/nyc-poster-phone.webp";
+    cityVideo.poster = "assets/media/long-view-poster-phone.webp";
   }
 
   if (!reduceMotion) {
@@ -185,7 +131,7 @@ ScrollTrigger.batch(".edge", {
 
 /* ---------- Menu: open / close ---------- */
 const menu = document.querySelector(".menu");
-const openButton = document.querySelector(".card__top");
+const openButton = document.querySelector(".nav__menu");
 const closeButton = document.querySelector(".menu__close");
 const panel = menu.querySelector(".menu__panel");
 const backdrop = menu.querySelector(".menu__backdrop");
@@ -201,8 +147,8 @@ function openMenu() {
   menu.setAttribute("aria-hidden", "false");
   openButton.setAttribute("aria-expanded", "true");
 
-  // The panel grows out of the card: start at the card's size, in the card's corner
-  const cardBox = card.getBoundingClientRect();
+  // The panel grows leftward from the Menu button
+  const buttonBox = openButton.getBoundingClientRect();
   const panelBox = panel.getBoundingClientRect();
 
   // stop any close that is still fading out, so it can't hide the menu we're opening
@@ -225,8 +171,8 @@ function openMenu() {
     0
   );
 
-  // clip-path reveals the panel: full height at once, growing leftward from the card's left edge
-  const fromLeft = cardBox.left - panelBox.left;
+  // clip-path reveals the panel: full height at once, growing leftward from the button's left edge
+  const fromLeft = Math.max(0, buttonBox.left - panelBox.left);
   menuTimeline.fromTo(
     panel,
     { clipPath: `inset(0px 0px 0px ${fromLeft}px)` },

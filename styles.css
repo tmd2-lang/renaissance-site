@@ -22,8 +22,10 @@ h3 {
   --gray: #f3f3f3;
   --white: #ffffff;
 
-  --sans: "Hanken Grotesk", Arial, sans-serif;
-  --serif: "Besley", Georgia, serif;
+  /* type (from v8): General Sans for everything; Baskervville is the accent voice
+     (italic second half of headlines, numbers, names) */
+  --sans: "General Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Baskervville", "Baskerville", Georgia, serif;
 
   /* page margin: 16px at 375 → 24px at 1440 */
   --margin: calc(13.4px + 0.72vw);
@@ -42,6 +44,13 @@ h3 {
   --glass: rgba(17, 65, 103, 0.6);
   --glass-folded: rgba(168, 168, 168, 0.25);
   --glass-border: rgba(255, 255, 255, 0.2);
+
+  /* navy panels and the glass nav: a deeper navy, ivory, and a pale gold for accents on navy */
+  --navy: #0a2436;
+  --ivory: #f5f2e8;
+  --sodium: #d1cea9;
+  /* corner size for the navy panels */
+  --round: 28px;
 }
 
 /* ---------- Base ---------- */
@@ -95,36 +104,51 @@ html.lenis body {
 }
 
 /* =========================================================
-   NAV
+   NAV: one floating glass bar, inset from the edges with fully rounded ends.
+   Over the first screen it is light navy glass (the page shows through, blurred);
+   once you scroll past it, site.js adds .is-solid and it turns solid navy.
+   Pages only: Home, About Us, Our Approach, Our People, then Contact as the one filled button.
    ========================================================= */
 .nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 12px;
+  left: var(--margin);
+  right: var(--margin);
   z-index: 50;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  /* logo sits 18px in at 375, 22px at 1440 */
-  padding: 19px calc(16.6px + 0.37vw) 0;
-  pointer-events: none;
+  align-items: center;
+  gap: 24px;
+  padding: 7px 7px 7px 20px;
+  color: var(--white);
+  background: rgba(10, 36, 54, 0.32);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(245, 242, 232, 0.18);
+  border-radius: 999px;
+  /* left, right and padding glide too: that's the shrink below */
+  transition:
+    left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
 }
 
-.nav > * {
-  pointer-events: auto;
+/* past the first screen: solid navy, a soft shadow so it lifts off white sections, and it shrinks
+   to a centered 860px bar that hugs its links (on narrow screens the page margins win, so it stays full width) */
+.nav.is-solid {
+  left: max(var(--margin), calc(50% - 430px));
+  right: max(var(--margin), calc(50% - 430px));
+  padding: 5px 5px 5px 18px;
+  background: rgba(10, 36, 54, 0.88);
+  box-shadow: 0 10px 30px rgba(10, 36, 54, 0.18);
 }
 
-/* ---------- Logo: 158×49 at 1440, scales with the screen ---------- */
+/* ---------- Logo ---------- */
 .nav__logo {
   display: block;
-  /* white over the hero film; black over white sections (.nav.is-dark, set by script.js) */
   color: var(--white);
-  transition: color 0.3s ease-out;
-}
-
-.nav.is-dark .nav__logo {
-  color: #000;
 }
 
 .logo {
@@ -148,69 +172,60 @@ html.lenis body {
   font-weight: 400;
 }
 
-/* ---------- Glass card (top right) ---------- */
-.card {
-  position: relative;
-  width: calc(127px + 5.36vw);
-  height: 224px;
+/* inside the bar the logo is smaller than the footer's, and a touch smaller again once the bar shrinks */
+.nav__logo .logo {
+  width: 168px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav.is-solid .nav__logo .logo {
+  width: 150px;
+}
+
+/* ---------- Page links: a soft pill behind the one you hover and the page you're on ---------- */
+.nav__links {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16.7px 19px 16px;
-  color: var(--white);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(70px);
-  backdrop-filter: blur(70px);
-  border: 1px solid var(--glass-border);
-  border-radius: 5px;
-  overflow: hidden;
-  transition:
-    height 0.3s ease-out,
-    background-color 0.3s ease-out;
-}
-
-/* Folded: only the top row shows (past the hero) */
-.card[data-state="folded"] {
-  height: 49px;
-  background: var(--glass-folded);
-}
-
-/* Over a white section, pale grey glass would vanish, so the card keeps its blue glass */
-.nav.is-dark .card[data-state="folded"] {
-  background: var(--glass);
-}
-
-.card__top {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  width: 100%;
-  height: 14px;
-  font-size: var(--small);
+  gap: 2px;
+}
+
+.nav__link {
+  padding: 10px 16px;
+  font-size: 15px;
   line-height: 1;
+  border-radius: 999px;
+  transition: background-color 0.3s ease-out;
 }
 
-/* the two labels sit on top of each other and cross-fade */
-.card__labels {
-  display: grid;
-  justify-items: end;
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  background: rgba(245, 242, 232, 0.14);
 }
 
-.card__label {
-  grid-area: 1 / 1;
-  transition: opacity 0.3s ease-out;
+/* ---------- Contact (and Menu on small screens): the one filled pill ---------- */
+.nav__contact,
+.nav__menu {
+  margin-left: 8px;
+  padding: 11px 22px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--navy);
+  background: var(--ivory);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-out;
 }
 
-.card__label--menu {
-  opacity: 0;
+.nav__contact:hover,
+.nav__menu:hover {
+  background: var(--sodium);
 }
 
-.card[data-state="folded"] .card__label--expand {
-  opacity: 0;
-}
-
-.card[data-state="folded"] .card__label--menu {
-  opacity: 1;
+/* the Menu button only shows on tablets and phones */
+.nav__menu {
+  display: none;
 }
 
 /* ---------- The "+" icon: two thin lines; turns into × by rotating 45° ---------- */
@@ -241,58 +256,28 @@ html.lenis body {
   transform: rotate(45deg);
 }
 
-.card__top:hover .plus {
-  transform: rotate(90deg);
-}
-
-/* ---------- Card links: hovering one dims the others ---------- */
-.card__links {
-  display: flex;
-  flex-direction: column;
-  transition: opacity 0.3s ease-out;
-}
-
-.card[data-state="folded"] .card__links {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.card__link {
-  padding: 3.55px 0;
-  font-size: var(--small);
-  line-height: 22.4px;
-  transition: opacity 0.3s ease-out;
-}
-
-.card__links:has(.card__link:hover) .card__link:not(:hover) {
-  opacity: 0.5;
-}
-
-/* ---------- Tablet and phone: the card is a small "+ Menu" pill ---------- */
+/* ---------- Tablet and phone: logo + Menu; the page links live in the menu ---------- */
 @media (max-width: 991px) {
-  .card,
-  .card[data-state="folded"] {
-    width: calc(100px + 8.75vw);
-    height: calc(41.4px + 1.65vw);
-    justify-content: center;
-    padding: 0 16px;
+  .nav {
+    top: 10px;
+    padding-left: 16px;
   }
 
-  .card__links {
+  .nav__links {
     display: none;
   }
 
-  .card__label--expand {
-    opacity: 0;
+  .nav__menu {
+    display: block;
   }
 
-  .card__label--menu {
-    opacity: 1;
+  .nav__logo .logo {
+    width: 142px;
   }
 }
 
 /* =========================================================
-   MENU (opened from the card)
+   MENU (opened from the Menu button on tablets and phones)
    ========================================================= */
 .menu {
   position: fixed;
@@ -507,8 +492,8 @@ html.lenis body {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  /* the film's pale studio backdrop, shown until WebGL draws */
-  background: radial-gradient(120% 90% at 35% 30%, #dfe5ea 0%, #b5c5d1 55%, #93acbf 100%);
+  /* the film's navy night sky, shown until WebGL draws */
+  background: radial-gradient(120% 90% at 35% 30%, #2c4a5e 0%, #12304a 55%, #0a2436 100%);
 }
 
 .hero__canvas {
@@ -1385,42 +1370,18 @@ html.lenis body {
   min-height: 520px;
   margin: 0 calc(var(--margin) * var(--k));
   border-radius: calc(24px * var(--k));
-  /* loading color: a mid blue close to the footage, so there's no white flash */
-  background: #5e86ae;
+  /* loading color: near-black like the film's opening, so there's no white flash */
+  background: #1b1b1b;
 }
 
-/* the video fills the frame like a background photo, cropping the edges as needed;
-   script.js also drifts and zooms it slowly as you scroll (parallax) */
+/* the video fills the frame like a background photo; the frame is wider than the 4:3 film,
+   so only a little of the top and bottom is trimmed and the captions stay whole */
 .city__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* a soft dark fade along the bottom, so the label reads */
-.city__frame::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(to top, rgba(0, 20, 38, 0.55), transparent);
-  pointer-events: none;
-}
-
-/* "Based in New York": the site's label style, in white, bottom left */
-.city__label {
-  position: absolute;
-  left: calc(16px + 0.5vw);
-  bottom: calc(16px + 0.5vw);
-  z-index: 1;
-  margin: 0;
-  color: var(--white);
-}
-
-.city__dot {
-  background: var(--white);
 }
 
 /* tablet and phone: Our People's bottom padding drops to 100px there, so this matches it */
@@ -1431,11 +1392,12 @@ html.lenis body {
   }
 }
 
-/* phones: a little shorter, 16px corners */
+/* phones: the frame takes the film's own 4:3 shape (a tall crop would cut the captions), 16px corners */
 @media (max-width: 767px) {
   .city__frame {
-    height: 70vh;
-    min-height: 420px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
     border-radius: calc(16px * var(--k));
   }
 }
@@ -1464,8 +1426,9 @@ html.lenis body {
   flex-direction: column;
   /* 52px top / 36px bottom at 1440 */
   padding: calc(39.23px + 0.865vw) var(--margin) calc(30.77px + 0.3846vw);
-  color: var(--white);
-  background: var(--charcoal);
+  /* light, the same gray as the page around it, so the navy cards float on it like the contact panel */
+  color: var(--charcoal);
+  background: var(--gray);
   /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
   transform-origin: 50% 0;
 }
@@ -1539,7 +1502,8 @@ html.lenis body {
   background:
     radial-gradient(120% 90% at 0% 0%, rgba(35, 94, 128, 0.55), transparent 60%),
     var(--inkwell);
-  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+  /* a soft navy shadow: on a light page a black one looks dirty */
+  box-shadow: 0 -12px 40px rgba(10, 36, 54, 0.18);
 }
 
 .partner-card__head {
@@ -2279,124 +2243,116 @@ html.lenis body {
 }
 
 /* =========================================================
-   PARTNER CTA: photo section that grows in, blue glass panel
+   CONTACT: the closing panel, 1:1 with v8.
+   A rounded navy panel inset from the page edges, the navy R- still dimmed into it,
+   and one frosted-glass card with the line and an ivory pill button to contact.html.
    ========================================================= */
-/* 110vh tall: the panel sits centered in the last screen, below a 10vh lead-in */
 .cta {
   position: relative;
-  display: flex;
-  height: 110vh;
-  overflow: hidden;
-  padding: 0 var(--margin);
-  /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
-  transform-origin: 50% 0;
-}
-
-.cta__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: var(--gray);
-}
-
-/* the last 100vh of the section; the panel is centered inside it */
-.cta__inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 100vh;
-  margin-top: auto;
-}
-
-/* ---------- Glass panel: 12-column grid, 60vh tall ---------- */
-.cta__panel {
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gap);
+  align-items: center;
+  /* --k (0 → 1) is the Flipside photo-break move: site.js scrubs it as the panel rises,
+     so it arrives edge to edge with square corners and pulls in to the margins, rounded */
+  --k: 1;
+  min-height: 70vh;
+  /* the light band on top keeps the section above from butting into the navy */
+  margin: calc(60px + 4vw) calc(var(--margin) * var(--k)) var(--margin);
+  padding: calc(95px + 5.07vw) var(--margin);
+  overflow: hidden;
+  border-radius: calc(var(--round) * var(--k));
+  color: var(--ivory);
+  background: var(--navy);
+}
+
+/* the still of the R-, sunk into the navy */
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   width: 100%;
-  height: 60vh;
-  /* 26px at 1440 */
-  padding: calc(23.38px + 0.192vw);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 5px;
-  color: var(--white);
-  background: rgba(35, 94, 128, 0.5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
 }
 
-.cta__title {
-  grid-column: 1 / span 8;
-  align-self: start;
-  margin: 0 0 -0.155em;
-  font-size: var(--h3);
-  font-weight: 400;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-}
-
-/* paragraph + button, pushed to the bottom of columns 9–12 */
-.cta__right {
-  grid-column: 9 / span 4;
+/* ---------- The glass card ---------- */
+.cta__card {
+  grid-column: 3 / span 8;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  /* 23.8px at 1440 */
-  gap: calc(20.46px + 0.2308vw);
+  align-items: flex-start;
+  gap: 28px;
+  padding: calc(32px + 2vw);
+  color: var(--ivory);
+  background: rgba(10, 36, 54, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(245, 242, 232, 0.18);
+  border-radius: 22px;
 }
 
-.cta__copy {
+/* the line: light sans, 53px at 1440, 36px at 375 */
+.cta__line {
   margin: 0;
-  font-size: var(--body);
-  line-height: 1.4;
+  font-family: "General Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: calc(30px + 1.6vw);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* big grey button, 120px tall; fills navy on hover */
-.big-button--cta {
-  flex: none;
-  height: 120px;
+/* its second half: the serif italic, in pale gold */
+.cta__tone {
+  font-family: "Baskervville", "Baskerville", Georgia, serif;
+  font-size: 1.04em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--sodium);
 }
 
-.big-button--cta:hover {
-  color: var(--white);
-  background: var(--inkwell);
+/* ---------- The button: an ivory pill with an arrow, a soft lift, pale gold on hover ---------- */
+.cta__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  font-family: "General Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background-color: var(--ivory);
+  border: 1px solid var(--ivory);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transition:
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out;
 }
 
-/* this arrow stays pointing up-right */
-.big-button__arrow--up {
-  transform: none;
+.cta__button::after {
+  content: "\2192";
+  transition: transform 0.3s ease-out;
 }
 
-/* ---------- Tablet and phone: shorter panel, everything stacked ---------- */
+.cta__button:hover {
+  background-color: var(--sodium);
+  border-color: var(--sodium);
+}
+
+.cta__button:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---------- Tablet and phone: the card takes the full width ---------- */
 @media (max-width: 991px) {
-  .cta {
-    height: 848px;
-  }
-
-  .cta__inner {
-    height: 100%;
-  }
-
-  .cta__panel {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 448px;
-    padding: 20px;
-  }
-
-  .cta__right {
-    flex: 1;
-    justify-content: space-between;
-  }
-
-  /* our trimmed title is shorter than Hark's box, so the paragraph needs this to land where theirs does */
-  .cta__copy {
-    margin-top: 27px;
+  .cta__card {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2823,6 +2779,11 @@ html.lenis body {
   text-wrap: pretty;
 }
 
+/* two paragraphs in a row read as one block: pull the second one up (undo most of the grid's row gap) */
+.overview__body + .overview__body {
+  margin-top: calc(-39.23px - 0.865vw + 18px);
+}
+
 /* the facts: four columns, a thin line on top of each */
 .facts {
   grid-column: 1 / -1;
@@ -3064,6 +3025,14 @@ html.lenis body {
   column-gap: var(--gap);
 }
 
+.protect__body {
+  grid-column: 6 / span 5;
+  margin: 20px 0 0;
+  font-size: var(--body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
 .protect__intro .label {
   grid-column: 1 / span 4;
   margin: 0;
@@ -3252,6 +3221,7 @@ html.lenis body {
   .beliefs__title,
   .statement__title,
   .protect__intro .label,
+  .protect__body,
   .protect__title,
   .name__photo,
   .name__body,
@@ -3333,93 +3303,11 @@ html.lenis body {
 
 /* =========================================================
    OUR APPROACH PAGE (approach.html): reuses the About page's hero, overview and facts.
-   Its own parts: the pillars over a photo, the investment profile and the process steps.
+   Its own parts: the principles bento and value creation (further down).
    ========================================================= */
 
-/* ---------- Pillars: three numbered ideas over one full-width photo ---------- */
-.pillars {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 100vh;
-  padding: calc(73.5px + 3.27vw) var(--margin) calc(48px + 1.1vw);
-  overflow: hidden;
-  color: var(--white);
-  background: var(--inkwell);
-}
-
-.pillars__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* dark wash from the bottom, so the white words always read */
-.pillars::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 20, 38, 0.85), rgba(0, 20, 38, 0.25) 70%);
-}
-
-.pillars__inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.pillars__label {
-  margin-bottom: calc(40px + 2vw);
-  color: var(--white);
-}
-
-.pillars__dot {
-  background: var(--white);
-}
-
-.pillars__list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pillar {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.pillar__number {
-  color: var(--brass);
-  font-family: var(--serif);
-  font-size: var(--small);
-}
-
-.pillar__title {
-  margin: 0;
-  font-size: calc(26px + 0.7vw);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.pillar__line {
-  max-width: 34ch;
-  margin: 0;
-  font-size: var(--small);
-  line-height: 1.5;
-  opacity: 0.85;
-}
-
 /* ---------- Investment profile: intro, two big criteria, situations, where we invest ---------- */
-.profile,
-.steps {
+.profile {
   display: flex;
   flex-direction: column;
   gap: calc(48px + 2.5vw);
@@ -3446,173 +3334,958 @@ html.lenis body {
   line-height: 1;
 }
 
-/* the two criteria: big serif sentences, side by side */
-.criteria {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.criterion {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
-  border-radius: 12px;
+/* Value Creation: same layout as the profile, on gray, with a short paragraph under the headline */
+.profile--gray {
   background: var(--gray);
 }
 
-.criterion__number {
-  color: var(--brass);
-  font-family: var(--serif);
-  font-size: var(--small);
+.profile__body {
+  grid-column: 6 / span 5;
+  margin: 24px 0 0;
+  font-size: var(--body);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.criterion__text {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: calc(22px + 0.9vw);
-  line-height: 1.2;
-  text-wrap: balance;
+/* ---------- Our Approach at tablet and phone widths ---------- */
+@media (max-width: 991px) {
+  .profile__intro {
+    row-gap: 28px;
+  }
+
+  .profile__intro .label,
+  .profile__title,
+  .profile__body {
+    grid-column: 1 / -1;
+  }
 }
 
-/* situations: a name on the left, a line on the right, ruled rows */
-.situations__title {
-  margin: 0 0 20px;
-  font-size: var(--small);
-  font-weight: 500;
-  opacity: 0.6;
+
+/* =========================================================
+   OUR PEOPLE CAROUSEL (about.html), after Cleo's "features" carousel.
+   The cards stand on the inside of a ring around the viewer: the middle one faces you,
+   the ones beside it turn toward you and come closer (so they look bigger).
+   crew.js sets each card's transform; CSS only sizes and dresses them.
+   ========================================================= */
+
+/* ---------- Section ---------- */
+.crew {
+  padding: calc(73.5px + 3.27vw) 0;
+  overflow: hidden;
+  color: var(--charcoal);
+  background: var(--gray);
 }
 
-.situations__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.situation {
+.crew__intro {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gap);
-  padding: 20px 0;
-  border-top: 1px solid rgba(24, 24, 24, 0.2);
+  padding: 0 var(--margin);
 }
 
-.situation:last-child {
-  border-bottom: 1px solid rgba(24, 24, 24, 0.2);
-}
-
-.situation__name {
+.crew__intro .label {
   grid-column: 1 / span 5;
-  font-family: var(--serif);
-  font-size: calc(20px + 0.55vw);
-  line-height: 1.2;
 }
 
-.situation__text {
-  grid-column: 6 / span 6;
-  font-size: var(--body);
-  line-height: 1.45;
-}
-
-.situations__note {
-  margin: 16px 0 0;
-  font-size: var(--small);
-  opacity: 0.7;
-}
-
-.where__facts {
-  grid-template-columns: repeat(3, 1fr);
+.crew__title {
+  grid-column: 6 / span 7;
   margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
-/* ---------- Steps: four in a row on gray, a brass line above each ---------- */
-.steps {
-  background: var(--gray);
+/* ---------- Stage: the 3D space the ring lives in ---------- */
+.crew__stage {
+  /* card width; crew.js reads it to size the ring */
+  --card: clamp(220px, 22vw, 340px);
+  position: relative;
+  height: calc(var(--card) * 1.286 * 1.35);
+  margin-top: calc(40px + 2vw);
+  perspective: 2000px;
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.steps__list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--gap);
+.crew__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.crew__stage:focus-visible .crew__card.is-center {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+/* soft brass light behind the middle card */
+.crew__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--card) * 2.2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(176, 141, 87, 0.45) 0%, rgba(176, 141, 87, 0.12) 45%, rgba(176, 141, 87, 0) 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.crew__ring {
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  transform-style: preserve-3d;
 }
 
-.step {
+/* ---------- Cards: portrait photos, rounded, all stacked at the center until crew.js places them ---------- */
+.crew__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card);
+  aspect-ratio: 770 / 990;
+  margin: calc(var(--card) * -0.643) 0 0 calc(var(--card) * -0.5);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #d9d9d9;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.crew__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* no headshot yet: navy card with the initials */
+.crew__card--soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--inkwell);
+}
+
+.crew__initials {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--serif);
+  font-size: calc(var(--card) * 0.22);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* the caption under a card with no bio: brass, and not a link */
+.crew__caption.is-soon {
+  cursor: default;
+}
+
+.crew__caption.is-soon .crew__more {
+  color: var(--brass);
+  text-decoration: none;
+}
+
+/* side cards sit a little in shadow, so the eye lands on the middle */
+.crew__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--inkwell);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* ---------- Bar under the ring: arrows and the middle card's name ---------- */
+.crew__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20px + 2vw);
+  margin-top: calc(24px + 1vw);
+  padding: 0 var(--margin);
+}
+
+.crew__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(24, 24, 24, 0.25);
+  border-radius: 50%;
+  color: var(--charcoal);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.crew__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.crew__arrow:hover {
+  border-color: var(--inkwell);
+  color: var(--white);
+  background: var(--inkwell);
+}
+
+.crew__caption {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 2px solid var(--brass);
+  align-items: center;
+  gap: 6px;
+  min-width: 15em;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
 }
 
-.step__number {
+.crew__name {
+  font-family: var(--serif);
+  font-size: calc(22px + 0.6vw);
+  line-height: 1.1;
+}
+
+.crew__role {
+  font-size: var(--small);
+  opacity: 0.6;
+}
+
+.crew__more {
+  margin-top: 6px;
+  color: var(--cobalt);
+  font-size: var(--small);
+}
+
+/* link under the carousel to the Our People page */
+.crew__all {
+  display: block;
+  width: fit-content;
+  margin: 28px auto 0;
+  color: var(--cobalt);
+  font-size: var(--small);
+  text-decoration: none;
+}
+
+.crew__all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crew__caption:hover .crew__more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the name swaps with a short fade when the middle card changes */
+.crew__caption.is-swapping .crew__name,
+.crew__caption.is-swapping .crew__role {
+  opacity: 0;
+}
+
+.crew__name,
+.crew__role {
+  transition: opacity 0.2s;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 991px) {
+  .crew__intro {
+    row-gap: 28px;
+  }
+
+  .crew__intro .label,
+  .crew__title {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .crew__stage {
+    --card: 58vw;
+  }
+
+  .crew__arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .crew__caption {
+    min-width: 0;
+  }
+}
+
+/* =========================================================
+   PRINCIPLES BENTO (approach.html), after Cleo's tiles under "Money talks. Cleo talks back."
+   A wide photo tile across the top, two tall tiles side by side below; rounded corners, small gaps,
+   and each tile names its principle at the bottom-left. approach.js adds .is-in when a tile scrolls into view.
+   ========================================================= */
+
+/* ---------- Grid ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: calc(73.5px + 3.27vw) var(--gap);
+  background: var(--white);
+}
+
+/* label + headline across the top, lined up with the page's margins (the tiles sit closer to the edge) */
+.bento__intro {
+  grid-column: 1 / -1;
+  margin-bottom: calc(30px + 1.5vw);
+  padding: 0 calc(var(--margin) - var(--gap));
+}
+
+/* ---------- Tiles: shared look ---------- */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 78vh;
+  padding: calc(24px + 1vw);
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--white);
+  background: var(--inkwell);
+}
+
+.tile--wide {
+  grid-column: 1 / -1;
+  min-height: 80vh;
+}
+
+.tile__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* photos settle from a slight zoom as they arrive */
+.tile.is-in .tile__img {
+  transform: scale(1);
+}
+
+/* dark wash from the bottom so the white text always reads */
+.tile--wide::after,
+.tile--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 20, 38, 0.8) 0%, rgba(0, 20, 38, 0) 45%);
+  pointer-events: none;
+}
+
+.tile > *:not(.tile__img) {
+  position: relative;
+  z-index: 1;
+}
+
+/* the navy tile: a soft gradient, like Cleo's green chat tile */
+.tile--gradient {
+  background:
+    radial-gradient(120% 80% at 80% 10%, rgba(176, 141, 87, 0.35) 0%, rgba(176, 141, 87, 0) 60%),
+    linear-gradient(160deg, var(--cobalt) 0%, var(--inkwell) 70%);
+}
+
+/* ---------- Tile words ---------- */
+.tile__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 30em;
+}
+
+.tile__number {
   color: var(--brass);
   font-family: var(--serif);
   font-size: var(--small);
 }
 
-.step__title {
+.tile__title {
   margin: 0;
-  font-size: calc(20px + 0.55vw);
+  font-size: calc(22px + 0.6vw);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.tile__text {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ---------- Chips: the fields of expertise, floating up one after another ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 26em;
+  margin: 0 auto 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 10px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile.is-in .chip {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Bento at tablet and phone widths: one column ---------- */
+@media (max-width: 767px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    min-height: 120vw;
+  }
+
+  .tile--wide {
+    min-height: 120vw;
+  }
+
+}
+
+/* =========================================================
+   VALUE CREATION (approach.html): the words on the left (label, headline, intro),
+   the four areas in a 2 x 2 grid on the right, so neither half of the screen sits empty.
+   Each area has a rule, a brass number, a title and a line. Text only.
+   ========================================================= */
+
+/* ---------- Two halves ---------- */
+.value {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+/* the intro stacks in the left half (the shared intro is a 12-column grid elsewhere) */
+.value .profile__intro {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.value .profile__body {
+  margin: 0;
+}
+
+.value__body {
+  grid-column: 7 / -1;
+}
+
+/* ---------- The 2 x 2 ---------- */
+.value__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(24px + 2vw);
+  row-gap: calc(40px + 2vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lever {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(24, 24, 24, 0.2);
+}
+
+.lever__number {
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: var(--small);
+}
+
+.lever__title {
+  margin: 0;
+  font-size: calc(22px + 0.6vw);
   font-weight: 400;
   line-height: 1.15;
 }
 
-.step__text {
+.lever__text {
   margin: 0;
   font-size: var(--small);
   line-height: 1.5;
   opacity: 0.75;
 }
 
-/* ---------- Our Approach at tablet and phone widths ---------- */
+/* tablets: words on top, the 2 x 2 full width under them; phones: one column */
 @media (max-width: 991px) {
-  .pillars__list,
-  .criteria {
+  .value .profile__intro,
+  .value__body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .value__list {
     grid-template-columns: 1fr;
-    row-gap: 24px;
-  }
-
-  .profile__intro {
-    row-gap: 28px;
-  }
-
-  .profile__intro .label,
-  .profile__title {
-    grid-column: 1 / -1;
-  }
-
-  .situation__name {
-    grid-column: 1 / -1;
-    margin-bottom: 6px;
-  }
-
-  .situation__text {
-    grid-column: 1 / -1;
-  }
-
-  .steps__list {
-    grid-template-columns: repeat(2, 1fr);
     row-gap: 32px;
   }
 }
 
+/* =========================================================
+   OUR PEOPLE PAGE (people.html): a white intro, then every partner
+   in a plain grid, all the same size. Clicking a card opens the bio pop-up.
+   ========================================================= */
+
+/* the intro starts the page, so it clears the nav at the top */
+.roster-head {
+  padding-top: calc(150px + 5vw);
+}
+
+.roster-head__title {
+  font-size: calc(36px + 1.6vw);
+}
+
+/* ---------- The grid ---------- */
+.roster {
+  padding: 0 var(--margin) calc(73.5px + 3.27vw);
+  background: var(--white);
+}
+
+.roster__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gap);
+  row-gap: calc(36px + 1.5vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- One partner ---------- */
+.member__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: var(--charcoal);
+  font: inherit;
+  text-align: left;
+  background: none;
+}
+
+button.member__card {
+  cursor: pointer;
+}
+
+/* portrait frame: 4:5, the photo fills it */
+.member__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--gray);
+}
+
+.member__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the only motion: the photo leans in a touch on hover */
+button.member__card:hover .member__img {
+  transform: scale(1.03);
+}
+
+/* no headshot yet: navy frame with the initials */
+.member__photo--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--inkwell);
+}
+
+.member__initials {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--serif);
+  font-size: calc(36px + 1.5vw);
+  letter-spacing: 0.04em;
+}
+
+.member__name {
+  font-family: var(--serif);
+  font-size: calc(20px + 0.45vw);
+  line-height: 1.15;
+}
+
+.member__title {
+  font-size: var(--small);
+  opacity: 0.6;
+}
+
+.member__more {
+  margin-top: 6px;
+  color: var(--cobalt);
+  font-size: var(--small);
+}
+
+.member__more.tbd {
+  color: var(--brass);
+}
+
+button.member__card:hover .member__more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 991px) {
+  .roster__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 767px) {
-  .pillars {
-    min-height: 0;
-    padding-top: 160px;
+  .roster-head {
+    padding-top: 130px;
   }
 
-  .where__facts,
-  .steps__list {
-    grid-template-columns: 1fr;
+  .roster__grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
   }
+
+  .member__photo {
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================================================
+   CONTACT PAGE (contact.html): one rounded navy panel, words on the left,
+   a frosted-glass form on the right. contact.js turns Send into an email.
+   ========================================================= */
+.reach {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  min-height: calc(100vh - 100px - var(--margin));
+  /* clears the floating nav, then sits inset like the contact panel */
+  margin: 100px var(--margin) var(--margin);
+  padding: calc(40px + 3vw) calc(20px + 2vw);
+  color: var(--white);
+  border-radius: var(--round);
+  background:
+    radial-gradient(55% 60% at 75% 30%, rgba(35, 94, 128, 0.8), transparent 70%),
+    radial-gradient(45% 50% at 10% 95%, rgba(209, 206, 169, 0.2), transparent 70%),
+    var(--navy);
+}
+
+/* ---------- Left: label, headline, copy, direct line ---------- */
+.reach__intro {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.reach__label {
+  margin: 0;
+  color: var(--white);
+}
+
+.reach__dot {
+  background: var(--white);
+}
+
+.reach__title {
+  margin: 0;
+  font-size: var(--h3);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.reach__copy {
+  max-width: 30em;
+  margin: 0;
+  font-size: var(--body);
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.reach__direct {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.reach__direct a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.reach__direct a:hover {
+  color: var(--sodium);
+}
+
+/* ---------- Right: the glass form ---------- */
+.reach__form {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: calc(28px + 1.4vw);
+  color: var(--white);
+  background: rgba(10, 36, 54, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(245, 242, 232, 0.18);
+  border-radius: 22px;
+}
+
+/* who's writing: radio buttons drawn as pills */
+.reach__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reach__legend,
+.field__label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 232, 0.65);
+}
+
+.reach__legend {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+/* the real radio is hidden; its pill shows the state */
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: inline-block;
+  padding: 10px 18px;
+  font-size: 15px;
+  border: 1px solid rgba(245, 242, 232, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.25s ease-out,
+    background-color 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+
+.choice input:checked + span {
+  color: var(--navy);
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--sodium);
+  outline-offset: 2px;
+}
+
+/* text fields: just a line underneath */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label em {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.field__input {
+  padding: 8px 0 10px;
+  font: inherit;
+  font-size: 19px;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(245, 242, 232, 0.4);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.25s ease-out;
+}
+
+.field__input:focus {
+  border-bottom-color: var(--sodium);
+}
+
+.field__input--area {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ---------- Send ---------- */
+.reach__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 8px;
+}
+
+.reach__button {
+  padding: 15px 38px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--navy);
+  background: var(--ivory);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-out;
+}
+
+.reach__button:hover {
+  background: var(--sodium);
+}
+
+.reach__hint {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(245, 242, 232, 0.6);
+}
+
+.reach__error {
+  margin: 0;
+  font-size: 14px;
+  color: #f2b8a8;
+}
+
+/* ---------- Tablet and phone: words on top, form under them ---------- */
+@media (max-width: 991px) {
+  .reach {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 84px;
+    padding: 36px 14px 14px;
+    border-radius: 20px;
+  }
+
+  .reach__intro {
+    padding: 0 6px;
+  }
+
+  .reach__form {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+}
+
+/* =========================================================
+   TYPE: v8's two voices.
+   Headlines are General Sans light, set a little tight; the second half of a headline
+   (wrapped in .tone) switches to Baskervville italic in a quieter color:
+   cobalt on light sections, pale gold over photos and navy.
+   ========================================================= */
+.hero__title,
+.page-hero__title,
+.overview__lead,
+.profile__title,
+.beliefs__title,
+.edges__title,
+.statement__title,
+.protect__title,
+.crew__title,
+.team__title,
+.solutions__title,
+.partner-card__name,
+.reach__title,
+.photo-break__text,
+.who__text {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* the biggest ones a touch tighter */
+.hero__title,
+.page-hero__title {
+  letter-spacing: -0.03em;
+}
+
+.tone {
+  font-family: var(--serif);
+  font-size: 1.04em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--cobalt);
+}
+
+/* only page titles (the h1 in each hero) get the italic; everywhere else the span reads as plain type */
+:not(h1) > .tone {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* over photos, film and navy: pale gold */
+.hero .tone,
+.page-hero .tone,
+.reach .tone {
+  color: var(--sodium);
 }
 
 /* =========================================================
