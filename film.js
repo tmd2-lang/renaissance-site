@@ -224,22 +224,22 @@ function fitBackdrop() {
 
 const shots = [
   {
-    // 1. close-up from below (the original film's moves, unchanged)
-    duration: 3.6,
-    fov: 32,
-    from: [9, 1, 21],
-    to: [6, 2.5, 20],
-    lookFrom: [-2, 9, 0],
-    lookTo: [-3, 9.5, 0],
-  },
-  {
-    // 2. pull back: the whole mark floats in the middle, turning slightly
+    // 1. the whole mark floats in the middle, turning slightly: the site opens on the full R-
     duration: 4,
     fov: 30,
     from: [18, 4, 98],
     to: [-12, 2, 92],
     lookFrom: [0, 0, 0],
     lookTo: [0, 0, 0],
+  },
+  {
+    // 2. close-up from below
+    duration: 3.6,
+    fov: 32,
+    from: [9, 1, 21],
+    to: [6, 2.5, 20],
+    lookFrom: [-2, 9, 0],
+    lookTo: [-3, 9.5, 0],
   },
   {
     // 3. low close-up against the sky

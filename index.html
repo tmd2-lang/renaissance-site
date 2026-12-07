@@ -38,7 +38,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=87">
+  <link rel="stylesheet" href="styles.css?v=89">
+  <!-- before anything draws: skip the opening for a return visit in this tab, or for reduced motion -->
+  <script>
+    (function () {
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem("rcm-intro") === "1"; } catch (error) {}
+      if (calm || seen) document.documentElement.classList.add("no-intro");
+    })();
+  </script>
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -51,6 +60,11 @@
   </script>
 </head>
 <body>
+
+  <!-- ============ OPENING: the logo draws itself in a silver line, then the curtain lifts (once per visit) ============ -->
+  <div class="intro" aria-hidden="true">
+    <svg class="intro__logo" viewBox="19.5 2 1363 725.5"></svg>
+  </div>
 
   <!-- The Renaissance logo artwork (from Brand/Logo/renaissance-logo-full-color.svg), defined once.
        Navy parts use currentColor, so the logo can turn white over dark sections; the swoosh stays silver. -->
@@ -293,7 +307,7 @@
       <div class="team__intro">
         <p class="label"><span class="label__dot" aria-hidden="true"></span>Meet the Team</p>
         <div class="team__intro-text">
-          <h2 class="team__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of a business&rsquo;s life cycle</span></h2>
+          <h2 class="team__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of the business life cycle</span></h2>
           <p class="team__body">The people you meet are the people who decide. Between us we cover investment, law, growth and capital markets, and every partnership gets all of it.</p>
         </div>
       </div>
@@ -783,7 +797,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="site.js?v=5"></script>
-  <script src="script.js?v=24"></script>
-  <script type="module" src="film.js?v=17"></script>
+  <script src="script.js?v=25"></script>
+  <script type="module" src="film.js?v=18"></script>
 </body>
 </html>

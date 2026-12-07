@@ -311,3 +311,62 @@ questions.forEach((question) => {
 });
 
 
+
+/* ---------- Opening (from v8): the logo draws itself in a silver line, then the curtain lifts ---------- */
+// Once per visit: the head script adds "no-intro" for a return visit in this tab or for reduced motion.
+const intro = document.querySelector(".intro");
+
+function rememberIntro() {
+  try {
+    sessionStorage.setItem("rcm-intro", "1");
+  } catch (error) {
+    // private browsing may refuse storage; the opening just plays again next time
+  }
+}
+
+function playIntro() {
+  lenis.stop();
+  const svg = intro.querySelector(".intro__logo");
+
+  // the curtain lifts and the page comes up underneath
+  const lift = () => {
+    gsap.to(intro, {
+      clipPath: "inset(0% 0% 100% 0%)",
+      duration: 1,
+      ease: "power4.inOut",
+      onComplete: () => {
+        intro.remove();
+        lenis.start();
+        rememberIntro();
+      },
+    });
+  };
+
+  // borrow the logo's own shapes, so the drawing is the real mark
+  fetch("assets/logo.svg")
+    .then((response) => response.text())
+    .then((text) => {
+      const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+      doc.querySelectorAll("path").forEach((path) => {
+        const copy = document.importNode(path, true);
+        copy.removeAttribute("fill");
+        // pathLength 1 lets one dash cover every shape, however long it is
+        copy.setAttribute("pathLength", "1");
+        svg.appendChild(copy);
+      });
+      const paths = svg.querySelectorAll("path");
+      const timeline = gsap.timeline({ onComplete: lift });
+      timeline.to(paths, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.15 });
+      timeline.to(paths, { fillOpacity: 1, duration: 0.5, ease: "power1.out" }, "-=0.35");
+      timeline.to(paths, { strokeOpacity: 0, duration: 0.4 }, "<0.2");
+    })
+    .catch(lift);
+}
+
+if (intro) {
+  if (document.documentElement.classList.contains("no-intro")) {
+    intro.remove();
+  } else {
+    playIntro();
+  }
+}
