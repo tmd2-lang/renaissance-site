@@ -4,7 +4,7 @@
    seen through a few slow camera shots with hard cuts:
    - the R and the swoosh + bars, extruded from the real logo (assets/mark.svg)
    - the R in ivory crystal (as in the reverse logo); the swoosh in polished silver
-   - a night-harbor sky behind (navy, with pale sodium light bands, from mood board 01)
+   - a night-harbor sky behind (navy, with a soft pool of cool light; no light bands)
    - a soft studio environment map for the reflections
    - a shot list: each shot = camera start/end + look-at start/end
    ========================================================= */
@@ -86,31 +86,20 @@ function makeBackdrop() {
   g.fillStyle = glow;
   g.fillRect(0, 0, size, size);
 
-  // soft diagonal light bands: glass only looks like glass when you can see
-  // something behind it bend, so give the refraction something to work on.
-  // Pale sodium (#d1cea9), like the street light in the archival night photos.
-  g.filter = "blur(18px)";
-  const bands = [
-    { x: 0.18, width: 0.05, alpha: 0.5 },
-    { x: 0.5, width: 0.09, alpha: 0.3 },
-    { x: 0.78, width: 0.04, alpha: 0.45 },
-  ];
-  for (const band of bands) {
-    g.save();
-    g.translate(size * band.x, size / 2);
-    g.rotate(-0.35);
-    g.fillStyle = `rgba(209, 206, 169, ${band.alpha})`;
-    g.fillRect(-size * band.width / 2, -size, size * band.width, size * 2);
-    g.restore();
-  }
-  // a darker band: refraction shows best where light meets dark
-  g.save();
-  g.translate(size * 0.64, size / 2);
-  g.rotate(-0.35);
-  g.fillStyle = "rgba(5, 18, 28, 0.55)";
-  g.fillRect(-size * 0.06, -size, size * 0.12, size * 2);
-  g.restore();
-  g.filter = "none";
+  // Glass only looks like glass when something behind it bends, so the sky gets one broad, soft
+  // pool of cool light and one soft shadow: no lines, no gold (the old sodium bands read as
+  // "yellow lines through the R-")
+  const pool = g.createRadialGradient(size * 0.72, size * 0.42, 0, size * 0.72, size * 0.42, size * 0.45);
+  pool.addColorStop(0, "rgba(196, 212, 222, 0.28)");
+  pool.addColorStop(1, "rgba(196, 212, 222, 0)");
+  g.fillStyle = pool;
+  g.fillRect(0, 0, size, size);
+
+  const shade = g.createRadialGradient(size * 0.5, size * 0.95, 0, size * 0.5, size * 0.95, size * 0.6);
+  shade.addColorStop(0, "rgba(5, 18, 28, 0.5)");
+  shade.addColorStop(1, "rgba(5, 18, 28, 0)");
+  g.fillStyle = shade;
+  g.fillRect(0, 0, size, size);
 
   const texture = new THREE.CanvasTexture(c);
   texture.colorSpace = THREE.SRGBColorSpace;

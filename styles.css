@@ -53,6 +53,12 @@ h3 {
   --round: 28px;
 }
 
+/* anything marked hidden in the HTML stays hidden, even if its own rule sets display: grid or flex
+   (without this, "Why Renaissance" and the FAQ kept showing) */
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- Base ---------- */
 *,
 *::before,
