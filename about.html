@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=85">
+  <link rel="stylesheet" href="styles.css?v=87">
 
 </head>
 <body>
@@ -74,7 +74,7 @@
       <a class="nav__link" href="./">Home</a>
       <a class="nav__link" href="about.html" aria-current="page">About Us</a>
       <a class="nav__link" href="approach.html">Our Approach</a>
-      <a class="nav__link" href="people.html">Our People</a>
+      <a class="nav__link" href="people.html">Meet the Team</a>
       <a class="nav__contact" href="contact.html">Contact</a>
     </div>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -103,7 +103,7 @@
         <li><a class="menu__item" href="./">Home</a></li>
         <li><a class="menu__item" href="about.html">About Us</a></li>
         <li><a class="menu__item" href="approach.html">Our Approach</a></li>
-        <li><a class="menu__item" href="people.html">Our People</a></li>
+        <li><a class="menu__item" href="people.html">Meet the Team</a></li>
         <li><a class="menu__item" href="contact.html">Contact Us</a></li>
       </ul>
 
@@ -254,7 +254,7 @@
          The script repeats the seven cards once so the ring is full; the middle card opens the bio pop-up. ============ -->
     <section class="crew" id="team" data-nav="dark">
       <div class="crew__intro">
-        <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
+        <p class="label"><span class="label__dot" aria-hidden="true"></span>Meet the Team</p>
         <h2 class="crew__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of a business&rsquo;s life cycle</span></h2>
       </div>
 
@@ -295,9 +295,14 @@
           <p>Mr. Tortora brings institutional credit and financial analysis experience as a credit risk manager at RBC Capital Markets and former S&amp;P credit ratings analyst. He has origination experience across direct lending, leveraged buyouts, M&amp;A, project finance, and derivatives. He received a B.S. in Finance and Accounting from the University of Miami.</p>
             </div>
           </li>
-          <!-- headshot and bio to come: navy card with initials -->
-          <li class="crew__card crew__card--soon" data-name="Carter Beatty" data-title="Member">
-            <span class="crew__initials" aria-hidden="true">CB</span>
+          <li class="crew__card" data-name="Carter Beatty" data-title="Member" data-photo="assets/team/beatty.webp">
+            <img class="crew__img" src="assets/team/beatty.webp" alt="Carter Beatty" draggable="false" loading="lazy">
+            <div class="crew__bio" hidden>
+          <p>Carter Beatty is a member of Renaissance Capital Management, where he focuses on investment analysis, transaction execution, and commercial real estate opportunities.</p>
+          <p>Mr. Beatty has experience in commercial real estate brokerage, with a focus on single-tenant net lease (STNL) assets and direct engagement with real estate investment trusts (REITs). His brokerage work includes evaluating, marketing, and executing transactions with institutional owners and investors.</p>
+          <p>He also serves as a Senior Associate at Remedy, where he focuses exclusively on healthcare real estate leasing. He works directly with major healthcare systems and institutional investors and collaborates with Remedy&rsquo;s asset management team on leasing strategies and portfolio performance. His experience includes lease negotiations, real estate financial modeling, asset-level analysis, and portfolio transitions.</p>
+          <p>Mr. Beatty graduated from the University of South Carolina with degrees in Communications and Business Administration.</p>
+            </div>
           </li>
           <!-- headshot and bio to come: navy card with initials -->
           <li class="crew__card crew__card--soon" data-name="Gage Herdman" data-title="Member">
@@ -381,7 +386,7 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="people.html">Our People</a>
+              <a href="people.html">Meet the Team</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">

@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=85">
+  <link rel="stylesheet" href="styles.css?v=87">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -83,7 +83,7 @@
       <a class="nav__link" href="./" aria-current="page">Home</a>
       <a class="nav__link" href="about.html">About Us</a>
       <a class="nav__link" href="approach.html">Our Approach</a>
-      <a class="nav__link" href="people.html">Our People</a>
+      <a class="nav__link" href="people.html">Meet the Team</a>
       <a class="nav__contact" href="contact.html">Contact</a>
     </div>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -112,7 +112,7 @@
         <li><a class="menu__item" href="./">Home</a></li>
         <li><a class="menu__item" href="about.html">About Us</a></li>
         <li><a class="menu__item" href="approach.html">Our Approach</a></li>
-        <li><a class="menu__item" href="people.html">Our People</a></li>
+        <li><a class="menu__item" href="people.html">Meet the Team</a></li>
         <li><a class="menu__item" href="contact.html">Contact Us</a></li>
       </ul>
 
@@ -198,7 +198,7 @@
     <!-- ============ CORE STATS: a still from our 3D film, with four frosted-glass cards on top ============ -->
     <section class="stats" aria-label="Core stats">
       <!-- A still frame from our 3D film (film.js ?still=...): the navy R- -->
-      <img class="stats__bg" src="assets/stats-bg.webp?v=5" srcset="assets/stats-bg-1280.webp?v=5 1280w, assets/stats-bg.webp?v=5 2560w" sizes="100vw" alt="" loading="lazy">
+      <img class="stats__bg" src="assets/stats-bg.webp?v=6" srcset="assets/stats-bg-1280.webp?v=6 1280w, assets/stats-bg.webp?v=6 2560w" sizes="100vw" alt="" loading="lazy">
 
       <!-- Desktop: one row of four; tablet and phone: a strip you swipe sideways.
            The HTML holds the final numbers; script.js counts up to them (data-count), and the last one
@@ -291,7 +291,7 @@
          lights up and shows that person's photo in the center; clicking opens their bio ============ -->
     <section class="team" id="team" data-nav="dark">
       <div class="team__intro">
-        <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
+        <p class="label"><span class="label__dot" aria-hidden="true"></span>Meet the Team</p>
         <div class="team__intro-text">
           <h2 class="team__title">Mission-driven partners who bring end-to-end operational expertise <span class="tone">to every chapter of a business&rsquo;s life cycle</span></h2>
           <p class="team__body">The people you meet are the people who decide. Between us we cover investment, law, growth and capital markets, and every partnership gets all of it.</p>
@@ -378,13 +378,21 @@
         </div>
         <span class="person__line" aria-hidden="true"></span>
       </li>
-      <!-- headshot and bio to come: lights up like the others, but no photo peek and no pop-up yet -->
-      <li class="person person--soon">
-        <div class="person__row">
-          <!-- phone only: a navy card with initials holds the photo's place -->
-          <span class="person__card person__card--empty" aria-hidden="true"><span class="person__initials">CB</span></span>
+      <li class="person">
+        <button class="person__row" type="button" data-photo="assets/team/beatty.webp">
+          <!-- phone only: photo card with a small glass "+" -->
+          <span class="person__card" aria-hidden="true">
+            <img class="person__photo" src="assets/team/beatty.webp" alt="" loading="lazy">
+            <span class="person__icon"><svg class="person__plus" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg></span>
+          </span>
           <span class="person__name">Carter Beatty</span>
-          <span class="person__role"><span class="person__title">Member</span><span class="person__tbd tbd">Photo and bio (tbd)</span></span>
+          <span class="person__role"><svg class="person__plus" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M0 6.5H6.5M13 6.5H6.5M6.5 6.5V0M6.5 6.5V13" stroke="currentColor" /></svg><span class="person__title">Member</span></span>
+        </button>
+        <div class="person__bio" hidden>
+          <p>Carter Beatty is a member of Renaissance Capital Management, where he focuses on investment analysis, transaction execution, and commercial real estate opportunities.</p>
+          <p>Mr. Beatty has experience in commercial real estate brokerage, with a focus on single-tenant net lease (STNL) assets and direct engagement with real estate investment trusts (REITs). His brokerage work includes evaluating, marketing, and executing transactions with institutional owners and investors.</p>
+          <p>He also serves as a Senior Associate at Remedy, where he focuses exclusively on healthcare real estate leasing. He works directly with major healthcare systems and institutional investors and collaborates with Remedy&rsquo;s asset management team on leasing strategies and portfolio performance. His experience includes lease negotiations, real estate financial modeling, asset-level analysis, and portfolio transitions.</p>
+          <p>Mr. Beatty graduated from the University of South Carolina with degrees in Communications and Business Administration.</p>
         </div>
         <span class="person__line" aria-hidden="true"></span>
       </li>
@@ -718,7 +726,7 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="people.html">Our People</a>
+              <a href="people.html">Meet the Team</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">

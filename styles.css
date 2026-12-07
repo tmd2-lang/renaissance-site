@@ -808,8 +808,8 @@ html.lenis body {
   height: 900px;
   overflow: hidden;
   color: var(--white);
-  /* the picture's average color, shown while it loads */
-  background: #5e86ae;
+  /* the picture's deep navy, shown while it loads */
+  background: #0a2436;
 }
 
 /* ---------- Background picture: fills the section, cropped from the middle ---------- */
@@ -848,9 +848,14 @@ html.lenis body {
   container-type: inline-size;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 5px;
+  /* a light navy tint of its own, so the card always shows even when a phone skips the blur
+     (iPhone Safari sometimes does inside a sideways-scrolling strip) */
+  background: rgba(10, 36, 54, 0.28);
   /* the glass: whatever is behind the card is blurred */
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+  /* its own layer: keeps Safari from dropping the blur while the strip scrolls */
+  transform: translateZ(0);
 }
 
 .stat__number {
@@ -3912,12 +3917,10 @@ html.lenis body {
    ========================================================= */
 
 /* the intro starts the page, so it clears the nav at the top */
+/* the intro under the hero: the same spacing as the other pages' overview, a little less below
+   so the grid follows close */
 .roster-head {
-  padding-top: calc(150px + 5vw);
-}
-
-.roster-head__title {
-  font-size: calc(36px + 1.6vw);
+  padding-bottom: calc(40px + 2vw);
 }
 
 /* ---------- The grid ---------- */

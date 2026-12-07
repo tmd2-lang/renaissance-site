@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our People: Renaissance Capital Management</title>
+  <title>Meet the Team: Renaissance Capital Management</title>
 
   <!-- Search: the grey line under the title in Google results (~155 characters before it gets cut) -->
   <meta name="description" content="The partners of Renaissance Capital Management. A partnership with Renaissance means direct access to all of us.">
@@ -21,7 +21,7 @@
        Links must be full addresses, so they point at the live domain; source picture: share/card.html -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Renaissance Capital Management">
-  <meta property="og:title" content="Our People: Renaissance Capital Management">
+  <meta property="og:title" content="Meet the Team: Renaissance Capital Management">
   <meta property="og:description" content="People are at the core of everything we do. A partnership with Renaissance means direct access to all of us.">
   <meta property="og:url" content="https://renaissancecapitalmanagement.com/people">
   <meta property="og:image" content="https://renaissancecapitalmanagement.com/assets/share.jpg">
@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=85">
+  <link rel="stylesheet" href="styles.css?v=87">
 
 </head>
 <body>
@@ -74,7 +74,7 @@
       <a class="nav__link" href="./">Home</a>
       <a class="nav__link" href="about.html">About Us</a>
       <a class="nav__link" href="approach.html">Our Approach</a>
-      <a class="nav__link" href="people.html" aria-current="page">Our People</a>
+      <a class="nav__link" href="people.html" aria-current="page">Meet the Team</a>
       <a class="nav__contact" href="contact.html">Contact</a>
     </div>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -103,7 +103,7 @@
         <li><a class="menu__item" href="./">Home</a></li>
         <li><a class="menu__item" href="about.html">About Us</a></li>
         <li><a class="menu__item" href="approach.html">Our Approach</a></li>
-        <li><a class="menu__item" href="people.html">Our People</a></li>
+        <li><a class="menu__item" href="people.html">Meet the Team</a></li>
         <li><a class="menu__item" href="contact.html">Contact Us</a></li>
       </ul>
 
@@ -127,15 +127,22 @@
   </div>
 
   <main>
+    <!-- ============ PAGE HERO: a glass tower in golden light, looking up, with the page's headline ============ -->
+    <section class="page-hero">
+      <img class="page-hero__bg" src="assets/people/tower.webp" srcset="assets/people/tower-1200.webp 1200w, assets/people/tower.webp 2000w" sizes="100vw" alt="A glass tower rising into a golden sky, seen from below">
+      <div class="page-hero__inner">
+        <p class="label page-hero__label"><span class="label__dot page-hero__dot" aria-hidden="true"></span>Meet the Team</p>
+        <h1 class="page-hero__title">People are at the core <span class="tone">of everything we do</span></h1>
+      </div>
+    </section>
 
-    <!-- data-nav="dark": the page starts on white, so the logo is dark from the top -->
+    <!-- data-nav="dark": the logo turns dark over the white sections below -->
     <div data-nav="dark">
 
-    <!-- ============ INTRO: label, the page's headline and the promise (direct access to all of us) ============ -->
+    <!-- ============ INTRO: the promise (direct access to all of us), like the other pages' overview ============ -->
     <section class="overview roster-head">
-      <p class="label"><span class="label__dot" aria-hidden="true"></span>Our People</p>
-      <h1 class="overview__lead roster-head__title">People are at the core <span class="tone">of everything we do</span></h1>
-      <p class="overview__body">Good businesses are built by good people, and so are good partnerships. A partnership with Renaissance means direct access to all of us: every partner and every area of expertise, from the first conversation on.</p>
+      <p class="overview__lead">A partnership with Renaissance means direct access to all of us.</p>
+      <p class="overview__body">Good businesses are built by good people, and so are good partnerships. Every partner and every area of expertise is yours, from the first conversation on.</p>
     </section>
 
     <!-- ============ THE TEAM: everyone side by side, same size, no tricks. Click a photo for the bio. ============ -->
@@ -200,13 +207,18 @@
           <p>Mr. Tortora brings institutional credit and financial analysis experience as a credit risk manager at RBC Capital Markets and former S&amp;P credit ratings analyst. He has origination experience across direct lending, leveraged buyouts, M&amp;A, project finance, and derivatives. He received a B.S. in Finance and Accounting from the University of Miami.</p>
           </div>
         </li>
-        <!-- headshot and bio to come: a navy frame with initials holds the space -->
         <li class="member">
-          <div class="member__card member__card--soon">
-            <span class="member__photo member__photo--empty" aria-hidden="true"><span class="member__initials">CB</span></span>
+          <button class="member__card" type="button" data-name="Carter Beatty" data-title="Member" data-photo="assets/team/beatty.webp">
+            <span class="member__photo"><img class="member__img" src="assets/team/beatty.webp" alt="Carter Beatty" loading="lazy"></span>
             <span class="member__name">Carter Beatty</span>
             <span class="member__title">Member</span>
-            <span class="member__more tbd">Photo and bio (tbd)</span>
+            <span class="member__more">Read bio <span aria-hidden="true">+</span></span>
+          </button>
+          <div class="member__bio" hidden>
+          <p>Carter Beatty is a member of Renaissance Capital Management, where he focuses on investment analysis, transaction execution, and commercial real estate opportunities.</p>
+          <p>Mr. Beatty has experience in commercial real estate brokerage, with a focus on single-tenant net lease (STNL) assets and direct engagement with real estate investment trusts (REITs). His brokerage work includes evaluating, marketing, and executing transactions with institutional owners and investors.</p>
+          <p>He also serves as a Senior Associate at Remedy, where he focuses exclusively on healthcare real estate leasing. He works directly with major healthcare systems and institutional investors and collaborates with Remedy&rsquo;s asset management team on leasing strategies and portfolio performance. His experience includes lease negotiations, real estate financial modeling, asset-level analysis, and portfolio transitions.</p>
+          <p>Mr. Beatty graduated from the University of South Carolina with degrees in Communications and Business Administration.</p>
           </div>
         </li>
         <!-- headshot and bio to come: a navy frame with initials holds the space -->
@@ -280,7 +292,7 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="people.html">Our People</a>
+              <a href="people.html">Meet the Team</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
