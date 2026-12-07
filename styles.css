@@ -846,11 +846,15 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* 328×363 at 1440, 233×258 at 1024: always the same shape */
+  /* 328 wide at 1440; a little shorter than square now that the number fills the top */
   width: 22.8vw;
-  aspect-ratio: 328 / 363;
-  /* 28px sides / 60px bottom at 1440, both shrink slowly */
-  padding: 16px calc(25.38px + 0.192vw) calc(42px + 1.25vw);
+  aspect-ratio: 328 / 330;
+  /* 28px on every side at 1440 */
+  padding: calc(25.38px + 0.192vw);
+  /* always some room between the number and the bottom group, even on narrow cards */
+  gap: 24px;
+  /* lets the number size itself from the card's own width (cqi units below) */
+  container-type: inline-size;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 5px;
   /* the glass: whatever is behind the card is blurred */
@@ -861,9 +865,12 @@ html.lenis body {
 .stat__number {
   margin: 0;
   font-family: var(--serif);
-  /* 54.8px at 1440, 44.5px at 375 */
-  font-size: calc(40.92px + 0.9615vw);
-  line-height: 1.1;
+  /* sized from the card's width, so it's the card's hero at every size: ~140px in a 328px card */
+  font-size: 42cqi;
+  line-height: 1;
+  /* every digit the same width, so the number doesn't wobble while it counts */
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   /* trim the box to the letters (cap height to baseline), like Hark's text boxes */
   text-box: trim-both cap alphabetic;
 }
@@ -879,12 +886,44 @@ html.lenis body {
   height: 1px;
   background: var(--white);
   opacity: 0.5;
+  /* script.js draws it from the left as the number lands */
+  transform-origin: 0 50%;
+}
+
+/* one short line under the label: why the number matters */
+.stat__text {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.4;
+  opacity: 0.75;
+  text-wrap: pretty;
+  /* always two lines tall, so every card's line and label sit at the same height */
+  min-height: 2.8em;
+}
+
+/* the placeholder digits keep the site's brass "tbd" color, a touch lighter so they read on the blue glass */
+.stat__number .tbd {
+  /* smaller, so "XX+" fits inside the card */
+  font-size: 0.72em;
+  opacity: 0.85;
 }
 
 .stat__label {
   margin: 0;
   line-height: 1.4;
   text-box: trim-both cap alphabetic;
+}
+
+/* narrow desktops (992–1279px): the four cards are slim, so labels may wrap; keep them two lines tall
+   so every card's text lines up */
+@media (max-width: 1279px) {
+  .stat__label {
+    min-height: 2.8em;
+  }
+
+  .stat__text {
+    min-height: 4.2em;
+  }
 }
 
 /* ---------- Tablet and phone: the row becomes a sideways swipe strip ---------- */
@@ -900,8 +939,8 @@ html.lenis body {
 
   .stat {
     flex: none;
-    width: 320px;
-    height: 354px;
+    width: 300px;
+    height: 320px;
     aspect-ratio: auto;
   }
 }
@@ -1324,21 +1363,34 @@ html.lenis body {
 }
 
 /* =========================================================
-   MEDIA BREAK: a full-width New York video band that grows in like the dark panels
+   MEDIA BREAK: a New York video card, centered between Our People and Who We Partner With
    ========================================================= */
+/* the grey band: the same space under the video as Our People leaves above it, so the video sits in the middle */
 .city {
+  /* 204px of grey above the video at 1440; below it, 204px minus Our People's own 52px top padding,
+     so the video sits in the middle of the grey band */
+  padding: calc(126.75px + 5.385vw) 0 calc(87.52px + 4.52vw);
+  background: var(--gray);
+}
+
+/* the frame: --k goes 0 → 1 as it scrolls up (script.js).
+   0 = edge to edge with square corners, 1 = in at the page margins with 24px corners.
+   Without JS, or with "reduce motion", it stays at 1: a still, rounded card. */
+.city__frame {
+  --k: 1;
   position: relative;
   overflow: hidden;
   /* tall enough to feel like a pause, short enough that the next section peeks in */
   height: 85vh;
   min-height: 520px;
+  margin: 0 calc(var(--margin) * var(--k));
+  border-radius: calc(24px * var(--k));
   /* loading color: a mid blue close to the footage, so there's no white flash */
   background: #5e86ae;
-  /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
-  transform-origin: 50% 0;
 }
 
-/* the video fills the band like a background photo, cropping the edges as needed */
+/* the video fills the frame like a background photo, cropping the edges as needed;
+   script.js also drifts and zooms it slowly as you scroll (parallax) */
 .city__video {
   position: absolute;
   inset: 0;
@@ -1347,8 +1399,8 @@ html.lenis body {
   object-fit: cover;
 }
 
-/* a soft dark fade along the bottom, so the label reads and the band leans into the dark section below */
-.city::after {
+/* a soft dark fade along the bottom, so the label reads */
+.city__frame::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
@@ -1360,8 +1412,8 @@ html.lenis body {
 /* "Based in New York": the site's label style, in white, bottom left */
 .city__label {
   position: absolute;
-  left: var(--margin);
-  bottom: calc(27.38px + 0.192vw);
+  left: calc(16px + 0.5vw);
+  bottom: calc(16px + 0.5vw);
   z-index: 1;
   margin: 0;
   color: var(--white);
@@ -1371,11 +1423,20 @@ html.lenis body {
   background: var(--white);
 }
 
-/* phones: a little shorter */
-@media (max-width: 767px) {
+/* tablet and phone: Our People's bottom padding drops to 100px there, so this matches it */
+@media (max-width: 991px) {
   .city {
+    /* Our People has 100px on top here, so it supplies the space below */
+    padding: 100px 0 0;
+  }
+}
+
+/* phones: a little shorter, 16px corners */
+@media (max-width: 767px) {
+  .city__frame {
     height: 70vh;
     min-height: 420px;
+    border-radius: calc(16px * var(--k));
   }
 }
 
@@ -2109,6 +2170,11 @@ html.lenis body {
   background: var(--white);
 }
 
+/* Our Philosophy now follows the stats photo, so it needs its own space on top (the same as its bottom) */
+.edges--first {
+  padding-top: calc(73.5px + 3.27vw);
+}
+
 /* ---------- Intro: label in columns 1–4, heading from column 6 (same grid as What We Look For) ---------- */
 .edges__intro {
   display: grid;
@@ -2662,6 +2728,891 @@ html.lenis body {
    ========================================================= */
 .tbd {
   color: var(--brass);
+}
+
+/* =========================================================
+   ABOUT PAGE (about.html): short text and a picture about every screen (Grain's rhythm).
+   Reuses the homepage's labels, buttons and contact block; the parts below are its own.
+   ========================================================= */
+
+/* ---------- Page hero: Hudson Yards full screen, label + headline at the bottom left ---------- */
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  padding: 160px var(--margin) calc(48px + 1.1vw);
+  overflow: hidden;
+  color: var(--white);
+  /* the picture's average color, shown while it loads */
+  background: #6b6f7a;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a navy wash rising from the bottom, so the white headline always reads */
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 40, 73, 0.7), rgba(0, 40, 73, 0) 60%);
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(28px + 0.9vw);
+}
+
+.page-hero__label {
+  margin: 0;
+  color: var(--white);
+}
+
+.page-hero__dot {
+  background: var(--white);
+}
+
+.page-hero__title {
+  max-width: 11em;
+  margin: 0;
+  font-size: var(--h1);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* ---------- Overview: label, one big sentence, one short paragraph, the facts line ---------- */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: calc(39.23px + 0.865vw);
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.overview .label {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.overview__lead {
+  grid-column: 6 / span 7;
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.overview__body {
+  grid-column: 6 / span 5;
+  margin: 0;
+  font-size: var(--body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* the facts: four columns, a thin line on top of each */
+.facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: calc(20px + 1.5vw) 0 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(24, 24, 24, 0.2);
+}
+
+.fact__term {
+  font-size: var(--small);
+  opacity: 0.6;
+}
+
+.fact__value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(20px + 0.55vw);
+  line-height: 1.2;
+}
+
+/* ---------- Our Philosophy: four rows — number, photo, title + one line ---------- */
+.beliefs {
+  padding: 0 var(--margin) calc(73.5px + 3.27vw);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.beliefs__intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  margin-bottom: calc(40px + 2vw);
+}
+
+.beliefs__intro .label {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.beliefs__title {
+  grid-column: 6 / span 7;
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.beliefs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* one row: the number in columns 1–2, the photo in 3–5, the words from column 6 */
+.belief {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid rgba(24, 24, 24, 0.15);
+}
+
+.belief:last-child {
+  border-bottom: 1px solid rgba(24, 24, 24, 0.15);
+}
+
+.belief__number {
+  grid-column: 1 / span 2;
+  margin: 0;
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: var(--small);
+}
+
+.belief__photo {
+  grid-column: 3 / span 3;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.belief__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* a slow zoom on hover, so the row feels alive */
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.belief:hover .belief__img {
+  transform: scale(1.05);
+}
+
+.belief__text {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.belief__title {
+  margin: 0;
+  font-size: calc(26px + 0.7vw);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.belief__line {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* ---------- Statement: a dark band, one big line with its end highlighted, three short promises ---------- */
+.statement {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: calc(40px + 2vw);
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  color: var(--white);
+  background: var(--inkwell);
+}
+
+.statement__label {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--white);
+}
+
+.statement__dot {
+  background: var(--brass);
+}
+
+.statement__title {
+  grid-column: 1 / span 9;
+  margin: 0;
+  font-size: var(--h1);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+}
+
+/* the highlight: brass text, like Grain's tinted words */
+.statement__mark {
+  color: var(--brass);
+  background: none;
+}
+
+.statement__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statement__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+
+.statement__who {
+  font-family: var(--serif);
+  font-size: calc(20px + 0.55vw);
+  line-height: 1.2;
+}
+
+/* ---------- Photo break: Manhattan in gold, edge to edge, one line over it ---------- */
+.photo-break {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 90vh;
+  min-height: 520px;
+  padding: calc(48px + 1.1vw) var(--margin);
+  overflow: hidden;
+  color: var(--white);
+  background: #3b5b8a;
+}
+
+.photo-break__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-break::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 20, 38, 0.55), rgba(0, 20, 38, 0) 55%);
+}
+
+.photo-break__text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  line-height: 1.05;
+}
+
+/* ---------- What We Protect: grey, a headline, three photo cards with the words over the picture ---------- */
+.protect {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: calc(40px + 2vw);
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  color: var(--charcoal);
+  background: var(--gray);
+}
+
+.protect__intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+}
+
+.protect__intro .label {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.protect__title {
+  grid-column: 6 / span 6;
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.protect__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* each card: a tall photo, darkened at the bottom, the words on top */
+.guard {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 5px;
+  color: var(--white);
+  background: var(--charcoal);
+}
+
+.guard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.guard:hover .guard__img {
+  transform: scale(1.05);
+}
+
+.guard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 20, 38, 0.75), rgba(0, 20, 38, 0) 55%);
+}
+
+.guard__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: calc(25.38px + 0.192vw);
+}
+
+.guard__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(26px + 0.7vw);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.guard__line {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* ---------- Our Name: photo on the left, label + title + story on the right ---------- */
+.name {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: center;
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.name__photo {
+  grid-column: 1 / span 5;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.name__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name__body {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.name__body .label {
+  margin: 0;
+}
+
+.name__title,
+.people-teaser__title {
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.name__text {
+  margin: 0;
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+/* ---------- People teaser: label on the left, title + names + button from column 6 ---------- */
+.people-teaser {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  border-top: 1px solid rgba(24, 24, 24, 0.1);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.people-teaser .label {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.people-teaser__body {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.people-teaser__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people-teaser__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(24, 24, 24, 0.15);
+  font-size: var(--body);
+}
+
+.people-teaser__role {
+  opacity: 0.6;
+  font-size: var(--small);
+}
+
+.people-teaser__button {
+  align-self: flex-start;
+  min-width: 260px;
+}
+
+/* ---------- About page: tablet and phone ---------- */
+@media (max-width: 991px) {
+  .overview .label,
+  .overview__lead,
+  .overview__body,
+  .beliefs__intro .label,
+  .beliefs__title,
+  .statement__title,
+  .protect__intro .label,
+  .protect__title,
+  .name__photo,
+  .name__body,
+  .people-teaser .label,
+  .people-teaser__body {
+    grid-column: 1 / -1;
+  }
+
+  .beliefs__intro,
+  .protect__intro,
+  .name,
+  .people-teaser {
+    row-gap: 28px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
+
+  /* rows: photo on the left (columns 1–5), words on the right; the number sits above the words */
+  .belief {
+    row-gap: 8px;
+  }
+
+  .belief__number {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .belief__photo {
+    grid-column: 1 / span 6;
+    grid-row: 1 / span 2;
+  }
+
+  .belief__text {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .statement__list,
+  .protect__list {
+    grid-template-columns: 1fr;
+  }
+
+  .statement__list {
+    row-gap: 24px;
+  }
+
+  .guard {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    min-height: 88vh;
+  }
+
+  .overview__lead {
+    font-size: 30px;
+  }
+
+  .belief__title {
+    font-size: 22px;
+  }
+
+  .photo-break {
+    height: 70vh;
+    min-height: 420px;
+  }
+
+  .people-teaser__button {
+    align-self: stretch;
+  }
+}
+
+/* =========================================================
+   OUR APPROACH PAGE (approach.html): reuses the About page's hero, overview and facts.
+   Its own parts: the pillars over a photo, the investment profile and the process steps.
+   ========================================================= */
+
+/* ---------- Pillars: three numbered ideas over one full-width photo ---------- */
+.pillars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  padding: calc(73.5px + 3.27vw) var(--margin) calc(48px + 1.1vw);
+  overflow: hidden;
+  color: var(--white);
+  background: var(--inkwell);
+}
+
+.pillars__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* dark wash from the bottom, so the white words always read */
+.pillars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 20, 38, 0.85), rgba(0, 20, 38, 0.25) 70%);
+}
+
+.pillars__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.pillars__label {
+  margin-bottom: calc(40px + 2vw);
+  color: var(--white);
+}
+
+.pillars__dot {
+  background: var(--white);
+}
+
+.pillars__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.pillar__number {
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: var(--small);
+}
+
+.pillar__title {
+  margin: 0;
+  font-size: calc(26px + 0.7vw);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pillar__line {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ---------- Investment profile: intro, two big criteria, situations, where we invest ---------- */
+.profile,
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: calc(48px + 2.5vw);
+  padding: calc(73.5px + 3.27vw) var(--margin);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.profile__intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+}
+
+.profile__intro .label {
+  grid-column: 1 / span 5;
+}
+
+.profile__title {
+  grid-column: 6 / span 7;
+  margin: 0;
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* the two criteria: big serif sentences, side by side */
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criterion {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--gray);
+}
+
+.criterion__number {
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: var(--small);
+}
+
+.criterion__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(22px + 0.9vw);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* situations: a name on the left, a line on the right, ruled rows */
+.situations__title {
+  margin: 0 0 20px;
+  font-size: var(--small);
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.situations__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.situation {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: 20px 0;
+  border-top: 1px solid rgba(24, 24, 24, 0.2);
+}
+
+.situation:last-child {
+  border-bottom: 1px solid rgba(24, 24, 24, 0.2);
+}
+
+.situation__name {
+  grid-column: 1 / span 5;
+  font-family: var(--serif);
+  font-size: calc(20px + 0.55vw);
+  line-height: 1.2;
+}
+
+.situation__text {
+  grid-column: 6 / span 6;
+  font-size: var(--body);
+  line-height: 1.45;
+}
+
+.situations__note {
+  margin: 16px 0 0;
+  font-size: var(--small);
+  opacity: 0.7;
+}
+
+.where__facts {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+}
+
+/* ---------- Steps: four in a row on gray, a brass line above each ---------- */
+.steps {
+  background: var(--gray);
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--brass);
+}
+
+.step__number {
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: var(--small);
+}
+
+.step__title {
+  margin: 0;
+  font-size: calc(20px + 0.55vw);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.step__text {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* ---------- Our Approach at tablet and phone widths ---------- */
+@media (max-width: 991px) {
+  .pillars__list,
+  .criteria {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .profile__intro {
+    row-gap: 28px;
+  }
+
+  .profile__intro .label,
+  .profile__title {
+    grid-column: 1 / -1;
+  }
+
+  .situation__name {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+
+  .situation__text {
+    grid-column: 1 / -1;
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pillars {
+    min-height: 0;
+    padding-top: 160px;
+  }
+
+  .where__facts,
+  .steps__list {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* =========================================================

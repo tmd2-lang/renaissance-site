@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Besley&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=59">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -85,7 +85,7 @@
         </span>
       </button>
       <div class="card__links">
-        <a class="card__link" href="#approach">Our Approach</a>
+        <a class="card__link" href="#approach">Who We Are</a>
         <a class="card__link" href="#team">Our People</a>
         <a class="card__link" href="#contact">Contact</a>
       </div>
@@ -104,6 +104,7 @@
       <span class="menu__number">04</span>
       <span class="menu__number">05</span>
       <span class="menu__number">06</span>
+      <span class="menu__number">07</span>
     </div>
 
     <div class="menu__panel">
@@ -114,7 +115,8 @@
 
       <ul class="menu__items">
         <li><a class="menu__item" href="./">Home</a></li>
-        <li><a class="menu__item" href="#approach">Our Approach</a></li>
+        <li><a class="menu__item" href="about.html">About Us</a></li>
+        <li><a class="menu__item" href="approach.html">Our Approach</a></li>
         <li><a class="menu__item" href="#team">Our People</a></li>
         <li><a class="menu__item" href="#partners">Who We Partner With</a></li>
         <li><a class="menu__item" href="#criteria">What We Look For</a></li>
@@ -156,7 +158,7 @@
         <h1 class="hero__title">Partners in the<br class="hero__break"> Pursuit of Excellence</h1>
       </div>
       <div class="hero__more">
-        <p class="hero__body">We partner with founders of exceptional businesses and help them reach their next phase of growth, with long-term capital, shared standards and no exit in mind.</p>
+        <p class="hero__body">We partner with founders of exceptional businesses and for the long term, with patient capital, hands-on partners and no exit date.</p>
       </div>
     </section>
 
@@ -164,19 +166,19 @@
          One wrapper for About Us + the Core Stats label, so the switch happens once at each end. -->
     <div data-nav="dark">
 
-    <!-- ============ ABOUT US: label + one big sentence on top, two big buttons + a short paragraph below ============ -->
+    <!-- ============ WHO WE ARE (was About Us): label + one big sentence on top, two big buttons + a short paragraph below ============ -->
     <section class="who" id="approach">
       <div class="who__inner">
         <div class="who__top">
-          <p class="label"><span class="label__dot" aria-hidden="true"></span>About Us</p>
-          <p class="who__text">Renaissance is a collective of partners who share one standard: the pursuit of excellence in all we do. We partner with founders of exceptional businesses to help them unlock the next phase of their growth.</p>
+          <p class="label"><span class="label__dot" aria-hidden="true"></span>Who We Are</p>
+          <p class="who__text">Renaissance is a New York holding company built to own, not to sell. We partner with founders of exceptional businesses and stay for the long term.</p>
         </div>
 
         <!-- Bottom row: columns 8–12 hold the buttons, then the paragraph (on phones the paragraph goes first) -->
         <div class="who__bottom">
           <div class="who__buttons">
-            <a class="big-button big-button--story" href="#partners">
-              <span>Our Approach</span>
+            <a class="big-button big-button--story" href="about.html">
+              <span>More About Us</span>
               <svg class="big-button__arrow" viewBox="0 0 11 10" fill="none" aria-hidden="true">
                 <path d="M9.72902 9.24168L9.72902 0.756402M9.72902 0.756402L1.24374 0.756403M9.72902 0.756402L1.24076 9.24271" stroke="currentColor" />
               </svg>
@@ -188,7 +190,7 @@
               </svg>
             </a>
           </div>
-          <p class="who__small">Our partners bring investment, operational and legal expertise to every relationship. As a holding company, we invest for the long term, with no exit pressures and no clock running, so we can make the decision that&rsquo;s best for the business, not the one a fund timeline demands.</p>
+          <p class="who__small">Our partners bring investment, financing, legal and growth experience to every relationship. With no fund timeline and no exit date, every decision is made for the business, not for a fund&rsquo;s clock.</p>
         </div>
       </div>
     </section>
@@ -205,36 +207,90 @@
       <!-- A still frame from our 3D film (film.js ?still=...), toned steel blue -->
       <img class="stats__bg" src="assets/stats-bg.webp?v=2" srcset="assets/stats-bg-1280.webp?v=2 1280w, assets/stats-bg.webp?v=2 2560w" sizes="100vw" alt="" loading="lazy">
 
-      <!-- Desktop: one row of four; tablet and phone: a strip you swipe sideways -->
+      <!-- Desktop: one row of four; tablet and phone: a strip you swipe sideways.
+           The HTML holds the final numbers; script.js counts up to them (data-count), and the last one
+           counts DOWN from 10 to 0 (data-from), like a fund clock running out. -->
       <div class="stats__row">
           <div class="stat">
-            <p class="stat__number">5</p>
+            <p class="stat__number"><span class="tbd">XX</span>+</p>
             <div class="stat__bottom">
               <span class="stat__line" aria-hidden="true"></span>
-              <p class="stat__label">Partners</p>
+              <p class="stat__label">Years of Combined Experience</p>
+              <p class="stat__text">Across investing, banking, credit, law and growth.</p>
             </div>
           </div>
           <div class="stat">
-            <p class="stat__number">4</p>
+            <p class="stat__number" data-count="4">4</p>
             <div class="stat__bottom">
               <span class="stat__line" aria-hidden="true"></span>
               <p class="stat__label">Disciplines Under One Roof</p>
+              <p class="stat__text">Investment, financing, legal and growth at every table.</p>
             </div>
           </div>
           <div class="stat">
-            <p class="stat__number">0</p>
+            <p class="stat__number" data-count="1">1</p>
+            <div class="stat__bottom">
+              <span class="stat__line" aria-hidden="true"></span>
+              <p class="stat__label">Holding Company, Not a Fund</p>
+              <p class="stat__text">We own businesses. We don&rsquo;t cycle them through a fund.</p>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="stat__number" data-count="0" data-from="10">0</p>
             <div class="stat__bottom">
               <span class="stat__line" aria-hidden="true"></span>
               <p class="stat__label">Exit Deadlines</p>
+              <p class="stat__text">We buy to own, not to flip.</p>
             </div>
           </div>
-          <div class="stat">
-            <p class="stat__number">NYC</p>
-            <div class="stat__bottom">
-              <span class="stat__line" aria-hidden="true"></span>
-              <p class="stat__label">Based in New York</p>
-            </div>
-          </div>
+      </div>
+    </section>
+
+    <!-- ============ OUR PHILOSOPHY (was Key Differentiators, from the og site): four beliefs on white, in a 2 x 2 grid ============ -->
+    <div data-nav="dark">
+      <section class="edges edges--first" id="philosophy">
+        <div class="edges__intro">
+          <p class="label"><span class="label__dot" aria-hidden="true"></span>Our Philosophy</p>
+          <h2 class="edges__title">What we believe</h2>
+        </div>
+
+        <!-- each point fades up as it arrives (script.js) -->
+        <ul class="edges__list">
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">01</p>
+            <h3 class="edge__title">Founders First</h3>
+            <p class="edge__text">The business you built is the reason we&rsquo;re here. We start with your goals and shape the deal around them.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">02</p>
+            <h3 class="edge__title">Patience</h3>
+            <p class="edge__text">No fund clock and no exit date. We hold for the long term and make the decision that&rsquo;s right for the business.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">03</p>
+            <h3 class="edge__title">Simplicity</h3>
+            <p class="edge__text">Clear terms, a straightforward process and partners who answer you directly.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">04</p>
+            <h3 class="edge__title">Involvement</h3>
+            <p class="edge__text">We bring investment, financing, legal and growth experience to the table, and work alongside management, not over it.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ============ MEDIA BREAK: New York blue glass, four clips stitched into one seamless 18.6s loop ============
+         Plays muted, only while on screen (script.js). Phones get a smaller, taller crop; "reduce motion" keeps the still. -->
+    <section class="city" aria-label="New York">
+      <!-- the frame starts edge to edge, then pulls in to the page margins with rounded corners as it scrolls up (script.js) -->
+      <div class="city__frame">
+        <video class="city__video" muted loop playsinline preload="none"
+               poster="assets/media/nyc-poster.webp" aria-hidden="true">
+          <source src="assets/media/nyc-loop-phone.mp4" type="video/mp4" media="(max-width: 767px)">
+          <source src="assets/media/nyc-loop.mp4" type="video/mp4">
+        </video>
+        <p class="label city__label"><span class="label__dot city__dot" aria-hidden="true"></span>Based in New York</p>
       </div>
     </section>
 
@@ -332,19 +388,6 @@
       </ul>
     </section>
 
-    <!-- ============ MEDIA BREAK: New York blue glass, four clips stitched into one seamless 18.6s loop ============
-         Plays muted, only while on screen (script.js). Phones get a smaller, taller crop; "reduce motion" keeps the still. -->
-    <div class="grow">
-      <section class="city" aria-label="New York" data-grow>
-        <video class="city__video" muted loop playsinline preload="none"
-               poster="assets/media/nyc-poster.webp" aria-hidden="true">
-          <source src="assets/media/nyc-loop-phone.mp4" type="video/mp4" media="(max-width: 767px)">
-          <source src="assets/media/nyc-loop.mp4" type="video/mp4">
-        </video>
-        <p class="label city__label"><span class="label__dot city__dot" aria-hidden="true"></span>Based in New York</p>
-      </section>
-    </div>
-
     <!-- ============ WHO WE PARTNER WITH: a dark panel that grows in, then three navy cards that stack like a deck ============ -->
     <!-- the grey wrapper shows around the panel while it is still scaled down -->
     <div class="grow">
@@ -421,39 +464,8 @@
       </section>
     </div>
 
-    <!-- ============ KEY DIFFERENTIATORS (from the og site): four points on white, in a 2 x 2 grid ============ -->
-    <!-- This wrapper keeps the logo dark over Key Differentiators, What We Look For and Questions -->
+    <!-- This wrapper keeps the logo dark over What We Look For and Questions -->
     <div data-nav="dark">
-      <section class="edges" id="differentiators">
-        <div class="edges__intro">
-          <p class="label"><span class="label__dot" aria-hidden="true"></span>Key Differentiators</p>
-          <h2 class="edges__title">What sets Renaissance apart</h2>
-        </div>
-
-        <!-- each point fades up as it arrives (script.js) -->
-        <ul class="edges__list">
-          <li class="edge">
-            <p class="edge__number" aria-hidden="true">01</p>
-            <h3 class="edge__title">Founder Focus</h3>
-            <p class="edge__text">Founders and owners sit at the center of everything we do. We start with your vision, goals and challenges, and shape the capital around them.</p>
-          </li>
-          <li class="edge">
-            <p class="edge__number" aria-hidden="true">02</p>
-            <h3 class="edge__title">Streamlined Solutions</h3>
-            <p class="edge__text">Capital shouldn&rsquo;t be complicated. We keep the process simple, with thoughtful structuring, efficient execution and terms that fit your goals.</p>
-          </li>
-          <li class="edge">
-            <p class="edge__number" aria-hidden="true">03</p>
-            <h3 class="edge__title">Operational Expertise</h3>
-            <p class="edge__text">Beyond capital, we know what it takes to build and run a business. We work hands-on to find opportunities, improve operations and create lasting value.</p>
-          </li>
-          <li class="edge">
-            <p class="edge__number" aria-hidden="true">04</p>
-            <h3 class="edge__title">Long-Term Capital</h3>
-            <p class="edge__text">Meaningful growth takes more than short-term financing. We invest with a long view, to strengthen the business, support its expansion and build enduring value.</p>
-          </li>
-        </ul>
-      </section>
 
     <!-- ============ WHAT WE LOOK FOR: four criteria cards, each opens a pop-up that explains it ============ -->
       <section class="deals" id="criteria">
@@ -765,7 +777,11 @@
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
-              <a href="#approach">Our Approach</a>
+              <a href="about.html">About Us</a>
+              <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
+            </li>
+            <li class="footer__link">
+              <a href="approach.html">Our Approach</a>
               <span class="footer__icon"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M6.57 13L12.73 7M12.73 7L6.57 1M12.73 7L0.4 7" stroke="currentColor" /></svg></span>
             </li>
             <li class="footer__link">
@@ -834,7 +850,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="script.js?v=18"></script>
+  <script src="site.js?v=1"></script>
+  <script src="script.js?v=21"></script>
   <script type="module" src="film.js?v=14"></script>
 </body>
 </html>
