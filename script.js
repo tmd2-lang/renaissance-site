@@ -5,9 +5,14 @@
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* ---------- Reduce motion: true when the visitor turned on "Reduce motion" in their device settings ---------- */
+// Then: no smooth scroll, no growing panels, no shrinking cards, no rising stats, a still film (film.js).
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* ---------- Smooth scroll (Lenis), driven by GSAP's clock so ScrollTrigger stays in sync ---------- */
 const lenis = new Lenis({
-  lerp: 0.1,
+  // lerp 1 = no easing: the page moves exactly as far as the wheel says, like normal scrolling
+  lerp: reduceMotion ? 1 : 0.1,
 });
 
 lenis.on("scroll", ScrollTrigger.update);
@@ -112,7 +117,8 @@ fadeArrow();
 
 /* ---------- Core Stats: the cards rise and fade in, one after another (desktop only) ---------- */
 gsap.matchMedia().add("(min-width: 992px)", () => {
-  gsap.set(".stat", { opacity: 0, y: 100 });
+  // reduce motion: they only fade, without rising
+  gsap.set(".stat", { opacity: 0, y: reduceMotion ? 0 : 100 });
 
   gsap.to(".stat", {
     opacity: 1,
@@ -281,7 +287,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ---------- Grow in view (Solutions, Partner CTA): the panel grows to full size as it arrives ---------- */
-document.querySelectorAll("[data-grow]").forEach((panel) => {
+document.querySelectorAll(reduceMotion ? "none" : "[data-grow]").forEach((panel) => {
   gsap.fromTo(
     panel,
     { scale: 0.95, borderRadius: 6 },
@@ -303,7 +309,8 @@ document.querySelectorAll("[data-grow]").forEach((panel) => {
 /* ---------- Who We Partner With: the cards pile up into a deck (desktop only) ---------- */
 // CSS makes each card sticky. Here, as each new card slides up to its spot, every card underneath
 // shrinks a little (4% per card on top of it) and darkens, so it reads as pushed back into the deck.
-gsap.matchMedia().add("(min-width: 992px)", () => {
+// (with reduce motion on, the cards still stack, they just don't shrink or darken)
+gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
   const cards = gsap.utils.toArray(".partner-card");
   // how far each card (from the second on) has travelled to its docked spot: 0 = just entering, 1 = docked
   const arrived = cards.map(() => 0);
@@ -513,7 +520,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
       return;
     }
     event.preventDefault();
-    const glide = () => lenis.scrollTo(target, { duration: 1.4 });
+    // reduce motion: jump straight there instead of gliding
+    const glide = () => lenis.scrollTo(target, reduceMotion ? { immediate: true } : { duration: 1.4 });
     if (menu.classList.contains("is-open")) {
       // the menu fades out in 0.25s and only then restarts Lenis (which would cancel a glide
       // started earlier), so wait for it to finish closing first

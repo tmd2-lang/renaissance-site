@@ -338,8 +338,16 @@ window.addEventListener("resize", resize);
 resize();
 
 /* ---------- Loop: only runs while the hero is on screen and the tab is visible ---------- */
-// ?t=5 freezes the film at 5 seconds (used to check each shot)
-const frozen = new URLSearchParams(location.search).get("t");
+// ?t=5 freezes the film at 5 seconds (used to check each shot).
+// "Reduce motion" turned on in the visitor's settings: freeze at 5.6s, the shot with the whole R centered.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const frozen = new URLSearchParams(location.search).get("t") ?? (reduceMotion ? "5.6" : null);
+// a frozen film doesn't need drawing 60 times a second: draw it for half a second (the glass
+// needs a few frames to build its see-through look), then again only after a resize
+let framesToDraw = 30;
+window.addEventListener("resize", () => {
+  framesToDraw = 30;
+});
 let visible = true;
 let elapsed = 0;
 let last = performance.now();
@@ -351,7 +359,8 @@ new IntersectionObserver((entries) => {
 function frame(now) {
   const delta = Math.min((now - last) / 1000, 0.1);
   last = now;
-  if (visible && !document.hidden) {
+  if (visible && !document.hidden && (frozen === null || framesToDraw > 0)) {
+    framesToDraw -= 1;
     elapsed += delta;
     placeCamera(frozen !== null ? Number(frozen) : elapsed);
     renderer.render(scene, camera);

@@ -5,6 +5,13 @@
    rule works at every width without breakpoints.
    ========================================================= */
 
+/* ---------- Headlines: even line lengths everywhere, so none ends on a single word ---------- */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* ---------- Tokens: Renaissance navy (from the logo), blues for glass, brass as the one accent ---------- */
 :root {
   --charcoal: #181818;
@@ -574,6 +581,8 @@ html.lenis body {
   grid-column: 8 / span 4;
   margin: 0;
   text-wrap: pretty;
+  /* a soft navy glow behind the letters, so the small white text still reads over the film's light patches */
+  text-shadow: 0 1px 14px rgba(0, 40, 73, 0.55);
 }
 
 @media (max-width: 991px) {
@@ -2479,4 +2488,20 @@ html.lenis body {
    ========================================================= */
 .tbd {
   color: var(--brass);
+}
+
+/* =========================================================
+   REDUCE MOTION: visitors who asked their device for less motion
+   (script.js and film.js handle the scroll effects and the film)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  /* hovers, the menu, pop-ups and the dropdowns still work, they just change instantly */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
