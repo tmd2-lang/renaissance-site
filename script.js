@@ -348,6 +348,23 @@ gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-prefer
   };
 });
 
+/* ---------- Key Differentiators: the four points fade up one after another, once ---------- */
+gsap.set(".edge", { opacity: 0, y: reduceMotion ? 0 : 32 });
+
+ScrollTrigger.batch(".edge", {
+  start: "top 85%",
+  once: true,
+  // points that arrive together (side by side) come in 0.12s apart
+  onEnter: (points) =>
+    gsap.to(points, {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: "power2.out",
+    }),
+});
+
 /* ---------- Menu: open / close ---------- */
 const menu = document.querySelector(".menu");
 const openButton = document.querySelector(".card__top");

@@ -2039,6 +2039,119 @@ html.lenis body {
 }
 
 /* =========================================================
+   KEY DIFFERENTIATORS (from the og site): white band, four points in a 2 x 2 grid
+   ========================================================= */
+.edges {
+  /* 120.6px at the bottom at 1440, like What We Look For */
+  padding: 0 var(--margin) calc(73.5px + 3.27vw);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+/* ---------- Intro: label in columns 1–4, heading from column 6 (same grid as What We Look For) ---------- */
+.edges__intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  /* 89.8px top and bottom at 1440 */
+  padding: calc(56.6px + 2.308vw) 0;
+}
+
+.edges__intro .label {
+  grid-column: 1 / span 4;
+}
+
+.edges__title {
+  grid-column: 6 / span 6;
+  margin: 0;
+  /* the big section size: 45.7px at 1440 */
+  font-size: calc(33.23px + 0.8645vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- The four points: two columns that start where the heading starts ---------- */
+.edges__list {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: calc(40px + 1.4vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* points 1 and 3 in columns 6–8, points 2 and 4 in columns 10–12 */
+.edge {
+  grid-column: 6 / span 3;
+  /* the hairline on top of each point */
+  padding-top: 20px;
+  border-top: 1px solid rgba(24, 24, 24, 0.18);
+}
+
+.edge:nth-child(even) {
+  grid-column: 10 / span 3;
+}
+
+/* small brass number in the serif, the page's one accent */
+.edge__number {
+  margin: 0 0 36px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--brass);
+}
+
+.edge__title {
+  margin: 0 0 16px;
+  /* 29.4px at 1440, like the What We Look For heading */
+  font-size: calc(22.46px + 0.4808vw);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.edge__text {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* ---------- Below 1280: the points take the full width (in columns 6–12 they got too narrow at 1024) ---------- */
+@media (max-width: 1279px) {
+  .edges__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 80px 0 56px;
+  }
+
+  /* more air between the two text columns than the page's 10px grid gap */
+  .edges__list {
+    column-gap: 40px;
+  }
+
+  .edge,
+  .edge:nth-child(even) {
+    grid-column: span 6;
+  }
+
+  .edge__text {
+    max-width: 34em;
+  }
+}
+
+/* ---------- Phone: one column ---------- */
+@media (max-width: 600px) {
+  .edges__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
+/* =========================================================
    PARTNER CTA: photo section that grows in, blue glass panel
    ========================================================= */
 /* 110vh tall: the panel sits centered in the last screen, below a 10vh lead-in */

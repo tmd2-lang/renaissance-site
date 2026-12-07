@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Besley&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=44">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -408,9 +408,41 @@
       </section>
     </div>
 
-    <!-- ============ WHAT WE LOOK FOR: four criteria cards, each opens a pop-up that explains it ============ -->
-    <!-- This wrapper keeps the logo dark over What We Look For and Questions (both grey) -->
+    <!-- ============ KEY DIFFERENTIATORS (from the og site): four points on white, in a 2 x 2 grid ============ -->
+    <!-- This wrapper keeps the logo dark over Key Differentiators, What We Look For and Questions -->
     <div data-nav="dark">
+      <section class="edges" id="differentiators">
+        <div class="edges__intro">
+          <p class="label"><span class="label__dot" aria-hidden="true"></span>Key Differentiators</p>
+          <h2 class="edges__title">What sets Renaissance apart</h2>
+        </div>
+
+        <!-- each point fades up as it arrives (script.js) -->
+        <ul class="edges__list">
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">01</p>
+            <h3 class="edge__title">Founder Focus</h3>
+            <p class="edge__text">Founders and owners sit at the center of everything we do. We start with your vision, goals and challenges, and shape the capital around them.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">02</p>
+            <h3 class="edge__title">Streamlined Solutions</h3>
+            <p class="edge__text">Capital shouldn&rsquo;t be complicated. We keep the process simple, with thoughtful structuring, efficient execution and terms that fit your goals.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">03</p>
+            <h3 class="edge__title">Operational Expertise</h3>
+            <p class="edge__text">Beyond capital, we know what it takes to build and run a business. We work hands-on to find opportunities, improve operations and create lasting value.</p>
+          </li>
+          <li class="edge">
+            <p class="edge__number" aria-hidden="true">04</p>
+            <h3 class="edge__title">Long-Term Capital</h3>
+            <p class="edge__text">Meaningful growth takes more than short-term financing. We invest with a long view, to strengthen the business, support its expansion and build enduring value.</p>
+          </li>
+        </ul>
+      </section>
+
+    <!-- ============ WHAT WE LOOK FOR: four criteria cards, each opens a pop-up that explains it ============ -->
       <section class="deals" id="criteria">
         <div class="deals__intro">
           <p class="label"><span class="label__dot" aria-hidden="true"></span>What We Look For</p>
@@ -788,7 +820,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=17"></script>
   <script type="module" src="film.js?v=14"></script>
 </body>
 </html>
