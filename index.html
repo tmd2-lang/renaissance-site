@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Besley&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -331,6 +331,19 @@
       </li>
       </ul>
     </section>
+
+    <!-- ============ MEDIA BREAK: New York blue glass, four clips stitched into one seamless 18.6s loop ============
+         Plays muted, only while on screen (script.js). Phones get a smaller, taller crop; "reduce motion" keeps the still. -->
+    <div class="grow">
+      <section class="city" aria-label="New York" data-grow>
+        <video class="city__video" muted loop playsinline preload="none"
+               poster="assets/media/nyc-poster.webp" aria-hidden="true">
+          <source src="assets/media/nyc-loop-phone.mp4" type="video/mp4" media="(max-width: 767px)">
+          <source src="assets/media/nyc-loop.mp4" type="video/mp4">
+        </video>
+        <p class="label city__label"><span class="label__dot city__dot" aria-hidden="true"></span>Based in New York</p>
+      </section>
+    </div>
 
     <!-- ============ WHO WE PARTNER WITH: a dark panel that grows in, then three navy cards that stack like a deck ============ -->
     <!-- the grey wrapper shows around the panel while it is still scaled down -->
@@ -800,6 +813,7 @@
         <div class="footer__info">
           <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:info@renaissancecapitalmanagement.com">info@renaissancecapitalmanagement.com</a></p>
           <p class="footer__small">&copy; 2026 Renaissance Capital Management.</p>
+          <p class="footer__small footer__credit">Footage: Video Fullness, Kurt Von, Monserrat Quirarte and William Adams on Pexels.</p>
         </div>
       </div>
 
@@ -820,7 +834,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
   <script type="module" src="film.js?v=14"></script>
 </body>
 </html>

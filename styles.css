@@ -1324,6 +1324,67 @@ html.lenis body {
 }
 
 /* =========================================================
+   MEDIA BREAK: a full-width New York video band that grows in like the dark panels
+   ========================================================= */
+.city {
+  position: relative;
+  overflow: hidden;
+  /* tall enough to feel like a pause, short enough that the next section peeks in */
+  height: 85vh;
+  min-height: 520px;
+  /* loading color: a mid blue close to the footage, so there's no white flash */
+  background: #5e86ae;
+  /* script.js scales it from 0.95 to 1 as it arrives, growing from the top center */
+  transform-origin: 50% 0;
+}
+
+/* the video fills the band like a background photo, cropping the edges as needed */
+.city__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a soft dark fade along the bottom, so the label reads and the band leans into the dark section below */
+.city::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(0, 20, 38, 0.55), transparent);
+  pointer-events: none;
+}
+
+/* "Based in New York": the site's label style, in white, bottom left */
+.city__label {
+  position: absolute;
+  left: var(--margin);
+  bottom: calc(27.38px + 0.192vw);
+  z-index: 1;
+  margin: 0;
+  color: var(--white);
+}
+
+.city__dot {
+  background: var(--white);
+}
+
+/* phones: a little shorter */
+@media (max-width: 767px) {
+  .city {
+    height: 70vh;
+    min-height: 420px;
+  }
+}
+
+/* footage credit under the copyright line */
+.footer__credit {
+  opacity: 0.6;
+}
+
+/* =========================================================
    WHO WE PARTNER WITH (was Hark's Our Solutions)
    ========================================================= */
 /* the label's dot on dark sections */

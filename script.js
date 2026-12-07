@@ -306,6 +306,28 @@ document.querySelectorAll(reduceMotion ? "none" : "[data-grow]").forEach((panel)
   );
 });
 
+/* ---------- Media break: the New York loop plays only while it's on screen ---------- */
+// Not with "reduce motion" on: then the still poster frame stays.
+const cityVideo = document.querySelector(".city__video");
+
+if (cityVideo) {
+  // phones show the poster cropped from the tall phone version, matching the phone video
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    cityVideo.poster = "assets/media/nyc-poster-phone.webp";
+  }
+
+  if (!reduceMotion) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        // play() returns a promise that rejects if the browser blocks autoplay (e.g. low-power mode): keep the poster
+        cityVideo.play().catch(() => {});
+      } else {
+        cityVideo.pause();
+      }
+    }, { rootMargin: "200px 0px" }).observe(cityVideo);
+  }
+}
+
 /* ---------- Who We Partner With: the cards pile up into a deck (desktop only) ---------- */
 // CSS makes each card sticky. Here, as each new card slides up to its spot, every card underneath
 // shrinks a little (4% per card on top of it) and darkens, so it reads as pushed back into the deck.
