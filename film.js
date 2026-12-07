@@ -4,7 +4,7 @@
    seen through a few slow camera shots with hard cuts:
    - the R and the swoosh + bars, extruded from the real logo (assets/mark.svg)
    - the R in ivory crystal (as in the reverse logo); the swoosh in polished silver
-   - a night-harbor sky behind (navy, with a soft pool of cool light; no light bands)
+   - a night-harbor sky behind (deep navy with one soft studio horizon band low behind the mark)
    - a soft studio environment map for the reflections
    - a shot list: each shot = camera start/end + look-at start/end
    ========================================================= */
@@ -33,22 +33,23 @@ const scene = new THREE.Scene();
 /* Clear glass shows up through what it reflects. A bright, even room makes it look
    milky; product photographers shoot glass in a dark studio with a few long strip
    lights, which gives crisp white highlights and dark rims along the edges.
-   So the "room" we reflect is a dark sphere with four glowing strips. */
+   So the "room" we reflect is a dark sphere with four big softboxes. */
 function makeStudio() {
   const studio = new THREE.Scene();
 
   const walls = new THREE.Mesh(
     new THREE.SphereGeometry(50, 32, 16),
-    new THREE.MeshBasicMaterial({ color: 0x3a4652, side: THREE.BackSide })
+    new THREE.MeshBasicMaterial({ color: 0x1c2a36, side: THREE.BackSide })
   );
   studio.add(walls);
 
+  // big, soft "softboxes" rather than thin strips: they give long glossy highlights along the R and the bars
   const strips = [
     // [x, y, z, width, height, brightness]
-    [-30, 20, 25, 6, 40, 4],
-    [32, 10, 20, 4, 36, 3],
-    [0, 40, 0, 50, 6, 2.5],
-    [-10, -5, -40, 30, 10, 1.5],
+    [-28, 10, 22, 20, 44, 3.2],
+    [30, 6, 18, 16, 36, 2.4],
+    [0, 40, 6, 44, 16, 2.2],
+    [0, 4, -42, 60, 10, 2.8],
   ];
   for (const [x, y, z, w, h, brightness] of strips) {
     const strip = new THREE.Mesh(
@@ -65,7 +66,7 @@ function makeStudio() {
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(makeStudio(), 0.02).texture;
 
-/* ---------- Backdrop: a night-harbor sky, navy, lighter toward the top left ---------- */
+/* ---------- Backdrop: deep navy with a soft studio horizon ---------- */
 function makeBackdrop() {
   const size = 512;
   const c = document.createElement("canvas");
@@ -73,32 +74,26 @@ function makeBackdrop() {
   c.height = size;
   const g = c.getContext("2d");
 
-  const vertical = g.createLinearGradient(0, 0, 0, size);
-  vertical.addColorStop(0, "#3d5a6e");
-  vertical.addColorStop(0.55, "#1b3a52");
-  vertical.addColorStop(1, "#0a2436");
-  g.fillStyle = vertical;
+  // deep navy base
+  g.fillStyle = "#0a2436";
   g.fillRect(0, 0, size, size);
 
-  const glow = g.createRadialGradient(size * 0.32, size * 0.3, 0, size * 0.32, size * 0.3, size * 0.7);
-  glow.addColorStop(0, "rgba(160, 182, 196, 0.6)");
-  glow.addColorStop(1, "rgba(160, 182, 196, 0)");
-  g.fillStyle = glow;
+  // a studio horizon: one soft bright band low behind the mark. Glass only looks like glass when
+  // something behind it bends, and one wide soft band does that without lines through the logo.
+  const horizon = g.createLinearGradient(0, 0, 0, size);
+  horizon.addColorStop(0, "rgba(40, 70, 92, 0)");
+  horizon.addColorStop(0.42, "rgba(110, 142, 164, 0.4)");
+  horizon.addColorStop(0.62, "rgba(186, 206, 218, 0.6)");
+  horizon.addColorStop(0.82, "rgba(110, 142, 164, 0.25)");
+  horizon.addColorStop(1, "rgba(10, 36, 54, 0)");
+  g.fillStyle = horizon;
   g.fillRect(0, 0, size, size);
 
-  // Glass only looks like glass when something behind it bends, so the sky gets one broad, soft
-  // pool of cool light and one soft shadow: no lines, no gold (the old sodium bands read as
-  // "yellow lines through the R-")
-  const pool = g.createRadialGradient(size * 0.72, size * 0.42, 0, size * 0.72, size * 0.42, size * 0.45);
-  pool.addColorStop(0, "rgba(196, 212, 222, 0.28)");
-  pool.addColorStop(1, "rgba(196, 212, 222, 0)");
-  g.fillStyle = pool;
-  g.fillRect(0, 0, size, size);
-
-  const shade = g.createRadialGradient(size * 0.5, size * 0.95, 0, size * 0.5, size * 0.95, size * 0.6);
-  shade.addColorStop(0, "rgba(5, 18, 28, 0.5)");
-  shade.addColorStop(1, "rgba(5, 18, 28, 0)");
-  g.fillStyle = shade;
+  // and darker toward the edges, so the eye lands on the mark
+  const edges = g.createRadialGradient(size / 2, size * 0.6, size * 0.2, size / 2, size * 0.6, size * 0.8);
+  edges.addColorStop(0, "rgba(5, 18, 28, 0)");
+  edges.addColorStop(1, "rgba(5, 18, 28, 0.75)");
+  g.fillStyle = edges;
   g.fillRect(0, 0, size, size);
 
   const texture = new THREE.CanvasTexture(c);

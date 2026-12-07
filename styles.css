@@ -1065,6 +1065,31 @@ html.lenis body {
   opacity: 1;
 }
 
+/* Carter and Gage until their headshots and bios arrive: no pointer, a small "tbd" beside the title */
+.person--soon .person__row {
+  cursor: default;
+}
+
+.person__tbd {
+  margin-left: 14px;
+  font-size: 13px;
+}
+
+/* the navy initials card that stands in for a photo on phones */
+.person__card--empty {
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--inkwell);
+}
+
+.person__initials {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--serif);
+  font-size: 40px;
+  letter-spacing: 0.04em;
+}
+
 /* the photo card is for phones only */
 .person__card {
   display: none;
@@ -1225,6 +1250,15 @@ html.lenis body {
     width: 100%;
     aspect-ratio: 166 / 249;
     margin-bottom: 10px;
+  }
+
+  .person__card.person__card--empty {
+    display: flex;
+  }
+
+  /* on phones the initials card already says "photo to come" */
+  .person__tbd {
+    display: none;
   }
 
   .person__photo {

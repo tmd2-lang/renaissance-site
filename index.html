@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=82">
+  <link rel="stylesheet" href="styles.css?v=85">
 
   <!-- Three.js is loaded as a module; the import map lets film.js write `import ... from "three"` -->
   <script type="importmap">
@@ -198,7 +198,7 @@
     <!-- ============ CORE STATS: a still from our 3D film, with four frosted-glass cards on top ============ -->
     <section class="stats" aria-label="Core stats">
       <!-- A still frame from our 3D film (film.js ?still=...): the navy R- -->
-      <img class="stats__bg" src="assets/stats-bg.webp?v=4" srcset="assets/stats-bg-1280.webp?v=4 1280w, assets/stats-bg.webp?v=4 2560w" sizes="100vw" alt="" loading="lazy">
+      <img class="stats__bg" src="assets/stats-bg.webp?v=5" srcset="assets/stats-bg-1280.webp?v=5 1280w, assets/stats-bg.webp?v=5 2560w" sizes="100vw" alt="" loading="lazy">
 
       <!-- Desktop: one row of four; tablet and phone: a strip you swipe sideways.
            The HTML holds the final numbers; script.js counts up to them (data-count), and the last one
@@ -375,6 +375,26 @@
         <div class="person__bio" hidden>
           <p>Mr. Tortora is a member of Renaissance Capital Management, where he focuses on investment underwriting, portfolio monitoring, and risk management.</p>
           <p>Mr. Tortora brings institutional credit and financial analysis experience as a credit risk manager at RBC Capital Markets and former S&amp;P credit ratings analyst. He has origination experience across direct lending, leveraged buyouts, M&amp;A, project finance, and derivatives. He received a B.S. in Finance and Accounting from the University of Miami.</p>
+        </div>
+        <span class="person__line" aria-hidden="true"></span>
+      </li>
+      <!-- headshot and bio to come: lights up like the others, but no photo peek and no pop-up yet -->
+      <li class="person person--soon">
+        <div class="person__row">
+          <!-- phone only: a navy card with initials holds the photo's place -->
+          <span class="person__card person__card--empty" aria-hidden="true"><span class="person__initials">CB</span></span>
+          <span class="person__name">Carter Beatty</span>
+          <span class="person__role"><span class="person__title">Member</span><span class="person__tbd tbd">Photo and bio (tbd)</span></span>
+        </div>
+        <span class="person__line" aria-hidden="true"></span>
+      </li>
+      <!-- headshot and bio to come: lights up like the others, but no photo peek and no pop-up yet -->
+      <li class="person person--soon">
+        <div class="person__row">
+          <!-- phone only: a navy card with initials holds the photo's place -->
+          <span class="person__card person__card--empty" aria-hidden="true"><span class="person__initials">GH</span></span>
+          <span class="person__name">Gage Herdman</span>
+          <span class="person__role"><span class="person__title">Member</span><span class="person__tbd tbd">Photo and bio (tbd)</span></span>
         </div>
         <span class="person__line" aria-hidden="true"></span>
       </li>
@@ -644,7 +664,7 @@
     <!-- ============ CONTACT: one glass card over the navy R-, in a rounded navy panel (v8's closing panel) ============ -->
     <div class="grow">
       <section class="cta" id="contact">
-        <img class="cta__bg" src="assets/cta-bg.webp?v=4" srcset="assets/cta-bg-960.webp?v=4 960w, assets/cta-bg.webp?v=4 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
+        <img class="cta__bg" src="assets/cta-bg.webp?v=5" srcset="assets/cta-bg-960.webp?v=5 960w, assets/cta-bg.webp?v=5 1920w" sizes="100vw" alt="" width="1920" height="1320" loading="lazy">
         <div class="cta__card">
           <p class="cta__line">If you&rsquo;ve built something worth keeping, <span class="cta__tone">we&rsquo;d be glad to talk.</span></p>
           <a class="cta__button" href="contact.html">Start a conversation</a>
@@ -755,7 +775,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="site.js?v=5"></script>
-  <script src="script.js?v=23"></script>
-  <script type="module" src="film.js?v=16"></script>
+  <script src="script.js?v=24"></script>
+  <script type="module" src="film.js?v=17"></script>
 </body>
 </html>

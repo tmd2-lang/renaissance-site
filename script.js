@@ -120,7 +120,8 @@ function setActive(person) {
     return;
   }
   people.forEach((p) => p.classList.toggle("is-active", p === person));
-  if (person && isDesktop()) {
+  // people without a headshot yet (person--soon) light up, but no photo peeks in
+  if (person && isDesktop() && !person.classList.contains("person--soon")) {
     fillPop(person);
     pop.dataset.mode = "peek";
   } else {
@@ -221,7 +222,8 @@ function closeBio() {
   }
 }
 
-people.forEach((person) => {
+// (people without a bio yet have no pop-up)
+people.filter((person) => !person.classList.contains("person--soon")).forEach((person) => {
   person.querySelector(".person__row").addEventListener("click", () => openBio(person));
 });
 
