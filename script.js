@@ -129,39 +129,66 @@ function setActive(person) {
   }
 }
 
-function clearActive(person) {
-  if (pop.dataset.mode === "open" || !person.classList.contains("is-active")) {
+// Desktop hover, made calm:
+// - only the mouse shows a photo (no photos popping up just from scrolling past the list)
+// - a short pause before the first photo, so sweeping the mouse across the list shows nothing
+// - once a photo is up, moving to another name swaps it at once
+// - leaving the list fades the photo out quickly
+const SHOW_DELAY = 150; // ms the mouse rests on a name before its photo appears
+const FADE_OUT = 200; // ms, matches the fade in styles.css (.team-pop[data-mode="fading"])
+let showTimer = null;
+let hideTimer = null;
+let hovered = null;
+
+function highlight(person) {
+  people.forEach((p) => p.classList.toggle("is-active", p === person));
+}
+
+function hoverPerson(person) {
+  if (pop.dataset.mode === "open" || person === hovered) {
     return;
   }
-  setActive(null);
+  hovered = person;
+  clearTimeout(showTimer);
+  clearTimeout(hideTimer);
+  highlight(person);
+  if (pop.dataset.mode === "peek" || pop.dataset.mode === "fading") {
+    // a photo is already showing (or just leaving): swap straight away
+    setActive(person);
+  } else {
+    showTimer = setTimeout(() => setActive(person), SHOW_DELAY);
+  }
+}
+
+function leaveList() {
+  hovered = null;
+  clearTimeout(showTimer);
+  if (pop.dataset.mode === "open") {
+    return;
+  }
+  highlight(null);
+  if (pop.dataset.mode === "peek") {
+    pop.dataset.mode = "fading";
+    hideTimer = setTimeout(() => {
+      if (pop.dataset.mode === "fading") {
+        pop.dataset.mode = "hidden";
+      }
+    }, FADE_OUT);
+  }
 }
 
 gsap.matchMedia().add("(min-width: 992px)", () => {
-  // the row under the mouse is active
-  const onMove = (event) => setActive(event.currentTarget);
+  const list = people[0].parentElement;
+  const onMove = (event) => hoverPerson(event.currentTarget);
   people.forEach((person) => person.addEventListener("mousemove", onMove));
-
-  // leaving the whole list clears it
-  const onLeaveList = () => setActive(null);
-  team.addEventListener("mouseleave", onLeaveList);
-
-  // while scrolling, the row crossing the middle of the screen is active
-  const triggers = people.map((person) =>
-    ScrollTrigger.create({
-      trigger: person,
-      start: "top center",
-      end: "bottom center",
-      onEnter: () => setActive(person),
-      onEnterBack: () => setActive(person),
-      onLeave: () => clearActive(person),
-      onLeaveBack: () => clearActive(person),
-    })
-  );
+  list.addEventListener("mouseleave", leaveList);
 
   return () => {
     people.forEach((person) => person.removeEventListener("mousemove", onMove));
-    team.removeEventListener("mouseleave", onLeaveList);
-    triggers.forEach((t) => t.kill());
+    list.removeEventListener("mouseleave", leaveList);
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hovered = null;
     setActive(null);
   };
 });
@@ -210,6 +237,7 @@ function closeBio() {
     gsap.set([popPanel, popBg, popPhoto, popInner], { clearProps: "all" });
     pop.dataset.mode = "hidden";
     people.forEach((p) => p.classList.remove("is-active"));
+    hovered = null;
     lenis.start();
   };
   if (isDesktop()) {

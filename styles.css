@@ -1159,8 +1159,28 @@ html.lenis body {
 }
 
 .team-pop[data-mode="peek"],
+.team-pop[data-mode="fading"],
 .team-pop[data-mode="open"] {
   display: flex;
+}
+
+/* hover photo: fades in when it first appears, fades out quickly when the mouse leaves the list */
+.team-pop[data-mode="peek"] .team-pop__box {
+  animation: team-pop-in 0.2s ease-out;
+}
+
+.team-pop[data-mode="fading"] .team-pop__box {
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+@keyframes team-pop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .team-pop[data-mode="open"] {
