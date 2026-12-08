@@ -233,7 +233,16 @@ const shots = [
     lookTo: [0, 0, 0],
   },
   {
-    // 2. close-up from below
+    // 2. rise up the middle: start low among the bars, climb into the swoosh and the R's bowl
+    duration: 4.5,
+    fov: 40,
+    from: [-5.8, -8.2, 13],
+    to: [-5.2, 0.2, 13],
+    lookFrom: [-5.6, -4, 0],
+    lookTo: [-4.4, 2, 0],
+  },
+  {
+    // 3. close-up from below
     duration: 3.6,
     fov: 32,
     from: [9, 1, 21],
@@ -242,7 +251,7 @@ const shots = [
     lookTo: [-3, 9.5, 0],
   },
   {
-    // 3. low close-up against the sky
+    // 4. low close-up against the sky
     duration: 3.5,
     fov: 34,
     from: [-2, 2, 16],
@@ -251,22 +260,13 @@ const shots = [
     lookTo: [-8, 12, 1],
   },
   {
-    // 4. looking down from above
+    // 5. looking down from above
     duration: 3.5,
     fov: 34,
     from: [4, 26, 16],
     to: [2, 25, 13],
     lookFrom: [-4, 10, 2],
     lookTo: [-4.5, 10, 2],
-  },
-  {
-    // 5. rise up the middle: start low among the bars, climb into the swoosh and the R's bowl
-    duration: 4.5,
-    fov: 40,
-    from: [-5.8, -8.2, 13],
-    to: [-5.2, 0.2, 13],
-    lookFrom: [-5.6, -4, 0],
-    lookTo: [-4.4, 2, 0],
   },
   {
     // 6. glide along the swoosh, from its low tail up to its tip by the dash
