@@ -460,8 +460,11 @@ html.lenis body {
     font-size: 30px;
   }
 
+  /* stacked: side by side, the long email address pushed off the screen and squeezed the legal links */
   .menu__legal {
-    padding: 0 34px 12px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0 34px 14px;
   }
 
   .menu__small {
@@ -2562,18 +2565,11 @@ html.lenis body {
   overflow: hidden;
   border-radius: calc(var(--round) * var(--k));
   color: var(--ivory);
-  background: var(--navy);
-}
-
-/* the still of the R-, sunk into the navy */
-.cta__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.55;
+  /* deep navy with a soft blue glow top right and a faint gold one bottom left (the Contact page's light) */
+  background:
+    radial-gradient(60% 70% at 78% 25%, rgba(35, 94, 128, 0.75), transparent 70%),
+    radial-gradient(50% 60% at 12% 95%, rgba(209, 206, 169, 0.22), transparent 70%),
+    var(--navy);
 }
 
 /* ---------- The glass card ---------- */
@@ -2655,6 +2651,92 @@ html.lenis body {
 }
 
 /* =========================================================
+   LEGAL PAGES (Privacy, Legal Disclosure, Accessibility): plain text on white, one readable column
+   ========================================================= */
+.legal {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  /* clears the floating nav */
+  padding: calc(140px + 4vw) var(--margin) calc(80px + 4vw);
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+/* the intro: label, title and lead, in the left columns */
+.legal__intro {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.legal__title {
+  margin: 0;
+  font-size: calc(36px + 1.6vw);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.legal__lead {
+  max-width: 24em;
+  margin: 0;
+  font-size: calc(17px + 0.3vw);
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+/* the sections: a hairline over each, from column 7 like the other pages' text */
+.legal__text {
+  grid-column: 7 / span 6;
+}
+
+.legal__item {
+  padding: 24px 0 32px;
+  border-top: 1px solid rgba(24, 24, 24, 0.18);
+}
+
+.legal__h {
+  margin: 0 0 12px;
+  font-size: calc(19px + 0.3vw);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.legal__item p {
+  max-width: 36em;
+  margin: 0 0 12px;
+  font-size: var(--small);
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.legal__item a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal__updated {
+  margin: 24px 0 0;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+/* tablet and phone: one column, the intro above the sections */
+@media (max-width: 991px) {
+  .legal {
+    display: block;
+    padding-top: calc(120px + 4vw);
+  }
+
+  .legal__intro {
+    margin-bottom: 56px;
+  }
+}
+
+/* =========================================================
    FOOTER: one screen tall, slides over the floating menu card
    ========================================================= */
 /* Hark's spacing unit: 15px at 1440, 13.9px at 375 (its "rem" grows a little with the screen) */
@@ -2673,7 +2755,10 @@ html.lenis body {
   /* clips the big name's lower part, and hides it while it rises (site.js) */
   overflow: hidden;
   color: var(--white);
-  background: var(--charcoal);
+  /* the brand navy (was Hark's near-black), so every page ends in the logo's color */
+  background: var(--navy);
+  /* a faint line on top, so it stays apart from navy sections above it (the Contact page runs right into it) */
+  border-top: 1px solid rgba(245, 242, 232, 0.12);
 }
 
 /* the closing image (from v8): "Renaissance" across the full width, its lower part cut off by the page edge */
@@ -2859,7 +2944,8 @@ html.lenis body {
 .footer__legal {
   padding: 0 calc(1.875 * var(--unit));
   border-radius: 5px;
-  background: #232323;
+  /* a slightly lighter navy box */
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .footer__disclaimer {
@@ -4326,7 +4412,7 @@ button.member__card:hover .member__more {
 }
 
 /* =========================================================
-   CONTACT PAGE (contact.html): one rounded navy panel, words on the left,
+   CONTACT PAGE (contact.html): navy across the whole screen, words on the left,
    a frosted-glass form on the right. contact.js turns Send into an email.
    ========================================================= */
 .reach {
@@ -4334,12 +4420,12 @@ button.member__card:hover .member__more {
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gap);
   align-items: start;
-  min-height: calc(100vh - 100px - var(--margin));
-  /* clears the floating nav, then sits inset like the contact panel */
-  margin: 100px var(--margin) var(--margin);
-  padding: calc(40px + 3vw) calc(20px + 2vw);
+  /* the whole screen: navy edge to edge, behind the floating nav */
+  min-height: 100vh;
+  margin: 0;
+  /* the top padding clears the floating nav */
+  padding: calc(140px + 3vw) var(--margin) calc(60px + 3vw);
   color: var(--white);
-  border-radius: var(--round);
   background:
     radial-gradient(55% 60% at 75% 30%, rgba(35, 94, 128, 0.8), transparent 70%),
     radial-gradient(45% 50% at 10% 95%, rgba(209, 206, 169, 0.2), transparent 70%),
@@ -4542,9 +4628,7 @@ button.member__card:hover .member__more {
     display: flex;
     flex-direction: column;
     gap: 40px;
-    margin-top: 84px;
-    padding: 36px 14px 14px;
-    border-radius: 20px;
+    padding: 120px var(--margin) 40px;
   }
 
   .reach__intro {

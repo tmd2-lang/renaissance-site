@@ -1,6 +1,6 @@
 /* =========================================================
    Renaissance Capital Management: the hero "film"
-   A ~12s looping 3D render of our own mark, live in Three.js,
+   A ~26s looping 3D render of our own mark, live in Three.js,
    seen through a few slow camera shots with hard cuts:
    - the R and the swoosh + bars, extruded from the real logo (assets/mark.svg)
    - the R in ivory crystal (as in the reverse logo); the swoosh in polished silver
@@ -243,7 +243,7 @@ const shots = [
   },
   {
     // 3. low close-up against the sky
-    duration: 2.3,
+    duration: 3.5,
     fov: 34,
     from: [-2, 2, 16],
     to: [-4, 3, 15],
@@ -252,12 +252,49 @@ const shots = [
   },
   {
     // 4. looking down from above
-    duration: 2.3,
+    duration: 3.5,
     fov: 34,
     from: [4, 26, 16],
     to: [2, 25, 13],
     lookFrom: [-4, 10, 2],
     lookTo: [-4.5, 10, 2],
+  },
+  {
+    // 5. rise up the middle: start low among the bars, climb into the swoosh and the R's bowl
+    duration: 3.5,
+    fov: 40,
+    from: [-6, -11, 13],
+    to: [-5, 3, 13],
+    lookFrom: [-6, -6, 0],
+    lookTo: [-4, 4, 0],
+  },
+  {
+    // 6. glide along the swoosh, from its low tail up to its tip by the dash
+    duration: 3.5,
+    fov: 38,
+    from: [-19, -9, 11],
+    to: [5, 7, 11],
+    lookFrom: [-11, -6, 0],
+    lookTo: [9, 3, 0],
+  },
+  {
+    // 7. from beside the dash, swing round until the right side of the R comes into view
+    duration: 3.5,
+    fov: 34,
+    from: [27, 3, 9],
+    to: [19, 0, 17],
+    lookFrom: [9, 1, 0],
+    lookTo: [6, 1, 0],
+  },
+  {
+    // 8. pull back from a close-up to the full logo, ending exactly where shot 1 starts,
+    //    so the loop flows back to the beginning without a cut
+    duration: 3.5,
+    fov: 30,
+    from: [3, 1, 32],
+    to: [18, 4, 98],
+    lookFrom: [0, 0, 0],
+    lookTo: [0, 0, 0],
   },
 ];
 
