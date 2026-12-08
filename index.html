@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=89">
+  <link rel="stylesheet" href="styles.css?v=97">
   <!-- before anything draws: skip the opening for a return visit in this tab, or for reduced motion -->
   <script>
     (function () {
@@ -291,13 +291,20 @@
          Plays muted, only while on screen (site.js). Phones get a smaller file in the film's own 4:3 shape,
          so the captions are never cropped; "reduce motion" keeps the still. -->
     <section class="city" aria-label="The Long View">
-      <!-- the frame starts edge to edge, then pulls in to the page margins with rounded corners as it scrolls up (script.js) -->
-      <div class="city__frame">
-        <video class="city__video" muted loop playsinline preload="none"
-               poster="assets/media/long-view-poster.webp" aria-label="The Long View: a short film about Renaissance">
-          <source src="assets/media/long-view-phone.mp4" type="video/mp4" media="(max-width: 767px)">
-          <source src="assets/media/long-view.mp4" type="video/mp4">
-        </video>
+      <!-- one white glass panel holds the title and the film; it rises in as it scrolls into view (site.js) -->
+      <div class="city__panel">
+        <!-- like Cleo: a plain centered title and one quiet line, just above the film -->
+        <div class="city__head">
+          <h2 class="city__title">The Long View</h2>
+          <p class="city__sub">Watch our short film about Renaissance.</p>
+        </div>
+        <div class="city__frame">
+          <video class="city__video" muted loop playsinline preload="none"
+                 poster="assets/media/long-view-poster.webp" aria-label="The Long View: a short film about Renaissance">
+            <source src="assets/media/long-view-phone.mp4" type="video/mp4" media="(max-width: 767px)">
+            <source src="assets/media/long-view.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </section>
 
@@ -796,7 +803,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="site.js?v=5"></script>
+  <script src="site.js?v=9"></script>
   <script src="script.js?v=25"></script>
   <script type="module" src="film.js?v=18"></script>
 </body>

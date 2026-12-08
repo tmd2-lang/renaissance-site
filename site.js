@@ -64,18 +64,18 @@ document.querySelectorAll(reduceMotion ? "none" : "[data-grow]").forEach((panel)
   );
 });
 
-/* ---------- Media break: the frame curves in as it scrolls up (the Spread photo-break move) ---------- */
-// The frame starts edge to edge and pulls in to the page margins with rounded corners while its top travels
-// from 80% to 20% down the screen. CSS does the maths from one number, --k (0 → 1).
-const cityFrame = document.querySelector(".city__frame");
+/* ---------- Media break: the glass panel rises and fades in as it scrolls into view ---------- */
+// Scrubbed to the scroll, so it moves with your hand: 60px lower and invisible when its top is
+// at 90% of the screen, in place by the time its top reaches 50%.
+const cityPanel = document.querySelector(".city__panel");
 
-if (cityFrame && !reduceMotion) {
-  gsap.fromTo(cityFrame, { "--k": 0 }, {
-    "--k": 1,
+if (cityPanel && !reduceMotion) {
+  gsap.fromTo(cityPanel, { y: 60, opacity: 0 }, {
+    y: 0,
+    opacity: 1,
     ease: "none",
-    scrollTrigger: { trigger: cityFrame, start: "top 80%", end: "top 20%", scrub: true },
+    scrollTrigger: { trigger: cityPanel, start: "top 90%", end: "top 50%", scrub: true },
   });
-  // (no zoom/drift on the video itself: the film has its own captions, which a zoom would crop)
 }
 
 /* ---------- Contact panel: same curve-in as the media break ---------- */
