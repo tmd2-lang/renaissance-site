@@ -1550,6 +1550,190 @@ html.lenis body {
   }
 }
 
+/* "Watch the film": a small glass pill in the film's bottom-left corner */
+.city__play {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  background: rgba(10, 36, 54, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  cursor: pointer;
+  transition: background 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.city__play:hover {
+  background: rgba(10, 36, 54, 0.75);
+  transform: scale(1.04);
+}
+
+.city__play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .city__play {
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 15px 9px 12px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   FILM PLAYER: The Long View full screen (opened by "Watch the film", site.js)
+   ========================================================= */
+/* the stage: covers everything, near-black like the film's opening */
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #0b0d10;
+}
+
+/* the film, as big as fits without cropping (it's 4:3, so there are dark bands on wide screens) */
+.player__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* the control bar: one glass strip near the bottom */
+.player__bar {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(720px, calc(100% - 32px));
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: var(--white);
+  background: rgba(20, 24, 30, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease-out;
+}
+
+/* the bar and cursor hide after 2.5s without the mouse moving (site.js adds .is-idle) */
+.player.is-idle .player__bar {
+  opacity: 0;
+}
+
+.player.is-idle {
+  cursor: none;
+}
+
+/* round icon buttons */
+.player__btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease-out;
+}
+
+.player__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.player__btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* play/pause shows one icon at a time: pause while playing, play while paused */
+.player__icon-play {
+  display: none;
+}
+
+.player.is-paused .player__icon-play {
+  display: block;
+}
+
+.player.is-paused .player__icon-pause {
+  display: none;
+}
+
+/* the times either side of the scrub bar */
+.player__time {
+  flex: none;
+  min-width: 34px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* the scrub bar: drag it to rewind or skip ahead. --p (0–100%) fills the played part (site.js) */
+.player__scrub {
+  --p: 0%;
+  flex: 1;
+  height: 4px;
+  margin: 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ivory) var(--p), rgba(255, 255, 255, 0.25) var(--p));
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.player__scrub::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ivory);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.player__scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+
+/* phones: a tighter bar */
+@media (max-width: 767px) {
+  .player__bar {
+    bottom: 16px;
+    gap: 6px;
+  }
+
+  .player__time {
+    min-width: 30px;
+    font-size: 12px;
+  }
+}
+
 /* footage credit under the copyright line */
 .footer__credit {
   opacity: 0.6;
@@ -2273,36 +2457,31 @@ html.lenis body {
 }
 
 /* =========================================================
-   KEY DIFFERENTIATORS (from the og site): white band, four points in a 2 x 2 grid
+   OUR PHILOSOPHY (was Key Differentiators, from the og site): four beliefs as plain text on white,
+   a hairline over each, in a 2 x 2 grid across the page under a centered heading
    ========================================================= */
 .edges {
-  /* 120.6px at the bottom at 1440, like What We Look For */
   padding: 0 var(--margin) calc(73.5px + 3.27vw);
   color: var(--charcoal);
   background: var(--white);
 }
 
-/* Our Philosophy now follows the stats photo, so it needs its own space on top (the same as its bottom) */
+/* Our Philosophy follows the stats photo, so it needs its own space on top */
 .edges--first {
   padding-top: calc(73.5px + 3.27vw);
 }
 
-/* ---------- Intro: label in columns 1–4, heading from column 6 (same grid as What We Look For) ---------- */
+/* ---------- Intro: the label, then the heading, centered ---------- */
 .edges__intro {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gap);
-  align-items: start;
-  /* 89.8px top and bottom at 1440 */
-  padding: calc(56.6px + 2.308vw) 0;
-}
-
-.edges__intro .label {
-  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: calc(20px + 1vw) 0 calc(48px + 2.5vw);
+  text-align: center;
 }
 
 .edges__title {
-  grid-column: 6 / span 6;
   margin: 0;
   /* the big section size: 45.7px at 1440 */
   font-size: calc(33.23px + 0.8645vw);
@@ -2310,30 +2489,24 @@ html.lenis body {
   line-height: 1;
 }
 
-/* ---------- The four points: two columns that start where the heading starts ---------- */
+/* ---------- The four points: two columns across the page ---------- */
 .edges__list {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gap);
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(40px + 4vw);
   row-gap: calc(40px + 1.4vw);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* points 1 and 3 in columns 6–8, points 2 and 4 in columns 10–12 */
+/* the hairline on top of each point */
 .edge {
-  grid-column: 6 / span 3;
-  /* the hairline on top of each point */
   padding-top: 20px;
   border-top: 1px solid rgba(24, 24, 24, 0.18);
 }
 
-.edge:nth-child(even) {
-  grid-column: 10 / span 3;
-}
-
-/* small brass number in the serif, the page's one accent */
+/* small brass number in the serif, the section's one accent */
 .edge__number {
   margin: 0 0 36px;
   font-family: var(--serif);
@@ -2344,48 +2517,25 @@ html.lenis body {
 
 .edge__title {
   margin: 0 0 16px;
-  /* 29.4px at 1440, like the What We Look For heading */
+  /* 29.4px at 1440 */
   font-size: calc(22.46px + 0.4808vw);
   font-weight: 400;
   line-height: 1.1;
 }
 
+/* the text stops at a comfortable reading width, even though the column is wider */
 .edge__text {
+  max-width: 34em;
   margin: 0;
   font-size: var(--small);
   line-height: 1.5;
   opacity: 0.7;
 }
 
-/* ---------- Below 1280: the points take the full width (in columns 6–12 they got too narrow at 1024) ---------- */
-@media (max-width: 1279px) {
-  .edges__intro {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    padding: 80px 0 56px;
-  }
-
-  /* more air between the two text columns than the page's 10px grid gap */
-  .edges__list {
-    column-gap: 40px;
-  }
-
-  .edge,
-  .edge:nth-child(even) {
-    grid-column: span 6;
-  }
-
-  .edge__text {
-    max-width: 34em;
-  }
-}
-
 /* ---------- Phone: one column ---------- */
 @media (max-width: 600px) {
   .edges__list {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 40px;
   }
 }
@@ -2517,12 +2667,32 @@ html.lenis body {
   z-index: 55;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: calc(1.5 * var(--unit));
-  height: 100dvh;
-  padding: calc(1.875 * var(--unit)) var(--margin);
+  /* even rows instead of stretching to fill one screen: the spacing lives on .footer__top and .footer__word */
+  /* no bottom padding: the big name runs into the bottom edge and is cut off there */
+  padding: calc(1.875 * var(--unit)) var(--margin) 0;
+  /* clips the big name's lower part, and hides it while it rises (site.js) */
+  overflow: hidden;
   color: var(--white);
   background: var(--charcoal);
+}
+
+/* the closing image (from v8): "Renaissance" across the full width, its lower part cut off by the page edge */
+.footer__word {
+  /* proper room above it, so it reads as the closing image rather than part of the small print */
+  margin: calc(56px + 3vw) 0 -0.17em;
+  font-family: var(--serif);
+  font-weight: 400;
+  /* the word is about 5.3em wide in Baskervville: this makes it span the page between the margins */
+  font-size: calc((100vw - var(--margin) * 2) * 0.187);
+  line-height: 0.74;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  /* ivory fading toward the bottom, so it melts into the edge */
+  color: transparent;
+  background: linear-gradient(to bottom, rgba(245, 242, 232, 0.95) 0%, rgba(245, 242, 232, 0.3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 /* single-line labels are trimmed to their letters, like Hark's (a 16px label is a 13px box) */
@@ -2536,11 +2706,16 @@ html.lenis body {
 /* ---------- Top: "Back To Top" on the left half, two link columns on the right half ---------- */
 .footer__top {
   display: flex;
+  /* the one big gap in the footer: between the links and the small print */
+  padding-bottom: calc(64px + 3vw);
 }
 
+/* the logo, with Back To Top under it */
 .footer__left {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 40px;
   width: 50%;
 }
 
@@ -2654,12 +2829,11 @@ html.lenis body {
 
 .footer__logo-wrap {
   display: flex;
-  width: 50%;
 }
 
-/* a fixed 224px (Hark sizes its logo in real rem, not its growing unit) */
+/* a fixed 180px: it now sits beside the links, so a little smaller than the old 224px */
 .footer__logo {
-  width: 224px;
+  width: 180px;
   height: auto;
   color: var(--white);
 }
@@ -2667,6 +2841,8 @@ html.lenis body {
 .footer__info {
   display: flex;
   flex-direction: column;
+  /* the logo moved up, so the small print keeps to the right half on its own, under the link columns */
+  margin-left: auto;
   gap: calc(1.75 * var(--unit));
   width: 50%;
 }
@@ -2771,6 +2947,12 @@ html.lenis body {
     color: var(--white);
   }
 
+  /* the link columns stack under the logo here, so the small print takes the full width too */
+  .footer__info {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .footer__legal {
     padding: 0 calc(1.25 * var(--unit));
   }
@@ -2788,33 +2970,28 @@ html.lenis body {
 
 /* ---------- Phone: height follows the content, big gap between top and bottom ---------- */
 @media (max-width: 767px) {
-  .footer {
-    height: auto;
-    gap: 103px;
+  .footer__top {
+    padding-bottom: 72px;
   }
 
   .footer__copy {
     row-gap: 30px;
   }
 
-  .footer__logo-wrap {
-    width: auto;
-  }
-
   .footer__logo {
-    width: 180px;
+    width: 160px;
   }
 
   .footer__info {
     width: 100%;
   }
+
+  .footer__word {
+    margin-top: 56px;
+  }
 }
 
 @media (max-width: 479px) {
-  .footer__logo-wrap {
-    width: 100%;
-  }
-
   .footer__small {
     font-size: 12px;
   }

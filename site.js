@@ -112,6 +112,157 @@ if (cityVideo) {
   }
 }
 
+/* ---------- Media break: "Watch the film" opens the film full screen, with controls ---------- */
+// Desktop and Android: our own dark stage with a glass control bar, put into the browser's full-screen mode.
+// iPhone: Safari can't make a page full screen, so the card's own video goes into the iPhone player,
+// which has play/pause and scrubbing built in.
+const playButton = document.querySelector(".city__play");
+const player = document.querySelector(".player");
+
+if (playButton && player && cityVideo) {
+  const film = player.querySelector(".player__video");
+  const toggle = player.querySelector(".player__toggle");
+  const restart = player.querySelector(".player__restart");
+  const closeButton = player.querySelector(".player__close");
+  const scrub = player.querySelector(".player__scrub");
+  const now = player.querySelector(".player__now");
+  const total = player.querySelector(".player__total");
+  let idleTimer;
+  let scrubbing = false;
+
+  // 27.3 → "0:27"
+  const clock = (seconds) => {
+    const s = Math.floor(seconds || 0);
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  };
+
+  // the scrub bar and the times follow the film
+  const showTime = () => {
+    const share = film.duration ? film.currentTime / film.duration : 0;
+    if (!scrubbing) scrub.value = Math.round(share * 1000);
+    scrub.style.setProperty("--p", scrub.value / 10 + "%");
+    now.textContent = clock(film.currentTime);
+  };
+
+  // the bar hides after 2.5s without the mouse moving, and comes back on any move or tap
+  const wake = () => {
+    player.classList.remove("is-idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (!film.paused) player.classList.add("is-idle");
+    }, 2500);
+  };
+
+  const open = () => {
+    // iPhone: hand the card's video to the built-in player, from the start
+    if (!document.fullscreenEnabled && cityVideo.webkitEnterFullscreen) {
+      cityVideo.currentTime = 0;
+      cityVideo.play().catch(() => {});
+      cityVideo.webkitEnterFullscreen();
+      return;
+    }
+
+    // the right file for the screen: the phone cut is smaller
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const src = phone ? "assets/media/long-view-phone.mp4" : "assets/media/long-view.mp4";
+    if (!film.src.endsWith(src)) film.src = src;
+
+    cityVideo.pause();
+    player.hidden = false;
+    lenis.stop();
+    film.currentTime = 0;
+    film.play().catch(() => {});
+    player.requestFullscreen?.().catch(() => {});
+    closeButton.focus();
+    wake();
+  };
+
+  const close = () => {
+    if (player.hidden) return;
+    film.pause();
+    player.hidden = true;
+    clearTimeout(idleTimer);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    lenis.start();
+    if (!reduceMotion) cityVideo.play().catch(() => {});
+    playButton.focus();
+  };
+
+  const playPause = () => {
+    if (film.paused) film.play().catch(() => {});
+    else film.pause();
+  };
+
+  playButton.addEventListener("click", open);
+  closeButton.addEventListener("click", close);
+  toggle.addEventListener("click", playPause);
+  restart.addEventListener("click", () => {
+    film.currentTime = 0;
+    film.play().catch(() => {});
+  });
+
+  // clicking the film itself pauses or plays it, like most players
+  film.addEventListener("click", playPause);
+
+  // play/pause icon and label follow the film
+  film.addEventListener("play", () => {
+    player.classList.remove("is-paused");
+    toggle.setAttribute("aria-label", "Pause");
+    wake();
+  });
+  film.addEventListener("pause", () => {
+    player.classList.add("is-paused");
+    toggle.setAttribute("aria-label", "Play");
+    player.classList.remove("is-idle");
+  });
+  film.addEventListener("loadedmetadata", () => {
+    total.textContent = clock(film.duration);
+  });
+  film.addEventListener("timeupdate", showTime);
+
+  // dragging the scrub bar moves the film right away
+  scrub.addEventListener("input", () => {
+    scrubbing = true;
+    if (film.duration) film.currentTime = (scrub.value / 1000) * film.duration;
+    showTime();
+  });
+  scrub.addEventListener("change", () => {
+    scrubbing = false;
+  });
+
+  player.addEventListener("mousemove", wake);
+  player.addEventListener("touchstart", wake, { passive: true });
+
+  // leaving full screen with the browser's own Esc closes the player too
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) close();
+  });
+
+  // keys: Esc closes, Space plays/pauses, arrows jump 5 seconds back or ahead
+  document.addEventListener("keydown", (event) => {
+    if (player.hidden) return;
+    if (event.key === "Escape") close();
+    if (event.key === " " && event.target !== toggle && event.target.tagName !== "BUTTON") {
+      event.preventDefault();
+      playPause();
+    }
+    if (event.key === "ArrowLeft" && event.target !== scrub) film.currentTime = Math.max(0, film.currentTime - 5);
+    if (event.key === "ArrowRight" && event.target !== scrub) film.currentTime = Math.min(film.duration || 0, film.currentTime + 5);
+    wake();
+  });
+}
+
+/* ---------- Footer: the big name rises into place as you reach the bottom (from v8) ---------- */
+const footerWord = document.querySelector(".footer__word");
+
+if (footerWord && !reduceMotion) {
+  gsap.from(footerWord, {
+    yPercent: 45,
+    ease: "none",
+    scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true },
+  });
+}
+
 /* ---------- Our Philosophy (.edge): the four points fade up one after another, once ---------- */
 gsap.set(".edge", { opacity: 0, y: reduceMotion ? 0 : 32 });
 

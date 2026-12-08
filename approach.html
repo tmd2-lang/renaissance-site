@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=92">
+  <link rel="stylesheet" href="styles.css?v=103">
 
 </head>
 <body>
@@ -258,7 +258,14 @@
   <!-- ============ FOOTER: one screen tall, slides over the floating menu (it sits on a higher layer) ============ -->
   <footer class="footer">
     <div class="footer__top">
+      <!-- the logo sits up here, with Back To Top under it, beside the link columns -->
       <div class="footer__left">
+        <div class="footer__logo-wrap">
+          <!-- the full stacked logo, navy parts in white -->
+          <svg class="logo footer__logo" viewBox="19.5 2 1363 725.5" fill="currentColor" role="img" aria-label="Renaissance Capital Management">
+            <use href="#rcm-art" />
+          </svg>
+        </div>
         <button class="footer__back" type="button">Back To Top</button>
       </div>
       <div class="footer__right">
@@ -305,12 +312,6 @@
 
     <div class="footer__bottom">
       <div class="footer__copy">
-        <div class="footer__logo-wrap">
-          <!-- the full stacked logo, navy parts in white -->
-          <svg class="logo footer__logo" viewBox="19.5 2 1363 725.5" fill="currentColor" role="img" aria-label="Renaissance Capital Management">
-            <use href="#rcm-art" />
-          </svg>
-        </div>
         <div class="footer__info">
           <p class="footer__small">Renaissance Capital Management is a holding company that partners with founders of exceptional businesses for long-term value creation. New York, NY 10018 &middot; <a href="mailto:contact@renaissancecapitalmanagement.com">contact@renaissancecapitalmanagement.com</a></p>
           <p class="footer__small">&copy; 2026 Renaissance Capital Management.</p>
@@ -330,12 +331,15 @@
       </div>
 
     </div>
+    <!-- the closing image (from v8): the name across the full width, cut off by the page's bottom edge;
+         it rises into place as you reach the end (site.js) -->
+    <p class="footer__word" aria-hidden="true">Renaissance</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="site.js?v=7"></script>
+  <script src="site.js?v=12"></script>
   <script src="approach.js?v=4"></script>
 </body>
 </html>
