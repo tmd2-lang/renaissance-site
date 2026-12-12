@@ -13,7 +13,7 @@ if (crewStage) {
   const ring = crewStage.querySelector(".crew__ring");
   const caption = document.querySelector(".crew__caption");
 
-  /* ---------- Fill the ring: repeat the seven partners once, so fourteen cards go all the way round ---------- */
+  /* ---------- Fill the ring: repeat the partners once, so twice as many cards go all the way round ---------- */
   const originals = [...ring.children];
   originals.forEach((card) => {
     const copy = card.cloneNode(true);
@@ -22,7 +22,7 @@ if (crewStage) {
   });
   const cards = [...ring.children];
   const count = cards.length;
-  const step = 360 / count; // about 25.7° between neighbours
+  const step = 360 / count; // 30° between neighbours with six partners
 
   /* ---------- Ring size: neighbours sit one card width + a gap apart ---------- */
   let radius = 0;
